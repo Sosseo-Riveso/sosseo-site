@@ -12,6 +12,33 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-11-30 — Registro v3: painelUrl nos Câmbios, tokenEnv e unidade da Baden no CRM Geral
+- **`js/sites-sosseo.js`:** `cambio-campinas` e `cambio-osasco` passaram a ter
+  `painelUrl: .../painel-leads.html` (antes vazio) — o botão **"CRM do site ↗"**
+  do módulo 🌐 Sites agora aparece nos quatro Câmbios e na Baden, no mesmo padrão.
+- **Novo campo `tokenEnv`** no registro: `PAINEL_TOKEN` nos Câmbios (Bearer) e
+  **`CRM_TOKEN` na Baden** (`?token=`). Nenhum valor de token entra no arquivo —
+  o campo só nomeia o secret do projeto Cloudflare de cada site.
+- **`painel-geral/app.js`:** `tokenEnvDe(site)` alimenta todos os textos de ajuda
+  do 🔑 (card de "credencial não configurada", card de token recusado, prompt do
+  botão e `title` do cadeado) — fim da instrução genérica que mandava procurar
+  `PAINEL_TOKEN` na Baden.
+- **`painel-geral/app.js` — unidade da Baden:** `leadVehicle()` e `leadRegion()`
+  caem em `unidadeNome`/`unidade` quando não há empresa/bairro, então o card e a
+  coluna mostram "Baden Powell (Jd. Nova Europa)" ou "Baden Pneus Centro
+  Automotivo - Loja 2". No modal, quando a unidade é o único dado de local, ela
+  não é repetida em "Veículo / Empresa" **e** "Bairro / Região".
+- **`painel-leads/app.js`:** `siteTokenEnv(site)` mostra o secret correto no
+  `site-meta` de cada cartão, no placeholder do campo de token e nas mensagens de
+  status/erro. Login e fluxo de Campinas/Osasco intactos.
+- **Cache-busting:** `painel-geral` → `app.js?v=14` e `sites-sosseo.js?v=3`;
+  `painel-leads` → `app.js?v=3` e `sites-sosseo.js?v=3`.
+- **Validação:** `node --check` nos 3 JS (OK); diff conferido arquivo a arquivo.
+- **Deploy:** `npx wrangler deploy` publica esta versão junto com os commits de
+  30/11 que estavam pendentes (painel-geral v13 com registro central, `auth`
+  corrigido de Mecânica/Portal Molde/Psicanálise e `no-store` do registro em
+  `_headers`).
+
 ### 2026-11-30 — CRM Geral v13: blindagem do token (colagem, sanitização e diagnóstico)
 - **Prompt do 🔑 agora abre VAZIO** (antes vinha pré-preenchido com o valor salvo, o que
   concatenava valor antigo + novo quando se colava por cima). Texto explica: campo

@@ -12,6 +12,9 @@
              'bearer'  -> exige `Authorization: Bearer <token>` no GET
              'token'   -> exige `?token=<token>` ou header `x-crm-token`
    - A consulta é somente leitura: o painel nunca grava no site de origem.
+   - `tokenEnv`: nome da variável/secret do Cloudflare do PRÓPRIO site que
+     guarda o token de leitura (`PAINEL_TOKEN` nos Câmbios, `CRM_TOKEN` na
+     Baden). Serve apenas para orientar o operador no 🔑 — nenhum valor aqui.
 
    VERIFICAÇÃO DE AUTH (30/11/2026, GET sem credencial em cada endpoint):
    - 401 (protegidos): cambio-campinas, cambio-osasco, cambio-piracicaba, baden
@@ -24,7 +27,8 @@
    COMO ADICIONAR UM SITE
    1. Inclua um objeto no array abaixo (key única, em kebab-case).
    2. Informe `leadsApi` (endpoint que devolve JSON com { leads: [...] }).
-   3. Se o endpoint exigir token, use auth 'bearer' ou 'token'.
+   3. Se o endpoint exigir token, use auth 'bearer' ou 'token' e informe `tokenEnv`.
+   4. `painelUrl` é o CRM interno do próprio site (botão "CRM do site ↗").
    ========================================================================== */
 
 window.SOSSEO_SITES = [
@@ -35,9 +39,10 @@ window.SOSSEO_SITES = [
     segmento: 'Centro técnico de transmissões',
     dominio: 'cambioautomaticocampinas.com.br',
     siteUrl: 'https://cambioautomaticocampinas.com.br/',
-    painelUrl: '',
+    painelUrl: 'https://cambioautomaticocampinas.com.br/painel-leads.html',
     leadsApi: 'https://cambioautomaticocampinas.com.br/api/triagem',
-    auth: 'bearer'
+    auth: 'bearer',
+    tokenEnv: 'PAINEL_TOKEN'
   },
   {
     key: 'cambio-osasco',
@@ -46,9 +51,10 @@ window.SOSSEO_SITES = [
     segmento: 'Centro técnico de transmissões',
     dominio: 'cambioautomaticoosasco.com.br',
     siteUrl: 'https://cambioautomaticoosasco.com.br/',
-    painelUrl: '',
+    painelUrl: 'https://cambioautomaticoosasco.com.br/painel-leads.html',
     leadsApi: 'https://cambioautomaticoosasco.com.br/api/triagem',
-    auth: 'bearer'
+    auth: 'bearer',
+    tokenEnv: 'PAINEL_TOKEN'
   },
   {
     key: 'cambio-piracicaba',
@@ -59,7 +65,8 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://cambioautomaticopiracicaba.com.br/',
     painelUrl: 'https://cambioautomaticopiracicaba.com.br/painel-leads.html',
     leadsApi: 'https://cambioautomaticopiracicaba.com.br/api/triagem',
-    auth: 'bearer'
+    auth: 'bearer',
+    tokenEnv: 'PAINEL_TOKEN'
   },
   {
     key: 'baden',
@@ -70,7 +77,8 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://badenrodasepneus.com.br/',
     painelUrl: 'https://badenrodasepneus.com.br/painel-leads.html',
     leadsApi: 'https://badenrodasepneus.com.br/api/lead',
-    auth: 'token'
+    auth: 'token',
+    tokenEnv: 'CRM_TOKEN'
   },
   {
     key: 'mecanica-campinas',

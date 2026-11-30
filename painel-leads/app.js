@@ -1309,8 +1309,16 @@ function storeSiteToken(key, value) {
 
 function siteAuthLabel(site) {
   if (site.auth === 'public') return 'Endpoint público';
-  if (site.auth === 'token') return 'Token no parâmetro (?token=)';
-  return 'Token Bearer (Authorization)';
+  if (site.auth === 'token') return 'Token no parâmetro (?token=) · secret ' + siteTokenEnv(site);
+  return 'Token Bearer (Authorization) · secret ' + siteTokenEnv(site);
+}
+
+/* Secret do Cloudflare do site que guarda o token de leitura: PAINEL_TOKEN nos
+   Câmbios (Bearer) e CRM_TOKEN na Baden (?token=). Fallback para registros
+   antigos que ainda não têm o campo `tokenEnv`. */
+function siteTokenEnv(site) {
+  if (site && site.tokenEnv) return site.tokenEnv;
+  return (site && site.auth === 'token') ? 'CRM_TOKEN' : 'PAINEL_TOKEN';
 }
 
 function openSitesModal() {
@@ -1350,7 +1358,7 @@ function renderSitesList() {
       (precisaToken
         ? '<div class="site-token-row">' +
             '<input type="password" class="form-control site-token-input" id="site-token-' + site.key + '" autocomplete="off" ' +
-              'placeholder="' + (temToken ? '•••••• token salvo neste navegador' : 'Token de leitura (exigido pelo site)') + '">' +
+              'placeholder="' + (temToken ? '•••••• token salvo neste navegador' : 'Token de leitura (' + siteTokenEnv(site) + ')') + '">' +
             '<button type="button" class="btn btn-secondary" onclick="saveSiteToken(\'' + site.key + '\')" title="Salvar o token apenas neste navegador">Salvar</button>' +
             (temToken ? '<button type="button" class="btn btn-secondary" onclick="clearSiteToken(\'' + site.key + '\')" title="Remover o token deste navegador">Limpar</button>' : '') +
           '</div>'
@@ -1459,7 +1467,7 @@ async function refreshSitesStatus() {
   await Promise.all(sites.map(async function (site) {
     if (site.auth !== 'public' && !getSiteToken(site.key)) {
       siteStatusCache[site.key] = { state: 'auth', total: 0 };
-      setSiteStatus(site.key, 'auth', 'Token não configurado — cole o token acima para consultar.');
+      setSiteStatus(site.key, 'auth', 'Token não configurado — use o secret ' + siteTokenEnv(site) + ' do site e cole no cartão acima.');
       return;
     }
     setSiteStatus(site.key, 'pending', 'Verificando conexão…');
@@ -1535,7 +1543,7 @@ async function loadSiteLeads(key) {
     currentSiteKey = key;
     currentSiteLeads = [];
     let msg = 'Não foi possível consultar este site agora.';
-    if (erro.code === 'token') msg = 'Este site exige token de leitura. Salve o token no cartão acima e tente novamente.';
+    if (erro.code === 'token') msg = 'Este site exige token de leitura (' + siteTokenEnv(site) + '). Salve o token no cartão acima e tente novamente.';
     else if (erro.code === 'invalid') msg = 'Token inválido ou expirado (HTTP 401). Atualize o token no cartão acima.';
     else if (erro.message === 'timeout') msg = 'O site não respondeu no tempo esperado (timeout).';
     else if (erro.message) msg = 'Falha na consulta: ' + erro.message;

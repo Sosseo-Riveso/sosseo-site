@@ -1,7 +1,7 @@
 # PROJECT_CONTEXT — SOSSEO (sosseo.com.br)
 
 > Documento de contexto do projeto para pessoas e agentes de IA.
-> Última atualização: 20/11/2026 · Complementa `.clinerules` e `PROGRESS.md`.
+> Última atualização: 30/11/2026 · Complementa `.clinerules` e `PROGRESS.md`.
 
 ---
 
@@ -218,13 +218,19 @@ não devem ser alterados sem pedido explícito.
   única (nome, domínio, site, CRM do site, endpoint de leads e esquema de auth).
   Hoje: Câmbio Campinas/Osasco/**Piracicaba**, **Baden Rodas e Pneus**,
   Mecânica Campinas/Osasco, FG Car, Portal Molde Injeção, Psicanálise e SOSSEO.
+- **`painelUrl`:** todos os quatro sites de Câmbio e a Baden apontam para o CRM
+  interno do próprio site (`/painel-leads.html`), exibido no botão "CRM do site ↗".
+- **`tokenEnv`:** identifica o secret de leitura no projeto Cloudflare de **cada
+  site** — `PAINEL_TOKEN` nos Câmbios (Bearer) e `CRM_TOKEN` na Baden (`?token=`).
+  É apenas orientação de UI; o valor continua sendo digitado pelo operador.
 - **Consulta por site:** o módulo 🌐 Sites do `/painel-leads/` lê cada endpoint
   em modo somente leitura, mostra status, permite exportar CSV por site e nunca
   importa os leads de terceiros para o CRM da agência.
 - **Tokens de leitura:** os endpoints dos sites de cliente exigem token
-  (`Authorization: Bearer` no Câmbio Piracicaba; `?token=` na Baden). O valor é
+  (`Authorization: Bearer` nos Câmbios; `?token=` na Baden). O valor é
   digitado pelo operador e fica **apenas** no `localStorage`
-  (`sosseo_site_token_<key>`). Nenhum token é versionado.
+  (`sosseo_site_token_<key>`). Nenhum token é versionado e o worker
+  `sosseo-site` **não tem variáveis de ambiente**.
 - **Indexação/cache:** `_headers` envia `X-Robots-Tag: noindex, nofollow,
   noarchive, nosnippet` e `Cache-Control: no-store` para `/painel-leads/*` e
   `/painel-geral/*`; `robots.txt` bloqueia as duas rotas. Os HTMLs também têm

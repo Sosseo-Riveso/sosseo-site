@@ -26,6 +26,8 @@ function registroCentral() {
         url: s.leadsApi,
         // 'public' = endpoint aberto; 'bearer' = Authorization; 'token' = ?token=
         auth: s.auth || 'public',
+        // Nome do secret de leitura no projeto Cloudflare do site (só orientação).
+        tokenEnv: s.tokenEnv || (s.auth === 'token' ? 'CRM_TOKEN' : 'PAINEL_TOKEN'),
         domain: s.siteUrl || ''
       };
     });
@@ -321,10 +323,12 @@ function leadSig(l) {
 function leadName(l) { return l.contact || l.nome || l.company || l.empresa || '---'; }
 function leadPhone(l) { return l.phone || l.telefone || ''; }
 // `empresa` é usado pelo Portal Molde; `company` pelo SOSSEO/sosseo-crm.
-function leadVehicle(l) { return l.company || l.empresa || l.veiculo || l.vehicle || ''; }
+function leadVehicle(l) { return l.company || l.empresa || l.veiculo || l.vehicle || l.unidadeNome || l.unidade || ''; }
 function leadService(l) { return l.service || l.servico || ''; }
 function leadNotes(l) { return l.notes || l.detalhes || l.relato || ''; }
-function leadRegion(l) { return l.bairro || l.region || l.cidade || ''; }
+// `unidadeNome` é enviado pela Baden (duas lojas em Campinas) e não tem campo
+// próprio no contrato do painel central: cai em região para não sumir do card.
+function leadRegion(l) { return l.bairro || l.region || l.cidade || l.unidadeNome || l.unidade || ''; }
 function leadEmail(l) { return l.email || ''; }
 
 function siteByKey(key) {
@@ -389,6 +393,14 @@ function siteToken(key) {
   try { return localStorage.getItem('sosseo_site_token_' + key) || ''; } catch (e) { return ''; }
 }
 
+/* Nome do secret que guarda o token de leitura no Cloudflare do site de origem.
+   Cada projeto tem o seu: os Câmbios usam PAINEL_TOKEN (Bearer); a Baden usa
+   CRM_TOKEN (enviado como ?token=). Serve só para o texto de ajuda do 🔑. */
+function tokenEnvDe(site) {
+  if (site && site.tokenEnv) return site.tokenEnv;
+  return (site && site.auth === 'token') ? 'CRM_TOKEN' : 'PAINEL_TOKEN';
+}
+
 /* Normaliza o valor do 🔑 (tanto na gravação quanto no envio):
    remove o prefixo "Bearer " (case-insensitive), aspas nas pontas, quebras de
    linha, tabulações e espaços externos. O miolo do token não é alterado — se
@@ -431,9 +443,10 @@ function expiracaoDoToken(token) {
 function erroLegivel(site, erro) {
   const e = String(erro || '');
   const nome = (site && (site.full || site.abv)) || 'esta fonte';
+  const envVar = tokenEnvDe(site);
   const dica = site && site.auth === 'token'
-    ? 'O endpoint aceita o token estático do site (enviado como ?token=).'
-    : 'O endpoint aceita o token de sessão do painel do site (enviado como Authorization: Bearer).';
+    ? 'O endpoint aceita o token estático do site (enviado como ?token=). Na Cloudflare do site, esse valor é o secret ' + envVar + ' — nunca o token de sessão do painel do site.'
+    : 'O endpoint aceita o token de leitura do site (enviado como Authorization: Bearer). Na Cloudflare do site, esse valor é o secret ' + envVar + '.';
 
   if (e === 'token não configurado' || /^credencial ausente/i.test(e)) {
     return {
@@ -469,7 +482,7 @@ function erroLegivel(site, erro) {
       tipo: 'recusado',
       titulo: codigo === '403' ? 'Token sem permissão (HTTP 403)' : 'Token recusado (HTTP 401)',
       texto: 'O token salvo foi rejeitado por ' + nome + '.' + detalhe + infoExp +
-        ' Use o PAINEL_TOKEN permanente do site (ou gere um novo token) e cole no 🔑 desta coluna.'
+        ' Use o secret ' + envVar + ' do projeto Cloudflare deste site (ou gere um novo token) e cole no 🔑 desta coluna.'
     };
   }
   if (e === 'timeout') {
@@ -763,7 +776,7 @@ function buildSiteColumn(site, leadsAtivos, leadsArquivados) {
   const total = leadsAtivos.length + leadsArquivados.length;
   const tokenBtn = precisaToken
     ? '<button class="token-btn" type="button" title="' +
-        (temToken ? 'Token configurado neste navegador — clique para trocar' : 'Configurar token de leitura deste site') +
+        (temToken ? 'Token configurado neste navegador — clique para trocar' : 'Configurar o token de leitura deste site (secret ' + tokenEnvDe(site) + ')') +
       '">' + (temToken ? '🔑✓' : '🔑') + '</button>'
     : '';
   col.innerHTML =
@@ -793,6 +806,7 @@ function buildSiteColumn(site, leadsAtivos, leadsArquivados) {
       const digitado = window.prompt(
         'Token de leitura de ' + (site.full || site.abv) +
         '\n\nCole APENAS o token (sem "Bearer", sem aspas).' +
+        '\nÉ o secret ' + tokenEnvDe(site) + ' do projeto Cloudflare deste site.' +
         '\nOK com o campo vazio remove o token salvo. Cancelar mantém como está.' +
         (atual ? '\n\nHoje há um token salvo com ' + atual.length + ' caracteres.' : ''),
         ''
@@ -875,9 +889,13 @@ function openModal(l, mode) {
   html += '<h3>' + esc(leadName(l)) + '</h3>';
   if (phone) html += '<div class="modal-phone">📱 ' + esc(phone) + '</div>';
   if (leadEmail(l)) html += fieldHTML('E-mail', leadEmail(l));
-  if (leadVehicle(l)) html += fieldHTML('Veículo / Empresa', leadVehicle(l));
+  const veiculo = leadVehicle(l);
+  const regiao = leadRegion(l);
+  if (veiculo) html += fieldHTML('Veículo / Empresa', veiculo);
   if (leadService(l)) html += fieldHTML('Serviço / Tipo', leadService(l));
-  if (leadRegion(l)) html += fieldHTML('Bairro / Região', leadRegion(l));
+  // Quando o único dado de localização é a unidade (Baden), ela já aparece em
+  // "Veículo / Empresa" — evita o mesmo texto repetido em dois campos.
+  if (regiao && regiao !== veiculo) html += fieldHTML('Bairro / Região', regiao);
   if (l.pagina) html += fieldHTML('Página de Origem', l.pagina);
   if (l.tipo) html += fieldHTML('Tipo', l.tipo);
   if (leadNotes(l)) html += '<div class="field"><div class="f-label">Sintoma / Relato</div>' +
