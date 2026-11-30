@@ -33,6 +33,61 @@ function registroCentral() {
 
 const SITES = registroCentral();
 
+/* Coluna explícita para leads cuja origem não é reconhecida. Nunca jogamos
+   esses registros em SITES[0]: era isso que empilhava leads de FG Car, Portal
+   Molde e SOSSEO dentro de "Câmbio Campinas" (e a migração gravava a troca). */
+const SITE_DESCONHECIDO = {
+  key: '__desconhecido',
+  abv: 'Origem ?',
+  full: 'Origem não identificada',
+  url: '',
+  auth: 'public',
+  domain: '',
+  desconhecida: true
+};
+
+/* Valores de `source` que são canal de captação, não site de origem. */
+const CANAIS_ORIGEM = [
+  'whatsapp', 'wpp', 'whats', 'site', 'organico', 'orgânico', 'google', 'gmaps',
+  'instagram', 'facebook', 'meta', 'direto', 'indicacao', 'indicação', 'popup',
+  'formulario', 'formulário', 'email', 'e-mail', 'telefone', 'ligacao', 'ligação'
+];
+
+/* Mapa por domínio: sinal mais confiável depois do `key`. Vários endpoints não
+   enviam siteName (FG Car, Portal Molde) e o SOSSEO envia `source` = canal. */
+const MAPA_DOMINIOS = [
+  ['cambioautomaticocampinas', 'cambio-campinas'],
+  ['cambioautomaticoosasco', 'cambio-osasco'],
+  ['cambioautomaticopiracicaba', 'cambio-piracicaba'],
+  ['badenrodasepneus', 'baden'],
+  ['mecanicacampinas', 'mecanica-campinas'],
+  ['mecanicaosasco', 'mecanica-osasco'],
+  ['funilariaosasco', 'fgcar'],
+  ['portalmoldeinjecao', 'portal-molde'],
+  ['psicanalisealmaeluz', 'psicanalise'],
+  ['sosseo-crm', 'sosseo'],
+  ['sosseo.com.br', 'sosseo']
+];
+
+/* Último recurso: palavras do nome do site / origem / página. */
+const MAPA_PALAVRAS = [
+  ['cambio', 'campinas', 'cambio-campinas'],
+  ['cambio', 'osasco', 'cambio-osasco'],
+  ['piracicaba', '', 'cambio-piracicaba'],
+  ['baden', '', 'baden'],
+  ['pneus', '', 'baden'],
+  ['mecanica', 'campinas', 'mecanica-campinas'],
+  ['mecanica', 'osasco', 'mecanica-osasco'],
+  ['molde', '', 'portal-molde'],
+  ['injec', '', 'portal-molde'],
+  ['funilaria', '', 'fgcar'],
+  ['fg car', '', 'fgcar'],
+  ['psic', '', 'psicanalise'],
+  ['alma', '', 'psicanalise'],
+  ['sosseo', '', 'sosseo'],
+  ['agencia', '', 'sosseo']
+];
+
 const STORAGE_KEY = 'crm_geral_sosseo_v2';
 
 // Autenticação: usa o MESMO backend do CRM SOSSEO (mesma senha).
@@ -64,9 +119,12 @@ function migrateState(s) {
   Object.keys(s.archived).forEach(function (oldKey) {
     var l = s.archived[oldKey];
     if (!l || typeof l !== 'object') return;
-    var st = siteOf(l);
-    var fp = st.key + '::' + leadId(l);
-    nextArc[fp] = Object.assign({}, l, { _id: fp, _siteKey: st.key });
+    // A chave de origem gravada é PRESERVADA, mesmo que hoje não exista no
+    // registro central. Reescrever aqui era o que movia leads de origem
+    // desconhecida para SITES[0]; agora eles caem na coluna "Origem ?".
+    var chave = String(l._siteKey || l.siteKey || '') || SITE_DESCONHECIDO.key;
+    var fp = chave + '::' + leadId(l);
+    nextArc[fp] = Object.assign({}, l, { _id: fp, _siteKey: chave });
   });
   s.archived = nextArc;
   return s;
@@ -76,7 +134,19 @@ function loadState() {
   var s = null;
   try { s = JSON.parse(localStorage.getItem(STORAGE_KEY)); }
   catch (e) { s = null; }
-  return migrateState(s || defaultState());
+  try {
+    return migrateState(s || defaultState());
+  } catch (e) {
+    // Nunca deixa o painel morrer por estado corrompido ou registro ausente:
+    // preserva o que der para preservar e segue com um estado mínimo válido.
+    console.error('painel-geral: falha ao migrar o estado salvo', e);
+    var bruto = (s && typeof s === 'object') ? s : {};
+    return {
+      archived: (bruto.archived && typeof bruto.archived === 'object') ? bruto.archived : {},
+      trash: (bruto.trash && typeof bruto.trash === 'object') ? bruto.trash : {},
+      notes: (bruto.notes && typeof bruto.notes === 'object') ? bruto.notes : {}
+    };
+  }
 }
 function saveState(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
 
@@ -248,9 +318,10 @@ function leadSig(l) {
   return parts.join('|');
 }
 
-function leadName(l) { return l.contact || l.nome || l.company || '---'; }
+function leadName(l) { return l.contact || l.nome || l.company || l.empresa || '---'; }
 function leadPhone(l) { return l.phone || l.telefone || ''; }
-function leadVehicle(l) { return l.company || l.veiculo || l.vehicle || ''; }
+// `empresa` é usado pelo Portal Molde; `company` pelo SOSSEO/sosseo-crm.
+function leadVehicle(l) { return l.company || l.empresa || l.veiculo || l.vehicle || ''; }
 function leadService(l) { return l.service || l.servico || ''; }
 function leadNotes(l) { return l.notes || l.detalhes || l.relato || ''; }
 function leadRegion(l) { return l.bairro || l.region || l.cidade || ''; }
@@ -263,36 +334,50 @@ function siteByKey(key) {
   return null;
 }
 
-/* Resolve a fonte de um lead pelo `key` (preferencial) ou pelo texto de origem.
-   Nunca usa posição no array: a ordem vem do registro central e pode mudar. */
+/* Devolve a chave de origem SOMENTE quando ela existe no registro central.
+   Não confunde "chave desconhecida" com "sem chave": as duas caem na coluna
+   "Origem não identificada". */
+function siteKeyValida(l) {
+  if (!l || typeof l !== 'object') return '';
+  var k = String(l._siteKey || l.siteKey || '');
+  return (k && siteByKey(k)) ? k : '';
+}
+
+/* Resolve a fonte de um lead: `key` → domínio → palavras de siteName/origem.
+   `source` só é considerado quando NÃO é canal (WhatsApp, Site, Google…).
+   Sem correspondência, devolve SITE_DESCONHECIDO — nunca SITES[0]. */
 function siteOf(l) {
-  const porKey = (l && (l._siteKey || l.siteKey)) ? siteByKey(l.siteKey || l._siteKey) : null;
+  if (!l || typeof l !== 'object') return SITE_DESCONHECIDO;
+
+  var porKey = (l._siteKey || l.siteKey) ? siteByKey(l._siteKey || l.siteKey) : null;
   if (porKey) return porKey;
-  const src = String((l && (l.source || l.siteName)) || '').toLowerCase();
-  const mapa = [
-    ['cambio', 'campinas', 'cambio-campinas'],
-    ['cambio', 'osasco', 'cambio-osasco'],
-    ['piracicaba', '', 'cambio-piracicaba'],
-    ['baden', '', 'baden'],
-    ['pneus', '', 'baden'],
-    ['mecanica', 'campinas', 'mecanica-campinas'],
-    ['mecanica', 'osasco', 'mecanica-osasco'],
-    ['molde', '', 'portal-molde'],
-    ['injec', '', 'portal-molde'],
-    ['funilaria', '', 'fgcar'],
-    ['fg', '', 'fgcar'],
-    ['psic', '', 'psicanalise'],
-    ['alma', '', 'psicanalise'],
-    ['sosseo', '', 'sosseo'],
-    ['agencia', '', 'sosseo']
-  ];
-  for (var i = 0; i < mapa.length; i++) {
-    if (src.indexOf(mapa[i][0]) === -1) continue;
-    if (mapa[i][1] && src.indexOf(mapa[i][1]) === -1) continue;
-    const achado = siteByKey(mapa[i][2]);
+
+  var partes = [];
+  if (l.siteName) partes.push(String(l.siteName));
+  if (l.site) partes.push(String(l.site));
+  if (l.siteUrl) partes.push(String(l.siteUrl));
+  if (l.dominio) partes.push(String(l.dominio));
+  if (l.origem) partes.push(String(l.origem));
+  if (l.pagina) partes.push(String(l.pagina));
+  var fonte = String(l.source || '').trim().toLowerCase();
+  var ehCanal = !fonte || CANAIS_ORIGEM.indexOf(fonte) !== -1 || CANAIS_ORIGEM.some(function (c) {
+    return fonte.indexOf(c + ' ') === 0 || fonte.indexOf(c + ':') === 0;
+  });
+  if (!ehCanal) partes.push(String(l.source));
+  var texto = partes.join(' ').toLowerCase();
+
+  for (var d = 0; d < MAPA_DOMINIOS.length; d++) {
+    if (texto.indexOf(MAPA_DOMINIOS[d][0]) === -1) continue;
+    var porDominio = siteByKey(MAPA_DOMINIOS[d][1]);
+    if (porDominio) return porDominio;
+  }
+  for (var i = 0; i < MAPA_PALAVRAS.length; i++) {
+    if (texto.indexOf(MAPA_PALAVRAS[i][0]) === -1) continue;
+    if (MAPA_PALAVRAS[i][1] && texto.indexOf(MAPA_PALAVRAS[i][1]) === -1) continue;
+    var achado = siteByKey(MAPA_PALAVRAS[i][2]);
     if (achado) return achado;
   }
-  return SITES[0];
+  return SITE_DESCONHECIDO;
 }
 
 /* --------------------------- COLETA DE DADOS ------------------------------ */
@@ -434,8 +519,10 @@ function indexSigs(which) {
 function applyLeads(perSite) {
   const raw = [];
   perSite.forEach(function (list, i) {
+    const site = SITES[i];
+    if (!site) return;
     (list || []).forEach(function (l) {
-      if (l && typeof l === 'object') raw.push(Object.assign({}, l, { siteKey: SITES[i].key }));
+      if (l && typeof l === 'object') raw.push(Object.assign({}, l, { siteKey: site.key }));
     });
   });
 
@@ -510,30 +597,45 @@ function render() {
   const board = document.getElementById('board');
   board.innerHTML = '';
 
-  // Colunas dos sites = SOMENTE leads arquivados (guardados com dados no state)
-  const archivedBySite = {};
+  // Colunas dos sites = leads ATIVOS daquela fonte (Nova Entrada) + arquivados.
+  // Leads de origem não reconhecida vão para a coluna "Origem ?".
+  const ativosPorSite = {};
+  allLeads.forEach(l => {
+    const chave = (l._site && l._site.key) || SITE_DESCONHECIDO.key;
+    (ativosPorSite[chave] = ativosPorSite[chave] || []).push(l);
+  });
+
+  const arquivadosPorSite = {};
   Object.keys(state.archived || {}).forEach(id => {
     const l = state.archived[id];
-    if (!l || !l._siteKey) return;
-    archivedBySite[l._siteKey] = archivedBySite[l._siteKey] || [];
-    archivedBySite[l._siteKey].push(l);
+    if (!l || typeof l !== 'object') return;
+    const chave = siteKeyValida(l) || SITE_DESCONHECIDO.key;
+    (arquivadosPorSite[chave] = arquivadosPorSite[chave] || []).push(l);
   });
-  // Ordena os leads de cada coluna do mais recente (topo) para o mais antigo
-  Object.keys(archivedBySite).forEach(siteKey => {
-    archivedBySite[siteKey].sort((a, b) => (b._ts || 0) - (a._ts || 0));
+  Object.keys(arquivadosPorSite).forEach(chave => {
+    arquivadosPorSite[chave].sort((a, b) => (b._ts || 0) - (a._ts || 0));
   });
 
   board.appendChild(buildEntradaColumn());
   SITES.forEach(site => {
-    const leadsSite = archivedBySite[site.key] || [];
-    board.appendChild(buildSiteColumn(site, leadsSite));
+    board.appendChild(buildSiteColumn(
+      site,
+      ativosPorSite[site.key] || [],
+      arquivadosPorSite[site.key] || []
+    ));
   });
 
+  // Coluna extra só quando existe algo sem origem reconhecida.
+  const ativosDesc = ativosPorSite[SITE_DESCONHECIDO.key] || [];
+  const arquivadosDesc = arquivadosPorSite[SITE_DESCONHECIDO.key] || [];
+  if (ativosDesc.length || arquivadosDesc.length) {
+    board.appendChild(buildSiteColumn(SITE_DESCONHECIDO, ativosDesc, arquivadosDesc));
+  }
+
+  const totalArquivados = Object.values(state.archived || {}).filter(Boolean).length;
   document.getElementById('statEntrada').textContent = allLeads.length;
-  document.getElementById('statTotal').textContent = allLeads.length +
-    Object.values(state.archived || {}).filter(Boolean).length;
-  document.getElementById('statArquivados').textContent =
-    Object.values(state.archived || {}).filter(Boolean).length;
+  document.getElementById('statTotal').textContent = allLeads.length + totalArquivados;
+  document.getElementById('statArquivados').textContent = totalArquivados;
 }
 
 function buildEntradaColumn() {
@@ -563,11 +665,37 @@ function buildEntradaColumn() {
   return col;
 }
 
-function buildSiteColumn(site, archivedLeads) {
+function grupoLabel(texto) {
+  const el = document.createElement('div');
+  el.className = 'grupo-label';
+  el.textContent = texto;
+  return el;
+}
+
+/* Card de lead dentro da coluna de um site.
+   modo 'entrada' = lead ainda não arquivado (recebe o selo "Novo" e o modal
+   abre com o botão "Arquivar →"); modo 'site' = já arquivado. */
+function buildLeadCard(l, modo) {
+  const dTemp = new Date(l._ts || Date.now());
+  const d = isNaN(dTemp.getTime()) ? new Date() : dTemp;
+  const card = document.createElement('div');
+  card.className = 'card' + (modo === 'entrada' ? ' card-novo' : '');
+  card.innerHTML =
+    (modo === 'entrada' ? '<span class="selo-novo">Novo</span>' : '') +
+    '<div class="card-title">' + esc(leadName(l)) + '</div>' +
+    (leadPhone(l) ? '<div class="card-phone">' + esc(leadPhone(l)) + '</div>' : '') +
+    (leadVehicle(l) ? '<div class="card-veiculo">' + esc(leadVehicle(l)) + '</div>' : '') +
+    '<div class="card-date">' + fmtDate(d) + ' ' + fmtTime(d) + '</div>';
+  card.addEventListener('click', function () { openModal(l, modo); });
+  return card;
+}
+
+function buildSiteColumn(site, leadsAtivos, leadsArquivados) {
   const col = document.createElement('section');
-  col.className = 'column';
+  col.className = 'column' + (site.desconhecida ? ' desconhecida' : '');
   const precisaToken = !!(site.auth && site.auth !== 'public');
   const temToken = precisaToken && !!siteToken(site.key);
+  const total = leadsAtivos.length + leadsArquivados.length;
   const tokenBtn = precisaToken
     ? '<button class="token-btn" type="button" title="' +
         (temToken ? 'Token configurado neste navegador — clique para trocar' : 'Configurar token de leitura deste site') +
@@ -575,7 +703,7 @@ function buildSiteColumn(site, archivedLeads) {
     : '';
   col.innerHTML =
     '<header class="column-head"><h2>' + esc(site.abv) + '</h2>' +
-    '<span class="count">' + archivedLeads.length + '</span>' + tokenBtn + '</header>';
+    '<span class="count">' + total + '</span>' + tokenBtn + '</header>';
   const body = document.createElement('div');
   body.className = 'column-body';
 
@@ -608,25 +736,23 @@ function buildSiteColumn(site, archivedLeads) {
     });
   }
 
-  if (archivedLeads.length === 0) {
+  if (leadsAtivos.length) {
+    body.appendChild(grupoLabel('Novos · ' + leadsAtivos.length));
+    leadsAtivos.forEach(l => body.appendChild(buildLeadCard(l, 'entrada')));
+  }
+  if (leadsArquivados.length) {
+    body.appendChild(grupoLabel('Arquivados · ' + leadsArquivados.length));
+    leadsArquivados.forEach(l => body.appendChild(buildLeadCard(l, 'site')));
+  }
+
+  if (!total) {
     const vazio = document.createElement('div');
     vazio.className = 'empty-state';
     if (info && info.tipo === 'sem-credencial') vazio.textContent = 'Aguardando token — use o 🔑 no topo desta coluna.';
     else if (info) vazio.textContent = 'Nenhum lead carregado desta fonte.';
+    else if (site.desconhecida) vazio.textContent = 'Nenhum lead com origem não identificada.';
     else vazio.textContent = 'Sem leads';
     body.appendChild(vazio);
-  } else {
-    archivedLeads.forEach(l => {
-      const d = new Date(l._ts);
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML =
-        '<div class="card-title">' + esc(leadName(l)) + '</div>' +
-        (leadPhone(l) ? '<div class="card-phone">' + esc(leadPhone(l)) + '</div>' : '') +
-        '<div class="card-date">' + fmtDate(d) + ' ' + fmtTime(d) + '</div>';
-      card.addEventListener('click', function () { openModal(l, 'site'); });
-      body.appendChild(card);
-    });
   }
 
   col.appendChild(body);
@@ -647,9 +773,9 @@ function fieldHTML(label, value) {
 function openModal(l, mode) {
   // Leads arquivados foram guardados com _siteKey (não _site). Normaliza.
   if (!l._site && l._siteKey) {
-    l = Object.assign({}, l, { _site: SITES.find(function (s) { return s.key === l._siteKey; }) || SITES[0] });
+    l = Object.assign({}, l, { _site: siteByKey(l._siteKey) || SITE_DESCONHECIDO });
   }
-  if (!l || !l._site) l = Object.assign({}, l || {}, { _site: SITES[0], _ts: Date.now(), _id: 'fallback' });
+  if (!l || !l._site) l = Object.assign({}, l || {}, { _site: SITE_DESCONHECIDO, _ts: Date.now(), _id: 'fallback' });
   currentLead = l;
   currentMode = mode;
   const dTemp = new Date(l._ts || Date.now());
@@ -1117,6 +1243,17 @@ function init() {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeModal(); closeTrashModal(); }
   });
+
+  // Registro central ausente: avisa e segue (o login continua funcionando,
+  // mas nenhuma fonte é consultada). Sem isso o painel ficava mudo em "0".
+  if (!SITES.length) {
+    const aviso = document.getElementById('errorBanner');
+    if (aviso) {
+      aviso.classList.remove('hidden');
+      aviso.textContent = 'O registro central de sites (/js/sites-sosseo.js) não carregou: nenhuma fonte pôde ser consultada. Recarregue a página; se persistir, confira o deploy desse arquivo.';
+    }
+    setStatus('Registro central de sites não carregou (/js/sites-sosseo.js).');
+  }
 
   pruneTrash(); // aplica retenção de 6 meses já na inicialização
 

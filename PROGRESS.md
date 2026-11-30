@@ -12,6 +12,35 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-11-30 — Painel Geral v12: leads nas colunas do site, origem segura e cache do registro
+- **Colunas por site agora exibem os leads ATIVOS daquela fonte** (`allLeads`) além dos
+  arquivados, separados por "Novos · N" e "Arquivados · N". O lead novo recebe selo
+  discreto **Novo**, borda âmbar e o modal abre com "Arquivar →" (ao arquivar, o card
+  migra na hora para o grupo de arquivados).
+- **`siteOf()` seguro:** prioriza `siteName`, ignora `source` quando é canal
+  (`WhatsApp`, `Site`, `Google`…), resolve por **domínio**
+  (`mecanicaosasco.com.br`, `portalmoldeinjecao.com.br`, `sosseo-crm`…) e **nunca**
+  cai em `SITES[0]`: sem correspondência o lead vai para a coluna explícita
+  **"Origem ?"** (`__desconhecido`). Fim do empilhamento em Câmbio Campinas, que
+  acontecia com FG Car, Portal Molde e SOSSEO (payloads sem `siteName`).
+- **Migração não reescreve mais `_siteKey` desconhecida:** a chave original é
+  preservada e só a renderização decide a coluna (antes a migração gravava
+  `SITES[0]` e a troca era persistida no próximo save).
+- **Guarda de carregamento:** `loadState()` agora tem `try/catch` (estado corrompido
+  ou registro ausente não derruba mais o script) e `init()` mostra banner quando
+  `/js/sites-sosseo.js` não carrega, em vez de ficar mudo em "0".
+- **`_headers`:** `/js/sites-sosseo.js` passou a `no-store, no-cache, must-revalidate`
+  (o `/js/*` continua com 7 dias para os demais arquivos) — atualização de `auth`
+  e URLs do registro vale no próximo carregamento.
+- **Campos:** `empresa` (usado pelo Portal Molde) aceito em `leadName` e
+  `leadVehicle`; cartões das colunas passaram a exibir veículo/empresa.
+- Cache-busting: `style.css?v=12` e `app.js?v=12`.
+- Validação: `node --check` no `app.js`; `seo_checker` 141 achados legados (baseline),
+  `geo_checker` 92% aprovado, `validar-ga4-sosseo.mjs` 0 erros; testes headless em
+  produção (colunas com "Novos", arquivamento pela coluna, coluna "Origem ?" e
+  registro bloqueado sem crash).
+
+
 ### 2026-11-30 — Painel Geral: fonte única de sites + avisos de credencial x token recusado
 - **Fim da cópia divergente:** `painel-geral/app.js` não mantém mais um array `SITES`
   próprio — passou a consumir `window.SOSSEO_SITES` (`js/sites-sosseo.js`, carregado

@@ -12,6 +12,11 @@
 /js/*
   Cache-Control: public, max-age=604800
 
+# Registro central dos painéis: precisa refletir o deploy na hora (auth/URLs).
+# Sem esta regra ele ficava 7 dias em cache e a autenticação dos sites atrasava.
+/js/sites-sosseo.js
+  Cache-Control: no-store, no-cache, must-revalidate
+
 # --- Painéis internos: nunca indexar, nunca guardar em cache --------------
 /painel-leads/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
