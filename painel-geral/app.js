@@ -298,7 +298,8 @@ function erroLegivel(site, erro) {
       '. Falta Access-Control-Allow-Origin no endpoint (ou o domínio está fora da lista permitida).';
   }
   if (/^token inválido \(HTTP 40[13]\)$/i.test(e)) {
-    return '🔒 Token recusado por ' + nome + ' (' + e.replace('token inválido ', '') + '). Confira o token no cadeado da coluna.';
+    const codigo = (e.match(/HTTP (\d{3})/) || [])[1] || '401';
+    return '🔒 Token recusado por ' + nome + ' (HTTP ' + codigo + '). Confira o token no cadeado da coluna.';
   }
   if (/^HTTP 40[13]$/i.test(e)) {
     return '🔒 Acesso negado por ' + nome + ' (' + e + '). Sem permissão para ler os leads.';
