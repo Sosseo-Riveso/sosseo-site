@@ -12,6 +12,31 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-11-30 — CRM Geral: Baden e Câmbio Piracicaba passam a entregar leads + erros visíveis
+- **Causa raiz encontrada:** os dois endpoints respondiam **sem**
+  `Access-Control-Allow-Origin`. O painel roda em `sosseo.com.br` e o navegador
+  descartava a resposta (`Failed to fetch`), então as colunas "Baden Pneus" e
+  "Câmbio Pirac" ficavam sem leads mesmo com token configurado. Os outros 8 sites
+  já respondiam com `Access-Control-Allow-Origin: *`.
+- **Correção nos backends dos clientes** (commits nos repositórios
+  `badenrodasepneus` e `cambioautomaticopiracicaba`): allowlist de origens
+  (`sosseo.com.br`, `www`, o próprio domínio), `Vary: Origin`,
+  `Access-Control-Allow-Methods: GET, POST, OPTIONS` e
+  `Access-Control-Allow-Headers` (`Content-Type, x-crm-token` na Baden;
+  `Content-Type, Authorization` no Piracicaba), aplicados a todas as respostas e
+  ao preflight `OPTIONS`. O `POST` público de cada site seguiu intacto.
+- **`painel-geral/app.js`:** novo `erroLegivel()` traduz a falha por fonte
+  (`token não configurado`, `timeout`, bloqueio de rede/CORS, `HTTP 401/403/5xx`)
+  e `buildSiteColumn()` renderiza o aviso `.site-error` dentro da coluna, em vez
+  de mostrar "Sem leads" silenciosamente; a barra de status passou a informar
+  quantas fontes falharam.
+- **`painel-geral/style.css`:** bloco `.site-error` (card vermelho discreto);
+  `index.html` com `style.css?v=10` e `app.js?v=10` (cache-busting).
+- **Validação:** `node --check` no `app.js`; pré-commit `--strict` dos dois
+  clientes em 100/100 (0 avisos); teste headless em `https://sosseo.com.br`
+  confirmando `Failed to fetch` → agora resolvido após o deploy dos clientes.
+
+
 ### 2026-11-20 — Painel de leads: Baden Rodas e Câmbio Piracicaba integrados
 - Criado `js/sites-sosseo.js` (`window.SOSSEO_SITES`) como **registro central** dos
   10 sites monitorados, já com `badenrodasepneus.com.br` (auth `?token=`) e

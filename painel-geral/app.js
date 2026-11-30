@@ -282,6 +282,36 @@ function siteToken(key) {
   try { return localStorage.getItem('sosseo_site_token_' + key) || ''; } catch (e) { return ''; }
 }
 
+/* Traduz o erro cru de fetchSource() em texto acionável para o operador.
+   O ponto do painel é nunca mais mostrar "Sem leads" quando a coleta falhou. */
+function erroLegivel(site, erro) {
+  const e = String(erro || '');
+  const nome = (site && (site.full || site.abv)) || 'esta fonte';
+  if (e === 'token não configurado') {
+    return '🔑 Token não configurado. Clique no cadeado do cabeçalho da coluna e cole o token de leitura de ' + nome + '.';
+  }
+  if (e === 'timeout') {
+    return '⏱ O endpoint de ' + nome + ' não respondeu em 20 segundos (timeout). Tente "⟳ Atualizar".';
+  }
+  if (/failed to fetch|networkerror|load failed|network request failed/i.test(e)) {
+    return '🚫 Bloqueio de rede/CORS: o navegador recusou a resposta de ' + nome +
+      '. Falta Access-Control-Allow-Origin no endpoint (ou o domínio está fora da lista permitida).';
+  }
+  if (/^token inválido \(HTTP 40[13]\)$/i.test(e)) {
+    return '🔒 Token recusado por ' + nome + ' (' + e.replace('token inválido ', '') + '). Confira o token no cadeado da coluna.';
+  }
+  if (/^HTTP 40[13]$/i.test(e)) {
+    return '🔒 Acesso negado por ' + nome + ' (' + e + '). Sem permissão para ler os leads.';
+  }
+  if (/^HTTP 5\d\d$/i.test(e)) {
+    return '⚠ ' + nome + ' respondeu ' + e + ' (erro no servidor de origem).';
+  }
+  if (/^HTTP 4\d\d$/i.test(e)) {
+    return '⚠ ' + nome + ' respondeu ' + e + ' (endpoint recusou a requisição).';
+  }
+  return '⚠ Falha ao puxar leads de ' + nome + ': ' + e;
+}
+
 async function fetchSource(site) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20000);
@@ -398,8 +428,10 @@ async function refreshAll() {
   }
 
   const now = new Date();
+  const falhas = Object.keys(sourceErrors).length;
   setStatus('Última atualização: ' + fmtDate(now) + ' ' + fmtTime(now) + ' — ' +
-    allLeads.length + ' na Entrada');
+    allLeads.length + ' na Entrada' +
+    (falhas ? ' · ' + falhas + ' fonte(s) com falha de conexão' : ''));
 }
 
 /* ----------------------------- RENDER DO BOARD ---------------------------- */
@@ -477,6 +509,16 @@ function buildSiteColumn(site, archivedLeads) {
   const body = document.createElement('div');
   body.className = 'column-body';
 
+  // Falha de coleta desta fonte (token, CORS, timeout, HTTP): mostra na coluna.
+  const erro = sourceErrors[site.key];
+  if (erro) {
+    const alerta = document.createElement('div');
+    alerta.className = 'site-error';
+    alerta.setAttribute('role', 'status');
+    alerta.innerHTML = '<strong>Falha ao puxar leads</strong><span>' + esc(erroLegivel(site, erro)) + '</span>';
+    body.appendChild(alerta);
+  }
+
   if (precisaToken) {
     const btn = col.querySelector('.token-btn');
     if (btn) btn.addEventListener('click', function () {
@@ -495,9 +537,12 @@ function buildSiteColumn(site, archivedLeads) {
   }
 
   if (archivedLeads.length === 0) {
-    body.innerHTML = '<div class="empty-state">' +
-      (precisaToken && !temToken ? 'Sem leads · 🔑 configure o token para puxar deste site' : 'Sem leads') +
-      '</div>';
+    const vazio = document.createElement('div');
+    vazio.className = 'empty-state';
+    vazio.textContent = precisaToken && !temToken
+      ? 'Sem leads · 🔑 configure o token para puxar deste site'
+      : (erro ? 'Nenhum lead carregado desta fonte.' : 'Sem leads');
+    body.appendChild(vazio);
   } else {
     archivedLeads.forEach(l => {
       const d = new Date(l._ts);
