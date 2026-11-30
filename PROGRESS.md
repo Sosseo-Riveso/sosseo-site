@@ -29,9 +29,10 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 - **Guarda de carregamento:** `loadState()` agora tem `try/catch` (estado corrompido
   ou registro ausente não derruba mais o script) e `init()` mostra banner quando
   `/js/sites-sosseo.js` não carrega, em vez de ficar mudo em "0".
-- **`_headers`:** `/js/sites-sosseo.js` passou a `no-store, no-cache, must-revalidate`
-  (o `/js/*` continua com 7 dias para os demais arquivos) — atualização de `auth`
-  e URLs do registro vale no próximo carregamento.
+- **`_headers`:** `/js/consentimento-cookies-sosseo.js` continua com 7 dias de cache e
+  `/js/sites-sosseo.js` passou a `no-store, no-cache, must-revalidate` (regras por
+  arquivo, para o header não sair concatenado) — atualização de `auth` e URLs do
+  registro vale no próximo carregamento.
 - **Campos:** `empresa` (usado pelo Portal Molde) aceito em `leadName` e
   `leadVehicle`; cartões das colunas passaram a exibir veículo/empresa.
 - Cache-busting: `style.css?v=12` e `app.js?v=12`.
