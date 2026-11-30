@@ -7,30 +7,31 @@
 
 /* ----------------------------- FONTES DE DADOS ---------------------------- */
 
-const SITES = [
-  { key: 'cambio-campinas',  abv: 'Câmbio Camp',   full: 'Câmbio Automático Campinas',
-    url: 'https://cambioautomaticocampinas.com.br/api/triagem' },
-  { key: 'cambio-osasco',    abv: 'Câmbio Osasc',  full: 'Câmbio Automático Osasco',
-    url: 'https://cambioautomaticoosasco.com.br/api/triagem' },
-  { key: 'mecanica-campinas',abv: 'Mec. Camp',     full: 'Mecânica Campinas',
-    url: 'https://mecanicacampinas.com.br/api/triagem' },
-  { key: 'mecanica-osasco',  abv: 'Mec. Osasc',    full: 'Mecânica Osasco',
-    url: 'https://mecanicaosasco.com.br/api/triagem' },
-  { key: 'portal-molde',     abv: 'Molde Injeção', full: 'Portal Molde Injeção',
-    url: 'https://portalmoldeinjecao.com.br/api/triagem' },
-  { key: 'fgcar',            abv: 'FG Car',        full: 'FG Car Funilaria',
-    url: 'https://sosseo-crm.sosseosites.workers.dev/api/fgcar-leads' },
-  { key: 'sosseo',           abv: 'SOSSEO',        full: 'SOSSEO (Agência)',
-    url: 'https://sosseo-crm.sosseosites.workers.dev/api/leads' },
-  { key: 'psicanalise',      abv: 'Psi Alma',      full: 'Psicanálise Alma e Luz',
-    url: 'https://psicanalisealmaeluz.com.br/api/triagem' },
-  { key: 'baden',            abv: 'Baden Pneus',   full: 'Baden Rodas e Pneus',
-    url: 'https://badenrodasepneus.com.br/api/lead', auth: 'token',
-    domain: 'https://badenrodasepneus.com.br/' },
-  { key: 'cambio-piracicaba',abv: 'Câmbio Pirac',  full: 'Câmbio Automático Piracicaba',
-    url: 'https://cambioautomaticopiracicaba.com.br/api/triagem', auth: 'bearer',
-    domain: 'https://cambioautomaticopiracicaba.com.br/' }
-];
+/* Fonte ÚNICA das fontes monitoradas: `js/sites-sosseo.js` (window.SOSSEO_SITES),
+   o mesmo registro consumido pelo /painel-leads/. Antes existia uma cópia própria
+   neste arquivo e ela ficou divergente: Câmbio Campinas e Osasco ganharam
+   autenticação nos sites (nov/2026) e o painel continuou chamando os endpoints
+   sem token, exibindo HTTP 401 a cada atualização.
+   Aqui só normalizamos o nome dos campos (leadsApi -> url, abrev -> abv). */
+
+function registroCentral() {
+  var lista = Array.isArray(window.SOSSEO_SITES) ? window.SOSSEO_SITES : [];
+  return lista
+    .filter(function (s) { return s && s.key && s.leadsApi; })
+    .map(function (s) {
+      return {
+        key: s.key,
+        abv: s.abrev || s.nome || s.key,
+        full: s.nome || s.abrev || s.key,
+        url: s.leadsApi,
+        // 'public' = endpoint aberto; 'bearer' = Authorization; 'token' = ?token=
+        auth: s.auth || 'public',
+        domain: s.siteUrl || ''
+      };
+    });
+}
+
+const SITES = registroCentral();
 
 const STORAGE_KEY = 'crm_geral_sosseo_v2';
 
@@ -255,21 +256,42 @@ function leadNotes(l) { return l.notes || l.detalhes || l.relato || ''; }
 function leadRegion(l) { return l.bairro || l.region || l.cidade || ''; }
 function leadEmail(l) { return l.email || ''; }
 
+function siteByKey(key) {
+  for (var i = 0; i < SITES.length; i++) {
+    if (SITES[i].key === key) return SITES[i];
+  }
+  return null;
+}
+
+/* Resolve a fonte de um lead pelo `key` (preferencial) ou pelo texto de origem.
+   Nunca usa posição no array: a ordem vem do registro central e pode mudar. */
 function siteOf(l) {
-  if (l.siteKey) return SITES.find(s => s.key === l.siteKey) || SITES[0];
-  if (l._siteKey) return SITES.find(s => s.key === l._siteKey) || SITES[0];
-  const src = String(l.source || l.siteName || '').toLowerCase();
-  if (src.includes('cambio') && src.includes('campinas')) return SITES[0];
-  if (src.includes('cambio') && src.includes('osasco'))  return SITES[1];
-  if (src.includes('mecanica') && src.includes('campinas')) return SITES[2];
-  if (src.includes('mecanica') && src.includes('osasco'))  return SITES[3];
-  if (src.includes('molde') || src.includes('injec'))     return SITES[4];
-  if (src.includes('fg') || src.includes('funilaria'))    return SITES[5];
-  if (src.includes('sosseo') || src.includes('agencia'))  return SITES[6];
-  if (src.includes('psic') || src.includes('alma'))       return SITES[7];
-  // Sites adicionados depois (busca por key evita depender da posição no array)
-  if (src.includes('baden') || src.includes('pneus'))     return SITES.find(s => s.key === 'baden') || SITES[0];
-  if (src.includes('piracicaba'))                         return SITES.find(s => s.key === 'cambio-piracicaba') || SITES[0];
+  const porKey = (l && (l._siteKey || l.siteKey)) ? siteByKey(l.siteKey || l._siteKey) : null;
+  if (porKey) return porKey;
+  const src = String((l && (l.source || l.siteName)) || '').toLowerCase();
+  const mapa = [
+    ['cambio', 'campinas', 'cambio-campinas'],
+    ['cambio', 'osasco', 'cambio-osasco'],
+    ['piracicaba', '', 'cambio-piracicaba'],
+    ['baden', '', 'baden'],
+    ['pneus', '', 'baden'],
+    ['mecanica', 'campinas', 'mecanica-campinas'],
+    ['mecanica', 'osasco', 'mecanica-osasco'],
+    ['molde', '', 'portal-molde'],
+    ['injec', '', 'portal-molde'],
+    ['funilaria', '', 'fgcar'],
+    ['fg', '', 'fgcar'],
+    ['psic', '', 'psicanalise'],
+    ['alma', '', 'psicanalise'],
+    ['sosseo', '', 'sosseo'],
+    ['agencia', '', 'sosseo']
+  ];
+  for (var i = 0; i < mapa.length; i++) {
+    if (src.indexOf(mapa[i][0]) === -1) continue;
+    if (mapa[i][1] && src.indexOf(mapa[i][1]) === -1) continue;
+    const achado = siteByKey(mapa[i][2]);
+    if (achado) return achado;
+  }
   return SITES[0];
 }
 
@@ -282,35 +304,71 @@ function siteToken(key) {
   try { return localStorage.getItem('sosseo_site_token_' + key) || ''; } catch (e) { return ''; }
 }
 
-/* Traduz o erro cru de fetchSource() em texto acionável para o operador.
-   O ponto do painel é nunca mais mostrar "Sem leads" quando a coleta falhou. */
+/* Traduz o erro cru de fetchSource() em um aviso acionável.
+   Devolve { tipo, titulo, texto }: `tipo` vira a classe CSS do card, para o
+   operador distinguir "sem credencial" (ação: configurar o 🔑) de "token
+   recusado" (ação: gerar um novo token) e de falha de rede/servidor. */
 function erroLegivel(site, erro) {
   const e = String(erro || '');
   const nome = (site && (site.full || site.abv)) || 'esta fonte';
-  if (e === 'token não configurado') {
-    return '🔑 Token não configurado. Clique no cadeado do cabeçalho da coluna e cole o token de leitura de ' + nome + '.';
+  const dica = site && site.auth === 'token'
+    ? 'O endpoint aceita o token estático do site (enviado como ?token=).'
+    : 'O endpoint aceita o token de sessão do painel do site (enviado como Authorization: Bearer).';
+
+  if (e === 'token não configurado' || /^credencial ausente/i.test(e)) {
+    return {
+      tipo: 'sem-credencial',
+      titulo: 'Credencial não configurada',
+      texto: 'Nenhum token salvo neste navegador para ' + nome + '. Clique no 🔑 do cabeçalho desta coluna e cole o token de leitura. ' + dica
+    };
+  }
+  if (/^token inválido \(HTTP 403\)$/i.test(e)) {
+    return {
+      tipo: 'recusado',
+      titulo: 'Token sem permissão (HTTP 403)',
+      texto: 'O token salvo em ' + nome + ' foi aceito, mas o perfil não pode ler leads. Gere um token com perfil autorizado no painel do site e atualize o 🔑.'
+    };
+  }
+  if (/^token inválido \(HTTP 401\)$/i.test(e)) {
+    return {
+      tipo: 'recusado',
+      titulo: 'Token recusado (HTTP 401)',
+      texto: 'O token salvo foi rejeitado por ' + nome + '. Tokens de sessão expiram em 12 h: entre no painel do site, gere um novo token e cole no 🔑 desta coluna.'
+    };
   }
   if (e === 'timeout') {
-    return '⏱ O endpoint de ' + nome + ' não respondeu em 20 segundos (timeout). Tente "⟳ Atualizar".';
+    return {
+      tipo: 'rede',
+      titulo: 'Sem resposta (timeout)',
+      texto: 'O endpoint de ' + nome + ' não respondeu em 20 segundos. Tente "⟳ Atualizar"; se persistir, verifique se o site está no ar.'
+    };
   }
   if (/failed to fetch|networkerror|load failed|network request failed/i.test(e)) {
-    return '🚫 Bloqueio de rede/CORS: o navegador recusou a resposta de ' + nome +
-      '. Falta Access-Control-Allow-Origin no endpoint (ou o domínio está fora da lista permitida).';
-  }
-  if (/^token inválido \(HTTP 40[13]\)$/i.test(e)) {
-    const codigo = (e.match(/HTTP (\d{3})/) || [])[1] || '401';
-    return '🔒 Token recusado por ' + nome + ' (HTTP ' + codigo + '). Confira o token no cadeado da coluna.';
-  }
-  if (/^HTTP 40[13]$/i.test(e)) {
-    return '🔒 Acesso negado por ' + nome + ' (' + e + '). Sem permissão para ler os leads.';
+    return {
+      tipo: 'rede',
+      titulo: 'Bloqueio de rede/CORS',
+      texto: 'O navegador recusou a resposta de ' + nome + '. Falta Access-Control-Allow-Origin no endpoint ou o domínio está fora da lista permitida.'
+    };
   }
   if (/^HTTP 5\d\d$/i.test(e)) {
-    return '⚠ ' + nome + ' respondeu ' + e + ' (erro no servidor de origem).';
+    return {
+      tipo: 'servidor',
+      titulo: 'Erro no site de origem',
+      texto: nome + ' respondeu ' + e + '. O problema está no servidor do site, não na credencial.'
+    };
   }
   if (/^HTTP 4\d\d$/i.test(e)) {
-    return '⚠ ' + nome + ' respondeu ' + e + ' (endpoint recusou a requisição).';
+    return {
+      tipo: 'http',
+      titulo: 'Requisição recusada',
+      texto: nome + ' respondeu ' + e + '. O endpoint recusou a chamada; confira a URL do registro central de sites.'
+    };
   }
-  return '⚠ Falha ao puxar leads de ' + nome + ': ' + e;
+  return {
+    tipo: 'outro',
+    titulo: 'Falha ao puxar leads',
+    texto: 'Erro ao consultar ' + nome + ': ' + e
+  };
 }
 
 async function fetchSource(site) {
@@ -318,19 +376,21 @@ async function fetchSource(site) {
   const timer = setTimeout(() => ctrl.abort(), 20000);
   const token = siteToken(site.key);
   let url = site.url;
-  // Sites com endpoint protegido: sem token no navegador, nem tenta (evita 401).
-  if (site.auth && site.auth !== 'public' && !token) {
-    sourceErrors[site.key] = 'token não configurado';
-    clearTimeout(timer);
-    return [];
-  }
   const opts = { signal: ctrl.signal, cache: 'no-store', headers: {} };
   if (token && site.auth === 'bearer') opts.headers.Authorization = 'Bearer ' + token;
   if (token && site.auth === 'token') {
     url += (url.indexOf('?') === -1 ? '?' : '&') + 'token=' + encodeURIComponent(token);
   }
   try {
+    // Sem token, a chamada é feita mesmo assim: se o endpoint estiver aberto
+    // (registro desatualizado, como já ocorreu com Mecânica e Psicanálise),
+    // os leads continuam aparecendo; se responder 401/403, o aviso na coluna
+    // pede a configuração do token. Isso evita "Sem leads" silencioso por
+    // divergência entre o registro central e o site.
     const res = await fetch(url, opts);
+    if ((res.status === 401 || res.status === 403) && !token) {
+      throw new Error('credencial ausente (HTTP ' + res.status + ')');
+    }
     if (res.status === 401 || res.status === 403) throw new Error('token inválido (HTTP ' + res.status + ')');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
@@ -411,6 +471,15 @@ function applyLeads(perSite) {
 }
 
 async function refreshAll() {
+  if (!SITES.length) {
+    setStatus('Registro central de sites não carregou (/js/sites-sosseo.js).');
+    const b = document.getElementById('errorBanner');
+    if (b) {
+      b.classList.remove('hidden');
+      b.textContent = 'O registro central de sites (/js/sites-sosseo.js) não carregou: nenhuma fonte pôde ser consultada. Recarregue a página; se persistir, confira o deploy desse arquivo.';
+    }
+    return;
+  }
   setStatus('Buscando leads...');
   sourceErrors = {};
   const perSite = SITES.map(function () { return null; });
@@ -510,13 +579,15 @@ function buildSiteColumn(site, archivedLeads) {
   const body = document.createElement('div');
   body.className = 'column-body';
 
-  // Falha de coleta desta fonte (token, CORS, timeout, HTTP): mostra na coluna.
+  // Falha de coleta desta fonte: o `tipo` define a cor do card e o texto
+  // orienta a ação (configurar token x gerar novo token x esperar o site).
   const erro = sourceErrors[site.key];
-  if (erro) {
+  const info = erro ? erroLegivel(site, erro) : null;
+  if (info) {
     const alerta = document.createElement('div');
-    alerta.className = 'site-error';
+    alerta.className = 'site-error site-error--' + info.tipo;
     alerta.setAttribute('role', 'status');
-    alerta.innerHTML = '<strong>Falha ao puxar leads</strong><span>' + esc(erroLegivel(site, erro)) + '</span>';
+    alerta.innerHTML = '<strong>' + esc(info.titulo) + '</strong><span>' + esc(info.texto) + '</span>';
     body.appendChild(alerta);
   }
 
@@ -540,9 +611,9 @@ function buildSiteColumn(site, archivedLeads) {
   if (archivedLeads.length === 0) {
     const vazio = document.createElement('div');
     vazio.className = 'empty-state';
-    vazio.textContent = precisaToken && !temToken
-      ? 'Sem leads · 🔑 configure o token para puxar deste site'
-      : (erro ? 'Nenhum lead carregado desta fonte.' : 'Sem leads');
+    if (info && info.tipo === 'sem-credencial') vazio.textContent = 'Aguardando token — use o 🔑 no topo desta coluna.';
+    else if (info) vazio.textContent = 'Nenhum lead carregado desta fonte.';
+    else vazio.textContent = 'Sem leads';
     body.appendChild(vazio);
   } else {
     archivedLeads.forEach(l => {

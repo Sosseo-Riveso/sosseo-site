@@ -13,6 +13,14 @@
              'token'   -> exige `?token=<token>` ou header `x-crm-token`
    - A consulta é somente leitura: o painel nunca grava no site de origem.
 
+   VERIFICAÇÃO DE AUTH (30/11/2026, GET sem credencial em cada endpoint):
+   - 401 (protegidos): cambio-campinas, cambio-osasco, cambio-piracicaba, baden
+   - 200 (abertos):    mecanica-campinas, mecanica-osasco, portal-molde,
+                       psicanalise, fgcar, sosseo
+   Os `auth` abaixo refletem essa medição. Os painéis tentam a leitura mesmo sem
+   token: se um site for protegido depois, aparece o aviso "credencial não
+   configurada" na coluna, em vez de uma coluna vazia silenciosa.
+
    COMO ADICIONAR UM SITE
    1. Inclua um objeto no array abaixo (key única, em kebab-case).
    2. Informe `leadsApi` (endpoint que devolve JSON com { leads: [...] }).
@@ -73,7 +81,7 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://mecanicacampinas.com.br/',
     painelUrl: '',
     leadsApi: 'https://mecanicacampinas.com.br/api/triagem',
-    auth: 'bearer'
+    auth: 'public'
   },
   {
     key: 'mecanica-osasco',
@@ -84,7 +92,7 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://mecanicaosasco.com.br/',
     painelUrl: '',
     leadsApi: 'https://mecanicaosasco.com.br/api/triagem',
-    auth: 'bearer'
+    auth: 'public'
   },
   {
     key: 'fgcar',
@@ -106,7 +114,7 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://portalmoldeinjecao.com.br/',
     painelUrl: '',
     leadsApi: 'https://portalmoldeinjecao.com.br/api/triagem',
-    auth: 'bearer'
+    auth: 'public'
   },
   {
     key: 'psicanalise',
@@ -117,7 +125,7 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://psicanalisealmaeluz.com.br/',
     painelUrl: '',
     leadsApi: 'https://psicanalisealmaeluz.com.br/api/triagem',
-    auth: 'bearer'
+    auth: 'public'
   },
   {
     key: 'sosseo',

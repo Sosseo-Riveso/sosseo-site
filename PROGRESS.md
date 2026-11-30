@@ -12,6 +12,36 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-11-30 — Painel Geral: fonte única de sites + avisos de credencial x token recusado
+- **Fim da cópia divergente:** `painel-geral/app.js` não mantém mais um array `SITES`
+  próprio — passou a consumir `window.SOSSEO_SITES` (`js/sites-sosseo.js`, carregado
+  antes do `app.js` no `index.html`) e só normaliza os nomes (`leadsApi→url`,
+  `abrev→abv`). Era essa duplicação que deixou **Câmbio Campinas** (auth em 17/11) e
+  **Câmbio Osasco** (auth em 25/11) recebendo HTTP 401: o painel chamava os endpoints
+  sem credencial e sem botão 🔑.
+- **`siteOf()` sem índices posicionais:** resolve por `key` e, no fallback, por mapa
+  texto→`key` (obrigatório agora que a ordem das colunas vem do registro central).
+- **`fetchSource()` resiliente:** não pula a fonte quando falta token; tenta a leitura
+  e, em 401/403 sem credencial, registra `credencial ausente`. Isso protege contra
+  divergência nos **dois** sentidos (site protegido marcado como público e vice-versa).
+- **Mensagens distintas na coluna:** `erroLegivel()` agora devolve
+  `{ tipo, titulo, texto }` e `buildSiteColumn()` aplica
+  `site-error--sem-credencial` (âmbar = configurar o 🔑),
+  `site-error--recusado` (vermelho = token expirado/recusado, HTTP 401/403),
+  `site-error--rede` (azul), `site-error--servidor` / `--http` (laranja).
+  Acabou o aviso genérico que mandava clicar num cadeado inexistente.
+- **Registro central corrigido:** `auth` ajustado à realidade medida em 30/11 —
+  `mecanica-campinas`, `mecanica-osasco`, `portal-molde` e `psicanalise` respondem
+  **200 sem token** (eram `bearer`); os quatro protegidos seguem
+  `cambio-campinas`, `cambio-osasco`, `cambio-piracicaba` (`bearer`) e `baden` (`token`).
+  `?v=2` do registro aplicado nos dois painéis.
+- **Cache-busting:** `painel-geral/index.html` com `style.css?v=11` e `app.js?v=11`.
+- **Validação:** `node --check` nos dois JS; `seo_checker` 141 achados legados
+  (baseline, sem regressão), `geo_checker` 92% aprovado, `validar-ga4-sosseo.mjs`
+  0 erros; teste headless em produção (11 colunas, 🔑 em Campinas/Osasco e avisos
+  distintos por tipo de falha).
+
+
 ### 2026-11-30 — CRM Geral: Baden e Câmbio Piracicaba passam a entregar leads + erros visíveis
 - **Causa raiz encontrada:** os dois endpoints respondiam **sem**
   `Access-Control-Allow-Origin`. O painel roda em `sosseo.com.br` e o navegador

@@ -120,27 +120,51 @@ body {
 
 .empty-state { font-size: 12px; color: #94a3b8; text-align: center; padding: 18px 6px; font-style: italic; }
 
-/* Aviso de falha de coleta por fonte (token, CORS, timeout, HTTP) */
+/* Aviso de falha de coleta por fonte. A cor indica a ação esperada:
+   âmbar = falta configurar o token; vermelho = token recusado;
+   azul = rede/timeout; laranja = erro no site de origem. */
 .site-error {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  background: #fef2f2;
-  border: 1px solid #fca5a5;
-  border-left: 4px solid var(--red);
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #94a3b8;
   border-radius: 8px;
   padding: 8px 9px;
   font-size: 11px;
   line-height: 1.35;
-  color: #7f1d1d;
+  color: #334155;
 }
 .site-error strong {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  color: #991b1b;
+  color: #475569;
 }
 .site-error span { word-break: break-word; }
+
+.site-error--sem-credencial {
+  background: #fffbeb; border-color: #fcd34d; border-left-color: #f59e0b; color: #78350f;
+}
+.site-error--sem-credencial strong { color: #92400e; }
+
+.site-error--recusado {
+  background: #fef2f2; border-color: #fca5a5; border-left-color: var(--red); color: #7f1d1d;
+}
+.site-error--recusado strong { color: #991b1b; }
+
+.site-error--rede {
+  background: #eff6ff; border-color: #93c5fd; border-left-color: #2563eb; color: #1e3a8a;
+}
+.site-error--rede strong { color: #1d4ed8; }
+
+.site-error--servidor,
+.site-error--http {
+  background: #fff7ed; border-color: #fdba74; border-left-color: #ea580c; color: #7c2d12;
+}
+.site-error--servidor strong,
+.site-error--http strong { color: #9a3412; }
 /* ===== Modal ===== */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 50;
