@@ -389,6 +389,41 @@ function siteToken(key) {
   try { return localStorage.getItem('sosseo_site_token_' + key) || ''; } catch (e) { return ''; }
 }
 
+/* Normaliza o valor do 🔑 (tanto na gravação quanto no envio):
+   remove o prefixo "Bearer " (case-insensitive), aspas nas pontas, quebras de
+   linha, tabulações e espaços externos. O miolo do token não é alterado — se
+   sobrar espaço no meio, o valor é tratado como inválido em fetchSource(). */
+function sanitizaToken(valor) {
+  var t = String(valor == null ? '' : valor);
+  for (var i = 0; i < 3; i++) {
+    t = t.replace(/[\r\n\t]+/g, ' ').trim();
+    t = t.replace(/^bearer\s+/i, '').trim();
+    t = t.replace(/^["']+|["']+$/g, '').trim();
+  }
+  return t;
+}
+
+function fmtDataHora(ts) {
+  var d = new Date(Number(ts));
+  if (isNaN(d.getTime())) return '';
+  return fmtDate(d) + ' ' + fmtTime(d);
+}
+
+/* Lê a expiração de um token de sessão (payload base64url com `exp` ou `e`).
+   Não expõe a assinatura: só a data/hora para o operador saber se venceu. */
+function expiracaoDoToken(token) {
+  var t = sanitizaToken(token);
+  var partes = t.split('.');
+  if (partes.length !== 2) return null;
+  try {
+    var b64 = partes[0].replace(/-/g, '+').replace(/_/g, '/');
+    var padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+    var dados = JSON.parse(atob(padded));
+    var exp = Number(dados.exp || dados.e || 0);
+    return exp > 0 ? exp : null;
+  } catch (e) { return null; }
+}
+
 /* Traduz o erro cru de fetchSource() em um aviso acionável.
    Devolve { tipo, titulo, texto }: `tipo` vira a classe CSS do card, para o
    operador distinguir "sem credencial" (ação: configurar o 🔑) de "token
@@ -407,18 +442,34 @@ function erroLegivel(site, erro) {
       texto: 'Nenhum token salvo neste navegador para ' + nome + '. Clique no 🔑 do cabeçalho desta coluna e cole o token de leitura. ' + dica
     };
   }
-  if (/^token inválido \(HTTP 403\)$/i.test(e)) {
+  if (e === 'token com espaço interno (formato inválido)') {
     return {
       tipo: 'recusado',
-      titulo: 'Token sem permissão (HTTP 403)',
-      texto: 'O token salvo em ' + nome + ' foi aceito, mas o perfil não pode ler leads. Gere um token com perfil autorizado no painel do site e atualize o 🔑.'
+      titulo: 'Token em formato inválido',
+      texto: 'O valor salvo em ' + nome + ' tem espaço ou quebra de linha no meio. Copie o token novamente e cole no 🔑 — sem "Bearer", sem aspas e sem quebras.'
     };
   }
-  if (/^token inválido \(HTTP 401\)$/i.test(e)) {
+  if (/^token inválido \(HTTP 40[13]\)/i.test(e)) {
+    const m = e.match(/^token inválido \(HTTP (40[13])\)(?: · (.*))?$/i);
+    const codigo = m ? m[1] : '401';
+    const detalhe = m && m[2] ? ' O site respondeu: “' + m[2] + '”.' : '';
+    const exp = expiracaoDoToken(siteToken(site && site.key));
+    const quando = exp ? fmtDataHora(exp) : '';
+    let infoExp;
+    if (quando) {
+      infoExp = (exp <= Date.now())
+        ? ' O token salvo EXPIROU em ' + quando + '.'
+        : ' O token salvo expira em ' + quando + '.';
+    } else if (site && site.auth === 'token') {
+      infoExp = ' Token estático não expira: confira se o valor é exatamente o do site.';
+    } else {
+      infoExp = ' Não foi possível ler a expiração no valor salvo.';
+    }
     return {
       tipo: 'recusado',
-      titulo: 'Token recusado (HTTP 401)',
-      texto: 'O token salvo foi rejeitado por ' + nome + '. Tokens de sessão expiram em 12 h: entre no painel do site, gere um novo token e cole no 🔑 desta coluna.'
+      titulo: codigo === '403' ? 'Token sem permissão (HTTP 403)' : 'Token recusado (HTTP 401)',
+      texto: 'O token salvo foi rejeitado por ' + nome + '.' + detalhe + infoExp +
+        ' Use o PAINEL_TOKEN permanente do site (ou gere um novo token) e cole no 🔑 desta coluna.'
     };
   }
   if (e === 'timeout') {
@@ -459,7 +510,14 @@ function erroLegivel(site, erro) {
 async function fetchSource(site) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20000);
-  const token = siteToken(site.key);
+  const token = sanitizaToken(siteToken(site.key));
+  // Espaço/quebra no meio do token = valor corrompido na colagem: avisa em vez
+  // de gastar uma requisição que voltaria 401 sem explicar o motivo.
+  if (token && site.auth !== 'public' && /\s/.test(token)) {
+    sourceErrors[site.key] = 'token com espaço interno (formato inválido)';
+    clearTimeout(timer);
+    return [];
+  }
   let url = site.url;
   const opts = { signal: ctrl.signal, cache: 'no-store', headers: {} };
   if (token && site.auth === 'bearer') opts.headers.Authorization = 'Bearer ' + token;
@@ -473,10 +531,17 @@ async function fetchSource(site) {
     // pede a configuração do token. Isso evita "Sem leads" silencioso por
     // divergência entre o registro central e o site.
     const res = await fetch(url, opts);
-    if ((res.status === 401 || res.status === 403) && !token) {
-      throw new Error('credencial ausente (HTTP ' + res.status + ')');
+    if (res.status === 401 || res.status === 403) {
+      // O corpo do backend diferencia "sessão expirada" de "não autorizado" e
+      // de "sem permissão de perfil" — vale mostrar isso no card da coluna.
+      let detalhe = '';
+      try {
+        const corpo = await res.json();
+        detalhe = String((corpo && (corpo.error || corpo.erro || corpo.message)) || '').trim();
+      } catch (e) { /* corpo não-JSON: segue sem detalhe */ }
+      const base = token ? 'token inválido' : 'credencial ausente';
+      throw new Error(base + ' (HTTP ' + res.status + ')' + (detalhe ? ' · ' + detalhe : ''));
     }
-    if (res.status === 401 || res.status === 403) throw new Error('token inválido (HTTP ' + res.status + ')');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     let list = Array.isArray(json) ? json : (Array.isArray(json.leads) ? json.leads : []);
@@ -722,15 +787,29 @@ function buildSiteColumn(site, leadsAtivos, leadsArquivados) {
   if (precisaToken) {
     const btn = col.querySelector('.token-btn');
     if (btn) btn.addEventListener('click', function () {
-      const novo = window.prompt(
+      const atual = siteToken(site.key);
+      // Campo SEMPRE vazio: evita concatenar o valor antigo com o novo quando
+      // a pessoa cola por cima do texto pre-existente.
+      const digitado = window.prompt(
         'Token de leitura de ' + (site.full || site.abv) +
-        '\n(o valor fica apenas neste navegador e não é gravado no repositório)',
-        siteToken(site.key)
+        '\n\nCole APENAS o token (sem "Bearer", sem aspas).' +
+        '\nOK com o campo vazio remove o token salvo. Cancelar mantém como está.' +
+        (atual ? '\n\nHoje há um token salvo com ' + atual.length + ' caracteres.' : ''),
+        ''
       );
-      if (novo === null) return;
+      if (digitado === null) return;
+      const limpo = sanitizaToken(digitado);
       try {
-        if (novo.trim()) localStorage.setItem('sosseo_site_token_' + site.key, novo.trim());
-        else localStorage.removeItem('sosseo_site_token_' + site.key);
+        if (!String(digitado).trim()) {
+          localStorage.removeItem('sosseo_site_token_' + site.key);
+          toast('Token removido.');
+        } else if (!limpo || /\s/.test(limpo)) {
+          toast('Token inválido: há espaço ou quebra de linha no meio. Copie novamente.');
+          return;
+        } else {
+          localStorage.setItem('sosseo_site_token_' + site.key, limpo);
+          if (limpo !== String(digitado).trim()) toast('Token normalizado (removido "Bearer"/aspas/espaços).');
+        }
       } catch (e) {}
       refreshAll();
     });

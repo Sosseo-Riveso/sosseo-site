@@ -12,6 +12,23 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-11-30 — CRM Geral v13: blindagem do token (colagem, sanitização e diagnóstico)
+- **Prompt do 🔑 agora abre VAZIO** (antes vinha pré-preenchido com o valor salvo, o que
+  concatenava valor antigo + novo quando se colava por cima). Texto explica: campo
+  vazio + OK remove o token; Cancelar mantém.
+- **`sanitizaToken()`** remove prefixo `Bearer ` (case-insensitive), aspas simples/duplas
+  nas pontas, quebras de linha/tabulações e espaços externos — aplicado **na gravação**
+  (🔑) e **no envio** (`fetchSource`). Valor com espaço no meio é recusado com aviso
+  ("Token em formato inválido") em vez de gerar um 401 sem explicação.
+- **Diagnóstico no card de erro:** o corpo do 401/403 do backend passa a ser lido
+  (`Sessão inválida ou expirada.`, `não autorizado`, 403 de perfil) e exibido no card;
+  `expiracaoDoToken()` decodifica o payload base64url e mostra **quando o token salvo
+  expira/expirou** (`exp`/`e`), sem expor a assinatura.
+- **Tokens permanentes habilitados** nos Workers de Câmbio Campinas (código +
+  `PAINEL_TOKEN`) e Osasco (secret `PAINEL_TOKEN`) — ver PROGRESS dos projetos.
+- Cache-busting `style.css?v=13` e `app.js?v=13`.
+
+
 ### 2026-11-30 — Painel Geral v12: leads nas colunas do site, origem segura e cache do registro
 - **Colunas por site agora exibem os leads ATIVOS daquela fonte** (`allLeads`) além dos
   arquivados, separados por "Novos · N" e "Arquivados · N". O lead novo recebe selo
