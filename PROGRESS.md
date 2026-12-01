@@ -12,6 +12,36 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-12-01 — Ontologia/grafo semântico + blocos GEO nos artigos (sem tocar Home e LPs)
+- **Diagnóstico:** o grafo do site declarava `https://sosseo.com.br/#organization` **vazio**
+  (só `department`/`location`) em 69 páginas, mantinha **duas entidades** para a marca
+  (`#Organization` Corporation e `#organization` Organization), e o `#localbusiness`
+  (Osasco) era citado como se fosse a marca inteira. **9 artigos publicados** carregavam
+  `FAQPage` e `BreadcrumbList` com o `@id` do post mestre
+  `como-vender-usinagem-sem-guerra-de-precos` — ou seja, declaravam-se como outro artigo.
+- **Correções aplicadas** (`scripts/enriquecer_schema.py`, ferramenta local):
+  `@id` de FAQPage/breadcrumb reescrito para a URL da própria página; FAQPage reconstruído a
+  partir do **FAQ visível** (Yoast ou `h3`+`p`); `#organization` completo (nome, `sameAs`,
+  `taxID`, `areaServed`, `knowsAbout`, `subOrganization`, `hasOfferCatalog`) e sem NAP;
+  novo nó `#unidade-campinas` (`Organization` + `branchOf`); `#website` declarado onde faltava;
+  nós `WebPage`/`Article`/`ImageObject`/`Person` com `about`, `mentions`, `mainEntityOfPage`,
+  `breadcrumb` e datas; catálogo simétrico de **5 `Service`** com `areaServed`
+  (Osasco, São Paulo, Grande SP, Campinas, RMC, Interior).
+- **Escopo:** 62 arquivos — 48 posts, `sobre`, `contato`, `politica-de-privacidade`,
+  7 arquivos de categoria e 2 de autor. **Home, `lp-criacao-de-sites`, `lp-anuncios-google`,
+  `posicionamento-industrial-b2b` e as duas `transforme-sua-oficina-*` ficaram intactos**
+  (conferido com `git diff --name-only`).
+- **Conteúdo (GEO + links internos):** bloco de resposta direta com H2 próprio, lista de
+  três pontos e links descritivos inserido em 18 páginas prioritárias (8 rotas locais,
+  case Baden, psicanálise, 6 artigos do Google Perfil, `meu-site-nao-aparece-no-google`,
+  `quanto-custa-um-site-profissional-que-vende` e `homologacao-de-fornecedores-industriais`),
+  sempre antes do H2 de conclusão / FAQ. Data de modificação visível atualizada para 01/12/2026.
+- **`llms.txt`:** 6 artigos que estavam fora do índice (Câmbio e Mecânica de Campinas/Osasco,
+  Psicanálise, Sucessão Familiar) entraram; lista renumerada para 48 itens.
+- **Validação:** `py scripts/validar_ontologia.py --strict` → **100/100, 0 erros, 0 avisos**
+  (8 páginas congeladas listadas como exceção); `geo_checker` **93%** (era 92%);
+  `seo_checker` **141 achados legados** (mesmo baseline, sem regressão).
+
 ### 2026-11-30 — Registro v3: painelUrl nos Câmbios, tokenEnv e unidade da Baden no CRM Geral
 - **`js/sites-sosseo.js`:** `cambio-campinas` e `cambio-osasco` passaram a ter
   `painelUrl: .../painel-leads.html` (antes vazio) — o botão **"CRM do site ↗"**

@@ -43,7 +43,7 @@
 
 ---
 
-## 3. Acervo Completo de Artigos Técnicos (41 Artigos Publicados)
+## 3. Acervo Completo de Artigos Técnicos (48 Artigos Publicados)
 
 ### 3.1. Engenharia de Demanda Industrial B2B & Cases Técnicos
 1. [SEO e GEO para Ferramentaria e Injeção Plástica: Como Captar Projetos e RFQs](https://sosseo.com.br/seo-para-ferramentaria-e-injecao-plastica/): Estudo técnico de posicionamento para matrizarias CNC e parques de injeção termoplástica (Case Portal Molde Injeção).
@@ -56,45 +56,51 @@
 8. [Como Captar Clientes na Indústria B2B e Reduzir a Ociosidade Fabril](https://sosseo.com.br/como-captar-clientes-industria-b2b-reduzir-ociosidade/): Alinhamento entre capacidade ociosa de máquina (horas-máquina paradas) e intenção de busca no Google.
 9. [Como Conseguir Cotações Industriais Qualificadas (RFQs) todos os Meses](https://sosseo.com.br/como-conseguir-cotacoes-industriais-rfqs/): Arquitetura de páginas de serviço técnico e formulários RFQ para atrair projetos com desenho e volume definido.
 10. [Como as Indústrias Aparecem no Topo do Google para Compradores B2B](https://sosseo.com.br/como-industrias-aparecem-no-google/): Fundamentos de SEO industrial para fabricantes, distribuidores técnicos e prestadores de serviços fabris.
+11. [Sucessão Familiar na Indústria: Modernização Comercial sem Perder a Base](https://sosseo.com.br/sucessao-familiar-na-industria-modernizacao-comercial/): Como a nova geração assume a operação comercial da fábrica com dados, canais digitais e processo de vendas documentado.
 
 ### 3.2. SEO Local Automotivo (Oficinas de Funilaria, Pintura e Mecânica)
-11. [SEO Local para Oficina de Funilaria e Pintura: Como Atrair Clientes Particulares](https://sosseo.com.br/seo-local-para-oficina-de-funilaria-e-pintura/): Estudo de caso prático de dominância regional (Case FG Car Funilaria e Pintura em Osasco) para reduzir dependência de seguradoras.
-12. [Como Aumentar os Lucros de uma Oficina Mecânica com Posicionamento Local](https://sosseo.com.br/como-aumentar-os-lucros-de-oficina-mecanica/): Estratégias para atrair serviços de maior margem e veículos de melhor ticket médio na sua região.
-13. [Como Aumentar o Faturamento da Oficina Mecânica Atraindo o Cliente Certo](https://sosseo.com.br/como-aumentar-o-faturamento-da-oficina-mecanica/): Previsibilidade de pátio cheio através do Google Pesquisa e Google Maps.
+12. [SEO Local para Oficina de Funilaria e Pintura: Como Atrair Clientes Particulares](https://sosseo.com.br/seo-local-para-oficina-de-funilaria-e-pintura/): Estudo de caso prático de dominância regional (Case FG Car Funilaria e Pintura em Osasco) para reduzir dependência de seguradoras.
+13. [Como Aumentar os Lucros de uma Oficina Mecânica com Posicionamento Local](https://sosseo.com.br/como-aumentar-os-lucros-de-oficina-mecanica/): Estratégias para atrair serviços de maior margem e veículos de melhor ticket médio na sua região.
+14. [Como Aumentar o Faturamento da Oficina Mecânica Atraindo o Cliente Certo](https://sosseo.com.br/como-aumentar-o-faturamento-da-oficina-mecanica/): Previsibilidade de pátio cheio através do Google Pesquisa e Google Maps.
+15. [Criação de Site e SEO para Câmbio Automático em Campinas: Guia e Case](https://sosseo.com.br/criacao-de-site-e-seo-para-cambio-automatico-em-campinas/): Arquitetura por sintoma (patinação, tranco, ATF e CVT), dados estruturados e conteúdo citável por IA para oficinas de transmissão automática na Região Metropolitana de Campinas.
+16. [SEO Local para Oficina de Câmbio Automático em Osasco: Guia e Case](https://sosseo.com.br/seo-local-para-oficina-de-cambio-automatico-em-osasco/): Categoria principal, NAP, avaliações semânticas e páginas de serviço por procedimento (mecatrônica, corpo de válvulas, conversor de torque e diálise) para dominar o Local Pack.
+17. [Criação de Site e SEO para Oficina Mecânica em Campinas: Guia e Case](https://sosseo.com.br/criacao-de-site-e-seo-para-oficina-mecanica-em-campinas/): Silos de serviço (diagnóstico eletrônico, motores turbo, suspensão e freios) para separar o cliente de ticket alto do cliente de manutenção básica.
+18. [SEO Local para Oficina Mecânica em Osasco: Guia e Case](https://sosseo.com.br/seo-local-para-oficina-mecanica-em-osasco/): Relevância, distância e proeminência aplicadas ao Pacote Local, com NAP idêntico e avaliações respondidas com contexto técnico.
+19. [Criação de Site e SEO para Psicanalista e Terapia Online (Case Psicanálise Alma e Luz)](https://sosseo.com.br/criacao-de-site-e-seo-para-psicanalista-e-terapia-online/): Arquitetura do site por dores emocionais, conteúdo ético e acolhedor para terapia online e captação de pacientes particulares pelo Google.
 
 ### 3.3. Google Perfil da Empresa (Google Meu Negócio — Série Completa de Dominância Local)
-14. [Google Meu Negócio: A Ferramenta Essencial para Dominar Buscas Locais](https://sosseo.com.br/google-meu-negocio-a-ferramenta-essencial/)
-15. [Google Perfil da Empresa Avançado: Estratégias de Topo no Mapa](https://sosseo.com.br/google-perfil-empresa-avancado/)
-16. [Como Escolher as Categorias Corretas do Google Perfil da Empresa](https://sosseo.com.br/como-escolher-as-categorias-do-google-perfil-empresa/)
-17. [Como Preencher a Descrição Perfeita no Google Perfil da Empresa](https://sosseo.com.br/como-preencher-a-descricao-google-perfil-empresa/)
-18. [Estratégia de Palavras-Chave no Google Perfil da Empresa](https://sosseo.com.br/estrategia-de-palavras-chave-do-google-perfil-empresa/)
-19. [As Melhores Palavras-Chave para Dominar o Google Perfil da Empresa](https://sosseo.com.br/melhores-palavras-chave-para-dominar-o-google-perfil-empresa/)
-20. [Guia de Produtos no Google Perfil da Empresa: Como Cadastrar e Converter](https://sosseo.com.br/guia-produtos-google-perfil-empresa/)
-21. [Guia de Serviços do Google Perfil da Empresa: Apareça para Mais Buscas](https://sosseo.com.br/aprenda-a-guia-servicos-do-google-perfil-e-apareca-muito-mais/)
-22. [Fotos e Imagens no Google Perfil da Empresa: Geolocalização e Conversão](https://sosseo.com.br/fotos-e-imagens-no-google-perfil-empresa/)
-23. [Postagens no Google Perfil da Empresa para Atrair Clientes Diariamente](https://sosseo.com.br/postagens-google-perfil-a-para-atrair-clientes/)
-24. [Melhor Guia de Avaliações do Google Perfil da Empresa para Gerar Confiança](https://sosseo.com.br/melhor-guia-de-avaliacoes-do-google-perfil-empresa-para-atrair-clientes/)
-25. [Perguntas e Respostas (Q&A) do Google Perfil da Empresa](https://sosseo.com.br/perguntas-e-respostas-do-google-perfil-empresa/)
-26. [Guia de Desempenho e Métricas do Google Perfil da Empresa](https://sosseo.com.br/guia-desempenho-do-google-perfil-empresa/)
+20. [Google Meu Negócio: A Ferramenta Essencial para Dominar Buscas Locais](https://sosseo.com.br/google-meu-negocio-a-ferramenta-essencial/)
+21. [Google Perfil da Empresa Avançado: Estratégias de Topo no Mapa](https://sosseo.com.br/google-perfil-empresa-avancado/)
+22. [Como Escolher as Categorias Corretas do Google Perfil da Empresa](https://sosseo.com.br/como-escolher-as-categorias-do-google-perfil-empresa/)
+23. [Como Preencher a Descrição Perfeita no Google Perfil da Empresa](https://sosseo.com.br/como-preencher-a-descricao-google-perfil-empresa/)
+24. [Estratégia de Palavras-Chave no Google Perfil da Empresa](https://sosseo.com.br/estrategia-de-palavras-chave-do-google-perfil-empresa/)
+25. [As Melhores Palavras-Chave para Dominar o Google Perfil da Empresa](https://sosseo.com.br/melhores-palavras-chave-para-dominar-o-google-perfil-empresa/)
+26. [Guia de Produtos no Google Perfil da Empresa: Como Cadastrar e Converter](https://sosseo.com.br/guia-produtos-google-perfil-empresa/)
+27. [Guia de Serviços do Google Perfil da Empresa: Apareça para Mais Buscas](https://sosseo.com.br/aprenda-a-guia-servicos-do-google-perfil-e-apareca-muito-mais/)
+28. [Fotos e Imagens no Google Perfil da Empresa: Geolocalização e Conversão](https://sosseo.com.br/fotos-e-imagens-no-google-perfil-empresa/)
+29. [Postagens no Google Perfil da Empresa para Atrair Clientes Diariamente](https://sosseo.com.br/postagens-google-perfil-a-para-atrair-clientes/)
+30. [Melhor Guia de Avaliações do Google Perfil da Empresa para Gerar Confiança](https://sosseo.com.br/melhor-guia-de-avaliacoes-do-google-perfil-empresa-para-atrair-clientes/)
+31. [Perguntas e Respostas (Q&A) do Google Perfil da Empresa](https://sosseo.com.br/perguntas-e-respostas-do-google-perfil-empresa/)
+32. [Guia de Desempenho e Métricas do Google Perfil da Empresa](https://sosseo.com.br/guia-desempenho-do-google-perfil-empresa/)
 
 ### 3.4. SEO Técnico, Criação de Sites e Autoridade Digital
-27. [O Segredo que Faz o Google Recomendar Sua Empresa Acima dos Concorrentes](https://sosseo.com.br/segredo-que-faz-o-google-recomendar-sua-empresa/)
-28. [Como Aumentar a Autoridade do Seu Site no Google (E-E-A-T e Backlinks)](https://sosseo.com.br/aumentar-a-autoridade-do-seu-site/)
-29. [Como Aumentar a Visibilidade da Sua Empresa no Google](https://sosseo.com.br/aumentar-a-visibilidade-no-google/)
-30. [Por Que Meu Site Não Aparece no Google? Diagnóstico e Solução](https://sosseo.com.br/meu-site-nao-aparece-no-google/)
-31. [Por Que Meu Site Não Vende? Erros Críticos de Conversão e SEO](https://sosseo.com.br/por-que-meu-site-nao-vende/)
-32. [Quanto Custa um Site Profissional que Realmente Vende?](https://sosseo.com.br/quanto-custa-um-site-profissional-que-vende/)
-33. [Criação e Desenvolvimento de Sites Profissionais em Osasco e Região](https://sosseo.com.br/criacao-e-desenvolvimento-de-sites-em-osasco/)
-34. [Estratégia de Integrar Site, Google Perfil da Empresa e Redes Sociais](https://sosseo.com.br/estrategia-de-integrar-site-google-perfil-redes-sociais/)
+33. [O Segredo que Faz o Google Recomendar Sua Empresa Acima dos Concorrentes](https://sosseo.com.br/segredo-que-faz-o-google-recomendar-sua-empresa/)
+34. [Como Aumentar a Autoridade do Seu Site no Google (E-E-A-T e Backlinks)](https://sosseo.com.br/aumentar-a-autoridade-do-seu-site/)
+35. [Como Aumentar a Visibilidade da Sua Empresa no Google](https://sosseo.com.br/aumentar-a-visibilidade-no-google/)
+36. [Por Que Meu Site Não Aparece no Google? Diagnóstico e Solução](https://sosseo.com.br/meu-site-nao-aparece-no-google/)
+37. [Por Que Meu Site Não Vende? Erros Críticos de Conversão e SEO](https://sosseo.com.br/por-que-meu-site-nao-vende/)
+38. [Quanto Custa um Site Profissional que Realmente Vende?](https://sosseo.com.br/quanto-custa-um-site-profissional-que-vende/)
+39. [Criação e Desenvolvimento de Sites Profissionais em Osasco e Região](https://sosseo.com.br/criacao-e-desenvolvimento-de-sites-em-osasco/)
+40. [Estratégia de Integrar Site, Google Perfil da Empresa e Redes Sociais](https://sosseo.com.br/estrategia-de-integrar-site-google-perfil-redes-sociais/)
 
 ### 3.5. Tráfego Pago, Google Ads e Inteligência Comercial
-35. [Google Ads ou Meta Ads: Qual a Melhor Plataforma para o Meu Negócio?](https://sosseo.com.br/google-ou-meta-ads-qual-a-melhor-para-meu-anuncio/)
-36. [Não Deixe Seu Dinheiro Escapar com Anúncios Mal Configurados no Google Ads](https://sosseo.com.br/nao-deixe-seu-dinheiro-escapar-com-ads/)
-37. [O Perigo dos Anúncios sem Segmentação e Palavras Negativas](https://sosseo.com.br/anuncios-sem-segmentacao/)
-38. [Tag do Google e Pixel do Facebook: Como Rastrear Conversões com Precisão](https://sosseo.com.br/tag-do-google-e-pixel-do-facebook/)
-39. [Como Encontrar e Qualificar o Público-Alvo Ideal na Internet](https://sosseo.com.br/como-encontrar-o-publico-alvo/)
-40. [Como Aumentar os Lucros da Empresa Usando a Internet com Estratégia](https://sosseo.com.br/como-aumentar-os-lucros-com-a-internet/)
+41. [Google Ads ou Meta Ads: Qual a Melhor Plataforma para o Meu Negócio?](https://sosseo.com.br/google-ou-meta-ads-qual-a-melhor-para-meu-anuncio/)
+42. [Não Deixe Seu Dinheiro Escapar com Anúncios Mal Configurados no Google Ads](https://sosseo.com.br/nao-deixe-seu-dinheiro-escapar-com-ads/)
+43. [O Perigo dos Anúncios sem Segmentação e Palavras Negativas](https://sosseo.com.br/anuncios-sem-segmentacao/)
+44. [Tag do Google e Pixel do Facebook: Como Rastrear Conversões com Precisão](https://sosseo.com.br/tag-do-google-e-pixel-do-facebook/)
+45. [Como Encontrar e Qualificar o Público-Alvo Ideal na Internet](https://sosseo.com.br/como-encontrar-o-publico-alvo/)
+46. [Como Aumentar os Lucros da Empresa Usando a Internet com Estratégia](https://sosseo.com.br/como-aumentar-os-lucros-com-a-internet/)
 
 ### 3.6. Estudos de Caso — Novos Sites SOSSEO
-41. [Case Baden Rodas e Pneus: SEO Técnico e GEO em Campinas](https://sosseo.com.br/case-baden-rodas-e-pneus-seo-tecnico-e-geo-em-campinas/): Estudo de caso do novo site da rede com duas unidades em Campinas (Av. Baden Powell, 1412 e R. Nicarágua, 496): 46 páginas em HTML semântico, grafo JSON-LD AutoRepair multiunidade com CNPJ 31.319.526/0001-62, NAP individualizado por loja, GEO para ChatGPT Search, Perplexity e Google AI Overviews, Consent Mode v2 (LGPD) e indexação via IndexNow.
-42. [Câmbio Automático Piracicaba: Guia e Case de SEO e GEO](https://sosseo.com.br/criacao-de-site-e-seo-para-cambio-automatico-em-piracicaba/): Projeto SOSSEO do centro técnico de transmissões de Piracicaba, com arquitetura por sintoma (tranco, luz no painel, patinação e fluido), diagnóstico computadorizado, dados estruturados e conteúdo citável por IA para Google, Maps e respostas generativas.
+47. [Case Baden Rodas e Pneus: SEO Técnico e GEO em Campinas](https://sosseo.com.br/case-baden-rodas-e-pneus-seo-tecnico-e-geo-em-campinas/): Estudo de caso do novo site da rede com duas unidades em Campinas (Av. Baden Powell, 1412 e R. Nicarágua, 496): 46 páginas em HTML semântico, grafo JSON-LD AutoRepair multiunidade com CNPJ 31.319.526/0001-62, NAP individualizado por loja, GEO para ChatGPT Search, Perplexity e Google AI Overviews, Consent Mode v2 (LGPD) e indexação via IndexNow.
+48. [Câmbio Automático Piracicaba: Guia e Case de SEO e GEO](https://sosseo.com.br/criacao-de-site-e-seo-para-cambio-automatico-em-piracicaba/): Projeto SOSSEO do centro técnico de transmissões de Piracicaba, com arquitetura por sintoma (tranco, luz no painel, patinação e fluido), diagnóstico computadorizado, dados estruturados e conteúdo citável por IA para Google, Maps e respostas generativas.
