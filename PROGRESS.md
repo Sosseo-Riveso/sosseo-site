@@ -12,6 +12,34 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-12-01 — Deploy em produção do commit `1406f7b` (Cloudflare)
+- **Publicação:** `npx wrangler deploy` → worker `sosseo-site` (assets na raiz `.`),
+  **Version ID `ad806f7c-02e5-468a-be2b-8b33d6753ba7`**, data **01/12/2026**.
+  Conta confirmada com `wrangler whoami`: `Sosseosites@gmail.com's Account`
+  (`aa2e4e4aa686374dc1555974a56df0f6`), autenticação OAuth.
+  8008 arquivos lidos do diretório de assets; `No updated asset files to upload`
+  (0,36 KiB enviado — assets já sincronizados), upload em 24,05 s.
+- **Commit publicado:** `1406f7b` — *ontologia JSON-LD corrigida nas páginas de
+  conteúdo + blocos GEO* (64 arquivos alterados).
+- **Verificação pós-deploy (produção, HTTP 200):** `/contato/`,
+  `/meu-site-nao-aparece-no-google/`, `/anuncios-sem-segmentacao/`,
+  `/case-baden-rodas-e-pneus-seo-tecnico-e-geo-em-campinas/` e
+  `/category/marketing-industrial-b2b/` já trazem `#unidade-campinas`,
+  `hasOfferCatalog` e `FAQPage`/`BreadcrumbList` com o `@id` **da própria página**
+  (0 referências ao `@id` do post mestre). `llms.txt` com 16 KB e
+  `post-sitemap.xml` com 48 `<loc>`.
+- **Domínio × workers.dev:** o HTML de `sosseo.com.br` é idêntico ao de
+  `sosseo-site.sosseosites.workers.dev` até o fim do arquivo; a diferença de bytes
+  (~367) é apenas o beacon automático do Cloudflare Web Analytics
+  (`static.cloudflareinsights.com/beacon.min.js`) injetado no domínio — não é
+  divergência de conteúdo.
+- **Validação:** `py scripts/validar_ontologia.py --strict` → 75 páginas,
+  **0 erros, 0 avisos, 100/100**.
+- **Achado de infra:** a variável de ambiente `CLOUDFLARE_API_TOKEN` da máquina está
+  **inválida** (`/accounts` → erro 9109) e sobrepõe o login OAuth; `wrangler` só
+  funcionou com `Remove-Item Env:CLOUDFLARE_API_TOKEN` na própria sessão. A variável
+  precisa ser removida/rotacionada (ver pendências) — nenhum token foi gravado em arquivo.
+
 ### 2026-12-01 — Ontologia/grafo semântico + blocos GEO nos artigos (sem tocar Home e LPs)
 - **Diagnóstico:** o grafo do site declarava `https://sosseo.com.br/#organization` **vazio**
   (só `department`/`location`) em 69 páginas, mantinha **duas entidades** para a marca
@@ -405,6 +433,9 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
       antes de qualquer limpeza (não remover sem auditar).
 - [ ] Confirmar que `/painel-geral/` e `/painel-leads/` não ficam acessíveis sem login.
 - [ ] Rotacionar o token da Cloudflare usado nos deploys e guardá-lo fora do repositório.
+- [ ] **`CLOUDFLARE_API_TOKEN` inválido no ambiente da máquina** (erro 9109 em
+      `wrangler whoami`, 01/12/2026): remover ou rotacionar a variável de usuário — ela
+      sobrepõe o login OAuth e faz o `wrangler deploy` falhar de primeira.
 - [ ] Remover `vercel.json` do repositório (resquício, já replicado em `_headers`/
       `_redirects`) — decidir e executar em um commit dedicado.
 - [ ] Migrar a geração de posts para o `template-post-padrao.html` (hoje o

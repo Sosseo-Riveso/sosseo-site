@@ -16,7 +16,7 @@ Digital**, agência brasileira de *Engenharia de Demanda Orgânica*. O site é 1
 | Domínio | https://sosseo.com.br/ |
 | Repositório | `Sosseo-Riveso/sosseo-site` (branch `main`) |
 | Hospedagem | Cloudflare Workers Static Assets (`wrangler.json` → worker `sosseo-site`) |
-| Deploy | `npx wrangler deploy` (ou push na `main`, conforme integração ativa) |
+| Deploy | `npx wrangler deploy` (ou push na `main`, conforme integração ativa) — último: Version ID `ad806f7c-02e5-468a-be2b-8b33d6753ba7`, commit `1406f7b` (01/12/2026) |
 | Backend de leads | Worker `sosseo-crm` → `https://sosseo-crm.sosseosites.workers.dev/api/*` |
 | Sem build | HTML/CSS/JS puros; `publicar-artigo.mjs` é o único script de publicação; `scripts/seo_checker.py` e `scripts/geo_checker.py` (locais, ignorados no git/deploy) auditam SEO e GEO |
 | WhatsApp comercial | **+55 11 97469-5663** (`5511974695663`) |

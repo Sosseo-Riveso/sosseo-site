@@ -2,7 +2,9 @@
 
 > Arquivo de contexto rápido para a IA.  
 > Criado em: 29/10/2026  
-> Último deploy: commit `c9551e8` — "Ordena leads arquivados nas colunas do mais recente para o mais antigo"
+> Último deploy: **01/12/2026** — commit `1406f7b` (*ontologia JSON-LD + blocos GEO*),
+> worker `sosseo-site`, **Version ID `ad806f7c-02e5-468a-be2b-8b33d6753ba7`**.
+> (Anterior: `c9551e8` — "Ordena leads arquivados nas colunas do mais recente para o mais antigo")
 
 ---
 
