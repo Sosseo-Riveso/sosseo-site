@@ -37,6 +37,15 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
   depender da largura da janela — uma janela estreita no desktop continua usando a
   extensão em vez de abrir o app.
 - **Cache-busting:** `painel-leads/style.css?v=3` e `painel-leads/app.js?v=4`.
+- **Deploy:** commit `cfb0a9f` → `npx --yes wrangler deploy`, worker `sosseo-site`,
+  **Version ID `42d7adff-0d8d-44f7-ae67-de4e1f4a22a6`** (04/12/2026), 8021 arquivos de
+  assets. Verificação em produção: `/painel-leads/` (200) já serve
+  `style.css?v=3` + `app.js?v=4`; `app.js` publicado com `abrir-whatsapp-extensao`,
+  `estaNoDesktop`, `card-wa-btn` e `site-lead-wa-btn`; `style.css` com as classes
+  novas. Um primeiro deploy subiu por engano o log local `deploy-wrangler.log` como
+  asset — o arquivo foi removido e o deploy seguinte (mesmo Version ID acima) o
+  retirou do ar (`/deploy-wrangler.log` → **404**). Lição: logar deploy fora da raiz
+  do site.
 - **Validação:** `seo_checker` 141 achados legados (mesmo baseline de 01/12),
   `geo_checker` 93% (baseline, `passed: true`), `validar_ontologia.py --strict`
   **75 páginas, 0 erros, 0 avisos, 100/100**. Testes locais: `node --check` nos
