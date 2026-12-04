@@ -12,6 +12,38 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-12-04 — WhatsApp do lead no `painel-leads` + extensão privada do Chrome (MV3)
+- **Extensão (fora do deploy):** `c:\Users\Reinaldo\Desktop\A Sites\extensao-whatsapp-leads`.
+  `manifest.json` MV3 com permissões `tabs` + `scripting` e hosts
+  `*://*.sosseo.com.br/*` e `https://web.whatsapp.com/*`; `content-panel.js`
+  (content script do painel: escuta `abrir-whatsapp-extensao` na `window`, repassa
+  `{ phone, text }` por `chrome.runtime.sendMessage` e responde em
+  `whatsapp-extensao-resposta` com JSON string, que atravessa a fronteira do
+  mundo isolado sem perda); `background.js` (procura a aba já aberta de
+  `web.whatsapp.com`, abre uma só se não existir, foca com `chrome.tabs.update` +
+  `chrome.windows.update` e injeta uma âncora temporária
+  `/send?phone=55…&text=…`, executa `.click()` e remove o elemento — roteador SPA
+  do WhatsApp, sem reload e sem salvar contato; reforço por `pushState`/`popstate`
+  e, em último caso, navegação da própria aba).
+- **`painel-leads/app.js` (nova seção 12):** botão **💬 WhatsApp** no card do
+  Kanban (com `stopPropagation`, sem abrir o modal de edição) e coluna **WhatsApp**
+  na tabela de leads por site (delegação de evento, botão por lead com telefone
+  válido). Ao clicar no desktop: dispara `abrir-whatsapp-extensao` com o telefone
+  normalizado (DDD + número recebe `55`) e a mensagem de triagem; sem a extensão
+  instalada cai em `https://web.whatsapp.com/send?phone=…&text=…`; celular/tablet
+  vai para `api.whatsapp.com`; se a extensão não confirmar em 2,5 s, o painel cai
+  no link padrão em vez de travar.
+- **Detecção de desktop por ponteiro/UA** (`pointer: fine`, `userAgentData`), sem
+  depender da largura da janela — uma janela estreita no desktop continua usando a
+  extensão em vez de abrir o app.
+- **Cache-busting:** `painel-leads/style.css?v=3` e `painel-leads/app.js?v=4`.
+- **Validação:** `seo_checker` 141 achados legados (mesmo baseline de 01/12),
+  `geo_checker` 93% (baseline, `passed: true`), `validar_ontologia.py --strict`
+  **75 páginas, 0 erros, 0 avisos, 100/100**. Testes locais: `node --check` nos
+  3 JS, 12 verificações de normalização/URL, 19 verificações do `app.js` real em
+  DOM simulado e 14 verificações em Chrome real (card, clique, evento, fallback e
+  tabela) — todas passando.
+
 ### 2026-12-01 — Deploy em produção do commit `1406f7b` (Cloudflare)
 - **Publicação:** `npx wrangler deploy` → worker `sosseo-site` (assets na raiz `.`),
   **Version ID `ad806f7c-02e5-468a-be2b-8b33d6753ba7`**, data **01/12/2026**.

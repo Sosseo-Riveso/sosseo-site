@@ -643,6 +643,9 @@ function createCardElement(lead) {
       🚀 ${escapeHtml(lead.service)}
     </div>
     ${lossTagHtml}
+    <div class="card-actions">
+      <button type="button" class="card-wa-btn" title="Abrir a conversa deste lead no WhatsApp (usa a extensão do Chrome quando instalada)">💬 WhatsApp</button>
+    </div>
     <div class="card-footer">
       <span class="card-value">${formattedVal}</span>
       <div style="display: flex; align-items: center; gap: 8px;">
@@ -651,6 +654,15 @@ function createCardElement(lead) {
       </div>
     </div>
   `;
+
+  const botaoWhatsApp = div.querySelector('.card-wa-btn');
+  if (botaoWhatsApp) {
+    botaoWhatsApp.addEventListener('click', (evento) => {
+      evento.stopPropagation(); // não abre o modal de edição do card
+      abrirWhatsAppDoLead(lead);
+    });
+  }
+
   return div;
 }
 
@@ -1570,13 +1582,16 @@ function renderSiteLeadsTable() {
   const limite = 200;
   const visiveis = currentSiteLeads.slice(0, limite);
   let html = '<table class="site-leads-table"><thead><tr>' +
-    '<th>Data</th><th>Nome</th><th>Telefone</th><th>Cidade / Unidade</th><th>Veículo / Serviço</th><th>Sintoma / Mensagem</th>' +
+    '<th>Data</th><th>Nome</th><th>Telefone</th><th>Cidade / Unidade</th><th>Veículo / Serviço</th><th>Sintoma / Mensagem</th><th>WhatsApp</th>' +
     '</tr></thead><tbody>';
 
-  visiveis.forEach(function (l) {
+  visiveis.forEach(function (l, indice) {
     const local = [l.cidade, l.unidade].filter(Boolean).join(' · ');
     const alvo = [l.veiculo, l.servico].filter(Boolean).join(' · ');
     const texto = [l.sintoma, l.mensagem].filter(Boolean).join(' — ');
+    const acaoWhatsApp = telefoneWhatsAppValido(l.telefone)
+      ? '<button type="button" class="site-lead-wa-btn" data-lead-index="' + indice + '" title="Iniciar conversa no WhatsApp com esta pessoa">💬 Abrir</button>'
+      : '<span class="site-lead-wa-off">—</span>';
     html += '<tr>' +
       '<td class="nowrap">' + escapeHtml(l.data || '—') + '</td>' +
       '<td><strong>' + escapeHtml(l.nome) + '</strong>' + (l.origem ? '<div class="site-lead-origem">' + escapeHtml(l.origem) + '</div>' : '') + '</td>' +
@@ -1584,6 +1599,7 @@ function renderSiteLeadsTable() {
       '<td>' + escapeHtml(local || '—') + '</td>' +
       '<td>' + escapeHtml(alvo || '—') + '</td>' +
       '<td class="site-lead-msg">' + escapeHtml(texto || '—') + '</td>' +
+      '<td class="nowrap">' + acaoWhatsApp + '</td>' +
       '</tr>';
   });
 
@@ -1592,6 +1608,7 @@ function renderSiteLeadsTable() {
     html += '<div class="site-leads-empty">Exibindo os ' + limite + ' primeiros de ' + currentSiteLeads.length + ' leads. O CSV do site inclui todos.</div>';
   }
   wrap.innerHTML = html;
+  setupWhatsAppSiteLeads();
 }
 
 function closeSiteLeadsPanel() {
@@ -1631,4 +1648,191 @@ function exportSiteLeadsCSV() {
 
 
 
+
+
+// ==========================================
+// 12. WHATSAPP DO LEAD — EXTENSÃO DO CHROME + FALLBACK WEB
+// Inicia a conversa com um número que ainda não está na agenda do WhatsApp.
+// No desktop o painel dispara 'abrir-whatsapp-extensao' na window; a extensão
+// privada (pasta extensao-whatsapp-leads) reusa a aba do WhatsApp Web, foca e
+// navega pela rota interna /send sem duplicar aba. Sem a extensão instalada,
+// cai no link padrão https://web.whatsapp.com/send. No celular, vai direto
+// para o app (api.whatsapp.com), porque WhatsApp Web não existe lá.
+// ==========================================
+const WHATSAPP_EVENTO_ABRIR = 'abrir-whatsapp-extensao';
+const WHATSAPP_EVENTO_RESPOSTA = 'whatsapp-extensao-resposta';
+const WHATSAPP_EVENTO_PRONTA = 'whatsapp-extensao-pronta';
+const WHATSAPP_ATRIBUTO_EXTENSAO = 'data-sosseo-whatsapp-ext';
+const WHATSAPP_ESPERA_RESPOSTA_MS = 2500;
+
+let whatsappExtensaoPronta = false;
+
+document.addEventListener(WHATSAPP_EVENTO_PRONTA, function () { whatsappExtensaoPronta = true; });
+window.addEventListener(WHATSAPP_EVENTO_PRONTA, function () { whatsappExtensaoPronta = true; });
+
+function somenteDigitosWhatsApp(valor) {
+  return String(valor == null ? '' : valor).replace(/\D/g, '');
+}
+
+// DDD + número (10 ou 11 dígitos) recebe o código do país 55; número completo passa intacto.
+function telefoneComPaisWhatsApp(telefone) {
+  const digitos = somenteDigitosWhatsApp(telefone).replace(/^0+/, '');
+  if (!digitos) return '';
+  return digitos.length <= 11 ? '55' + digitos : digitos;
+}
+
+function telefoneWhatsAppValido(telefone) {
+  return somenteDigitosWhatsApp(telefone).replace(/^0+/, '').length >= 10;
+}
+
+function primeiroNomeWhatsApp(contato) {
+  const nome = String(contato || '').trim();
+  if (!nome || /^visitante$/i.test(nome)) return '';
+  return nome.split(/\s+/)[0];
+}
+
+// Mensagem de triagem: confirma objetivo e decisor antes de qualquer proposta.
+function mensagemTriagemWhatsApp(dados) {
+  const lead = dados || {};
+  const nome = primeiroNomeWhatsApp(lead.contact);
+  const empresa = String(lead.company || '').trim();
+  const servico = String(lead.service || '').trim();
+  const saudacao = nome ? 'Olá, ' + nome + '!' : 'Olá!';
+  const origem = empresa ? ' sobre o contato da ' + empresa : ' sobre o seu contato';
+  const assunto = servico ? ' a respeito de ' + servico : '';
+  return saudacao + ' Aqui é a SOSSEO' + origem + assunto + '. ' +
+    'Para eu já adiantar o diagnóstico, me confirma duas coisas: ' +
+    '1) qual é o objetivo principal hoje (aparecer no Google, gerar mais contatos ou trocar o site atual)? ' +
+    '2) quem decide sobre o projeto do seu lado?';
+}
+
+function estaNoDesktop() {
+  const ponteiroFino = window.matchMedia('(pointer: fine)').matches;
+
+  try {
+    if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
+      // Celular/tablet declarado: só é desktop se houver mouse (ponteiro fino).
+      return navigator.userAgentData.mobile === true ? ponteiroFino : true;
+    }
+  } catch (erro) { /* navegador sem userAgentData */ }
+
+  const uaCelular = /Android|iPhone|iPod|iPad|Mobile|Tablet/i.test(navigator.userAgent || '');
+  const toque = (navigator.maxTouchPoints || 0) > 0;
+
+  // A largura da janela não entra na conta: janela estreita no desktop continua desktop.
+  if (uaCelular) return ponteiroFino;
+  if (ponteiroFino) return true;
+  if (toque || window.matchMedia('(pointer: coarse)').matches) return false;
+  return true;
+}
+
+function extensaoWhatsAppDisponivel() {
+  if (whatsappExtensaoPronta) return true;
+  const raiz = document.documentElement;
+  return !!(raiz && raiz.getAttribute(WHATSAPP_ATRIBUTO_EXTENSAO) === '1');
+}
+
+function lerRespostaExtensao(evento) {
+  const detalhe = evento ? evento.detail : null;
+  if (detalhe && typeof detalhe === 'object') return detalhe;
+  if (typeof detalhe === 'string') {
+    try { return JSON.parse(detalhe); } catch (erro) { return { ok: detalhe === 'ok' }; }
+  }
+  return { ok: false };
+}
+
+function abrirUrlExterna(url) {
+  const janela = window.open(url, '_blank');
+  if (janela) {
+    try { janela.opener = null; } catch (erro) { /* aba já isolada */ }
+    return janela;
+  }
+  window.location.href = url;
+  return null;
+}
+
+// Ponto de entrada único: card do Kanban, tabela de leads por site e afins.
+function abrirWhatsAppDoLead(lead) {
+  if (!lead || typeof lead !== 'object') return;
+
+  const telefoneBruto = lead.phone || lead.telefone || '';
+  if (!telefoneWhatsAppValido(telefoneBruto)) {
+    alert('Este lead não tem um WhatsApp válido (precisa de DDD + número). Corrija o telefone no cadastro antes de iniciar a conversa.');
+    return;
+  }
+
+  const telefone = telefoneComPaisWhatsApp(telefoneBruto);
+  const texto = mensagemTriagemWhatsApp({
+    contact: lead.contact || lead.nome || '',
+    company: lead.company || '',
+    service: lead.service || lead.servico || ''
+  });
+
+  const urlWeb = 'https://web.whatsapp.com/send?phone=' + telefone + '&text=' + encodeURIComponent(texto);
+  const urlApi = 'https://api.whatsapp.com/send?phone=' + telefone + '&text=' + encodeURIComponent(texto);
+
+  // Celular/tablet: WhatsApp Web não existe, abre o app direto.
+  if (!estaNoDesktop()) {
+    abrirUrlExterna(urlApi);
+    return;
+  }
+
+  // Desktop sem a extensão: link padrão do WhatsApp Web.
+  if (!extensaoWhatsAppDisponivel()) {
+    abrirUrlExterna(urlWeb);
+    return;
+  }
+
+  let finalizado = false;
+  let temporizador = null;
+
+  function finalizar(ok) {
+    if (finalizado) return;
+    finalizado = true;
+    document.removeEventListener(WHATSAPP_EVENTO_RESPOSTA, aoResponder);
+    if (temporizador) clearTimeout(temporizador);
+    if (!ok) abrirUrlExterna(urlWeb);
+  }
+
+  function aoResponder(evento) {
+    const resposta = lerRespostaExtensao(evento);
+    finalizar(resposta && resposta.ok === true);
+  }
+
+  document.addEventListener(WHATSAPP_EVENTO_RESPOSTA, aoResponder);
+  // Extensão quebrada não trava o painel: sem confirmação, cai no link padrão.
+  temporizador = setTimeout(function () { finalizar(false); }, WHATSAPP_ESPERA_RESPOSTA_MS);
+
+  try {
+    window.dispatchEvent(new CustomEvent(WHATSAPP_EVENTO_ABRIR, {
+      detail: {
+        phone: telefone,
+        text: texto,
+        payload: JSON.stringify({ phone: telefone, text: texto })
+      }
+    }));
+  } catch (erro) {
+    finalizar(false);
+  }
+}
+
+// WhatsApp na tabela de leads por site (delegação: o tbody é recriado a cada consulta).
+function setupWhatsAppSiteLeads() {
+  const wrap = document.getElementById('site-leads-table-wrap');
+  if (!wrap || wrap.dataset.waBound === '1') return;
+  wrap.dataset.waBound = '1';
+  wrap.addEventListener('click', function (evento) {
+    const botao = evento.target && evento.target.closest ? evento.target.closest('.site-lead-wa-btn') : null;
+    if (!botao) return;
+    const indice = Number(botao.getAttribute('data-lead-index'));
+    const lead = currentSiteLeads[indice];
+    if (!lead) return;
+    abrirWhatsAppDoLead({
+      contact: lead.nome,
+      company: lead.site,
+      service: lead.servico,
+      phone: lead.telefone
+    });
+  });
+}
 

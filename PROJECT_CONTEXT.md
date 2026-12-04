@@ -1,7 +1,7 @@
 # PROJECT_CONTEXT — SOSSEO (sosseo.com.br)
 
 > Documento de contexto do projeto para pessoas e agentes de IA.
-> Última atualização: 01/12/2026 · Complementa `.clinerules` e `PROGRESS.md`.
+> Última atualização: 04/12/2026 · Complementa `.clinerules` e `PROGRESS.md`.
 
 ---
 
@@ -223,6 +223,14 @@ não devem ser alterados sem pedido explícito.
 - **`tokenEnv`:** identifica o secret de leitura no projeto Cloudflare de **cada
   site** — `PAINEL_TOKEN` nos Câmbios (Bearer) e `CRM_TOKEN` na Baden (`?token=`).
   É apenas orientação de UI; o valor continua sendo digitado pelo operador.
+- **WhatsApp do lead (04/12/2026):** card do Kanban e tabela de leads por site
+  têm botão para iniciar conversa com número novo. No desktop o painel dispara o
+  evento `abrir-whatsapp-extensao` (`{ phone, text }`) consumido pela extensão
+  privada do Chrome em `A Sites\extensao-whatsapp-leads` (fora do deploy), que
+  reusa a aba do WhatsApp Web e navega pela rota interna `/send` sem duplicar aba
+  e sem salvar contato; sem a extensão o painel cai no link
+  `https://web.whatsapp.com/send?phone=…&text=…`, e no celular vai para
+  `api.whatsapp.com`.
 - **Consulta por site:** o módulo 🌐 Sites do `/painel-leads/` lê cada endpoint
   em modo somente leitura, mostra status, permite exportar CSV por site e nunca
   importa os leads de terceiros para o CRM da agência.
