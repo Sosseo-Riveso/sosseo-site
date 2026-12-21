@@ -89,7 +89,8 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://mecanicacampinas.com.br/',
     painelUrl: '',
     leadsApi: 'https://mecanicacampinas.com.br/api/triagem',
-    auth: 'public'
+    auth: 'bearer',
+    tokenEnv: 'PAINEL_TOKEN'
   },
   {
     key: 'mecanica-osasco',
@@ -100,7 +101,8 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://mecanicaosasco.com.br/',
     painelUrl: '',
     leadsApi: 'https://mecanicaosasco.com.br/api/triagem',
-    auth: 'public'
+    auth: 'bearer',
+    tokenEnv: 'PAINEL_TOKEN'
   },
   {
     key: 'fgcar',
@@ -122,7 +124,8 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://portalmoldeinjecao.com.br/',
     painelUrl: '',
     leadsApi: 'https://portalmoldeinjecao.com.br/api/triagem',
-    auth: 'public'
+    auth: 'bearer',
+    tokenEnv: 'PAINEL_TOKEN'
   },
   {
     key: 'psicanalise',
@@ -133,7 +136,8 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://psicanalisealmaeluz.com.br/',
     painelUrl: '',
     leadsApi: 'https://psicanalisealmaeluz.com.br/api/triagem',
-    auth: 'public'
+    auth: 'bearer',
+    tokenEnv: 'PAINEL_TOKEN'
   },
   {
     key: 'sosseo',
