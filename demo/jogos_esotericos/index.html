@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Portal de Jogos Esotéricos & Oráculos VIP - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090414;
+            --card-bg: #140a26;
+            --panel-bg: #1c0e35;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #aba0bf;
+            --border-glow: rgba(255, 215, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .mystic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px 14px 40px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.35) 0%, transparent 70%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 10% 60%, rgba(0, 255, 136, 0.08) 0%, transparent 45%);
+            overflow-x: hidden;
+        }
+
+        /* Top Header */
+        header {
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand-badge {
+            background: rgba(138, 43, 226, 0.25);
+            border: 1px solid var(--accent-gold);
+            color: var(--gold-bright);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 40%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        p.lead {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            max-width: 650px;
+            line-height: 1.45;
+        }
+
+        /* Banner Viva Sorte */
+        .partner-banner {
+            width: 100%;
+            max-width: 900px;
+            background: linear-gradient(90deg, rgba(20, 14, 36, 0.95), rgba(38, 16, 61, 0.95));
+            border: 1.5px solid rgba(255, 215, 0, 0.4);
+            border-radius: 20px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.6), 0 0 25px rgba(138, 43, 226, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .partner-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .partner-icon {
+            font-size: 2.2rem;
+        }
+
+        .partner-text h3 {
+            font-size: 1rem;
+            color: var(--accent-gold);
+            font-weight: 800;
+        }
+
+        .partner-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .btn-partner {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-size: 0.84rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-partner:hover {
+            transform: scale(1.04);
+        }
+
+        /* Filtros Rápidos */
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 900px;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary-glow);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+        }
+
+        /* Grade dos Oráculos */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 18px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .game-card {
+            background: linear-gradient(145deg, #180d30 0%, #0e051c 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.25);
+            border-radius: 22px;
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 25px rgba(255, 215, 0, 0.3);
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .tag-gold {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+
+        .tag-green {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+        }
+
+        .tag-purple {
+            background: rgba(138, 43, 226, 0.25);
+            color: #d8b8ff;
+            border: 1px solid rgba(138, 43, 226, 0.5);
+        }
+
+        .card-icon {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+        }
+
+        .game-card h2 {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .game-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.42;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .btn-card-action {
+            width: 100%;
+            background: #1e1136;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: #fff;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .game-card:hover .btn-card-action {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            border-color: var(--accent-gold);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Footer & Voltar Geral */
+        footer {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .btn-return-portal {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-return-portal:hover {
+            border-color: var(--accent-gold);
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .copyright-text {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-badge">✨ Sabedoria Ancestral & Oráculos Oficiais</div>
+        <h1>Portal de Jogos Esotéricos & Místicos</h1>
+        <p class="lead">Tiragens, oráculos milenares e leituras arquetípicas 100% interativas. Conecte sua intuição, descubra suas dezenas da sorte e concorra a prêmios reais.</p>
+    </header>
+
+    <!-- Banner Viva Sorte -->
+    <section class="partner-banner">
+        <div class="partner-info">
+            <div class="partner-icon">🍀</div>
+            <div class="partner-text">
+                <h3>Transforme sua Sorte Espiritual em Prêmios Reais!</h3>
+                <p>Títulos de capitalização oficiais autorizados a partir de R$ 0,99 todo domingo no Viva Sorte.</p>
+            </div>
+        </div>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-partner">
+            Conferir Sorteios Oficiais 👉
+        </a>
+    </section>
+
+    <!-- Filtros Rápidos -->
+    <nav class="filter-tabs">
+        <button class="filter-btn active" onclick="filterGames('all')">Todos os Oráculos (8)</button>
+        <button class="filter-btn" onclick="filterGames('daily')">Diários & Números da Sorte</button>
+        <button class="filter-btn" onclick="filterGames('sacred')">Tiragens Sagradas</button>
+        <button class="filter-btn" onclick="filterGames('wealth')">Autoconhecimento & Riqueza</button>
+    </nav>
+
+    <!-- Grade dos 8 Oráculos -->
+    <main class="games-grid" id="gamesGrid">
+        
+        <!-- 1. Tarô Terapêutico -->
+        <a href="tarot_da_sorte/index.html" class="game-card" data-category="sacred">
+            <span class="card-tag tag-purple">🃏 Os 22 Arcanos Maiores</span>
+            <div class="card-icon">🃏</div>
+            <h2>Tarô Terapêutico VIP</h2>
+            <p>Mapeie suas emoções, compreenda seus desafios e receba a síntese integrada da tríade para clareza e evolução pessoal.</p>
+            <div class="btn-card-action">Consultar o Tarô 🌿</div>
+        </a>
+
+        <!-- 2. Mapa Numerológico -->
+        <a href="numerologia/index.html" class="game-card" data-category="wealth">
+            <span class="card-tag tag-gold">🔢 Pitagórico & Astral</span>
+            <div class="card-icon">🔢</div>
+            <h2>Mapa Numerológico Pitagórico</h2>
+            <p>Descubra os códigos vibracionais do seu Nome e Data de Aniversário: Destino, Expressão, Alma e dezenas da sorte.</p>
+            <div class="btn-card-action">Calcular Meu Mapa 🔮</div>
+        </a>
+
+        <!-- 3. Baralho Cigano -->
+        <a href="baralho_cigano/index.html" class="game-card" data-category="sacred">
+            <span class="card-tag tag-gold">🎴 Tríade Lenormand</span>
+            <div class="card-icon">🎴</div>
+            <h2>Baralho Cigano da Prosperidade</h2>
+            <p>Tiragem prática de 3 cartas (Momento, Oportunidade Oculta e Desfecho) com foco total em finanças e conquistas.</p>
+            <div class="btn-card-action">Tirar Cartas Ciganas 🎴</div>
+        </a>
+
+        <!-- 4. Livro dos Sonhos -->
+        <a href="livro_dos_sonhos/index.html" class="game-card" data-category="daily">
+            <span class="card-tag tag-green">🌙 Mais Popular do Brasil</span>
+            <div class="card-icon">🌙</div>
+            <h2>Livro dos Sonhos Interativo</h2>
+            <p>Descubra o significado profundo do que você sonhou hoje, o bicho arquetípico e as dezenas de ouro correspondentes.</p>
+            <div class="btn-card-action">Consultar Sonho 🔍</div>
+        </a>
+
+        <!-- 5. Runas Nórdicas -->
+        <a href="runas_nordicas/index.html" class="game-card" data-category="sacred">
+            <span class="card-tag tag-purple">ᚱ Sabedoria Viking</span>
+            <div class="card-icon">ᚱ</div>
+            <h2>Runas Nórdicas de Odin</h2>
+            <p>Lance as pedras sagradas talhadas no Futhark Antigo e receba conselhos guerreiros sobre riqueza, vitória e atitude.</p>
+            <div class="btn-card-action">Lançar Runas ᚱ</div>
+        </a>
+
+        <!-- 6. Cristais da Riqueza -->
+        <a href="oraculo_cristais/index.html" class="game-card" data-category="wealth">
+            <span class="card-tag tag-green">💎 Chakras & Abundância</span>
+            <div class="card-icon">💎</div>
+            <h2>Oráculo dos Cristais da Riqueza</h2>
+            <p>Escolha sua gema de poder intuitiva (Pirita, Citrino, Esmeralda...) e receba afirmações diárias para magnetizar ouro.</p>
+            <div class="btn-card-action">Escolher Cristal 💎</div>
+        </a>
+
+        <!-- 7. Bola de Cristal -->
+        <a href="bola_de_cristal/index.html" class="game-card" data-category="daily">
+            <span class="card-tag tag-purple">🔮 Respostas Rápidas</span>
+            <div class="card-icon">🔮</div>
+            <h2>Bola de Cristal Cósmica</h2>
+            <p>Mentalize sua dúvida, canalize as forças do universo e receba respostas diretas de Sim, Não ou Caminhos Abertos.</p>
+            <div class="btn-card-action">Consultar a Esfera 🔮</div>
+        </a>
+
+        <!-- 8. Biscoito da Sorte -->
+        <a href="biscoito_da_sorte/index.html" class="game-card" data-category="daily">
+            <span class="card-tag tag-gold">🥠 Diário & Números</span>
+            <div class="card-icon">🥠</div>
+            <h2>Biscoito da Sorte Místico</h2>
+            <p>Parta o biscoito crocante 3D, receba sua mensagem de sabedoria e confira 6 dezenas da sorte para o Viva Sorte.</p>
+            <div class="btn-card-action">Partir Biscoito ✨</div>
+        </a>
+
+    </main>
+
+    <footer>
+        <a href="https://sosseo.com.br/demo/" class="btn-return-portal">
+            ← Voltar ao Portal Geral de Jogos (Mines, Roleta, Slots...)
+        </a>
+        <p class="copyright-text">© 2026 Rede Premium TV - Ambiente de Entretenimento Recreativo & Demonstração Oficial Viva Sorte.</p>
+    </footer>
+
+    <script>
+        function filterGames(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.game-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Paciência Clássica VIP (Solitaire) - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-felt: #25521a;
+            --felt-gradient: radial-gradient(circle at 50% 30%, #336e23 0%, #25521a 65%, #183811 100%);
+            --card-width: 48px;
+            --card-height: 72px;
+            --card-radius: 6px;
+            --accent-gold: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.4);
+            --accent-green: #00ff88;
+            --red-suit: #e6223b;
+            --black-suit: #111419;
+            --text-main: #ffffff;
+            --text-muted: #c5d8cb;
+        }
+
+        @media (min-width: 500px) {
+            :root {
+                --card-width: 62px;
+                --card-height: 92px;
+                --card-radius: 8px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            :root {
+                --card-width: 78px;
+                --card-height: 114px;
+                --card-radius: 9px;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background: #ffffff;
+            background-color: #ffffff;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 8px 36px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top Partner Banner */
+        .top-banner {
+            width: 100%;
+            max-width: 680px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            padding: 9px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .btn-top-partner {
+            background: #25521a;
+            color: #ffffff;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(37, 82, 26, 0.25);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #183811;
+            color: #ffd700;
+        }
+
+        /* Mesa de Jogo Wrapper */
+        .game-table {
+            width: 100%;
+            max-width: 680px;
+            background: #25521a;
+            background-image: radial-gradient(circle at 50% 30%, #306922 0%, #25521a 70%, #1a3c12 100%);
+            border: 2.5px solid rgba(255, 215, 0, 0.55);
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            color: #ffffff;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-tag {
+            font-size: 0.65rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover {
+            color: #fff;
+            border-color: var(--accent-gold);
+        }
+
+        /* Barra de Informações e Controles */
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-val {
+            color: var(--accent-gold);
+            font-weight: 800;
+            font-family: monospace;
+            font-size: 0.95rem;
+        }
+
+        .btn-action-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn-action {
+            background: #193828;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-action:hover:not(:disabled) {
+            background: var(--accent-gold);
+            color: #000;
+            transform: translateY(-1px);
+        }
+
+        .btn-action:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-autocomplete {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            border: none;
+            display: none;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 5px rgba(255,215,0,0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(255,215,0,0.9); }
+            100% { transform: scale(1); box-shadow: 0 0 5px rgba(255,215,0,0.5); }
+        }
+
+        /* Painel Interativo de Dicas */
+        .hint-box {
+            background: linear-gradient(135deg, rgba(14, 38, 22, 0.98) 0%, rgba(8, 24, 14, 0.98) 100%);
+            border: 1.5px solid #00ff88;
+            border-radius: 12px;
+            padding: 9px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.35);
+            animation: slideDownHint 0.25s ease-out;
+            width: 100%;
+        }
+
+        @keyframes slideDownHint {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hint-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.83rem;
+            color: #ffffff;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .hint-icon {
+            font-size: 1.3rem;
+            filter: drop-shadow(0 0 6px #ffd700);
+            animation: hintIconWiggle 1.5s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes hintIconWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .hint-text-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .hint-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #00ff88;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .hint-text {
+            color: #f1f5f9;
+        }
+
+        .hint-text strong {
+            color: #ffd700;
+            font-weight: 800;
+        }
+
+        .hint-text em {
+            color: #00ff88;
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .hint-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-execute-hint {
+            background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+            color: #071f0d;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 255, 136, 0.4);
+            transition: transform 0.15s, box-shadow 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn-execute-hint:hover {
+            transform: scale(1.04);
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.6);
+        }
+
+        .btn-close-hint {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            transition: background 0.2s;
+        }
+
+        .btn-close-hint:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        @media (max-width: 520px) {
+            .hint-box {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 8px 10px;
+            }
+            .hint-actions {
+                justify-content: flex-end;
+            }
+            .btn-execute-hint {
+                flex: 1;
+                text-align: center;
+            }
+        }
+
+        /* Destaques Visuais da Dica (Origem e Destino) */
+        .hint-source-card {
+            outline: 3px solid #00ff88 !important;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.95), 0 0 6px #00ff88 !important;
+            animation: pulseSourceCard 0.9s infinite alternate !important;
+            z-index: 100 !important;
+            position: relative;
+        }
+
+        @keyframes pulseSourceCard {
+            from {
+                transform: scale(1);
+                box-shadow: 0 0 8px rgba(0, 255, 136, 0.7);
+            }
+            to {
+                transform: scale(1.08) translateY(-4px);
+                box-shadow: 0 0 22px rgba(0, 255, 136, 1);
+            }
+        }
+
+        .hint-target-slot {
+            outline: 3px solid #ffd700 !important;
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.95), inset 0 0 15px rgba(255, 215, 0, 0.4) !important;
+            animation: pulseTargetSlot 0.9s infinite alternate !important;
+            z-index: 99 !important;
+            position: relative;
+        }
+
+        @keyframes pulseTargetSlot {
+            from {
+                transform: scale(1);
+                box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+            }
+            to {
+                transform: scale(1.05);
+                box-shadow: 0 0 24px rgba(255, 215, 0, 1);
+            }
+        }
+
+        .hint-badge-source, .hint-badge-target {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 2px 7px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            pointer-events: none;
+            z-index: 105;
+            white-space: nowrap;
+        }
+
+        .hint-badge-source {
+            background: #00ff88;
+            color: #071f0d;
+            box-shadow: 0 2px 6px rgba(0, 255, 136, 0.6);
+        }
+
+        .hint-badge-target {
+            background: #ffd700;
+            color: #071f0d;
+            box-shadow: 0 2px 6px rgba(255, 215, 0, 0.6);
+        }
+
+        /* ÁREA SUPERIOR: TALÃO, DESCARTE E 4 FUNDAÇÕES */
+        .top-deck-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .stock-waste-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .foundations-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* Slots / Espaços de Cartas */
+        .card-slot {
+            width: var(--card-width);
+            height: var(--card-height);
+            border-radius: var(--card-radius);
+            border: 1.5px dashed rgba(255, 255, 255, 0.2);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.25);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .card-slot.slot-empty-icon::after {
+            font-size: 1.2rem;
+            opacity: 0.25;
+            color: #fff;
+        }
+
+        .slot-foundation[data-suit="H"]::after { content: '♥'; color: var(--red-suit); }
+        .slot-foundation[data-suit="D"]::after { content: '♦'; color: var(--red-suit); }
+        .slot-foundation[data-suit="C"]::after { content: '♣'; color: #fff; }
+        .slot-foundation[data-suit="S"]::after { content: '♠'; color: #fff; }
+        .slot-stock::after { content: '🔄'; font-size: 1.1rem; opacity: 0.35; }
+
+        /* ÁREA INFERIOR: 7 COLUNAS DO TABLEAU */
+        .tableau-area {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            width: 100%;
+            min-height: calc(var(--card-height) * 3.2);
+            position: relative;
+            padding-top: 4px;
+        }
+
+        .tableau-col {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: var(--card-height);
+            position: relative;
+        }
+
+        .tableau-slot-empty {
+            width: var(--card-width);
+            height: var(--card-height);
+            border-radius: var(--card-radius);
+            border: 1.5px dashed rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: rgba(255, 215, 0, 0.25);
+            font-weight: 800;
+            position: relative;
+        }
+
+        /* CARTAS (PLAYING CARDS) */
+        .card {
+            width: var(--card-width);
+            height: var(--card-height);
+            border-radius: var(--card-radius);
+            position: absolute;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-sizing: border-box;
+        }
+
+        .card:hover {
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+
+        .card.selected {
+            outline: 2.5px solid var(--accent-gold);
+            box-shadow: 0 0 16px rgba(255, 215, 0, 0.8) !important;
+            transform: translateY(-4px);
+            z-index: 100 !important;
+        }
+
+        /* Frente da Carta */
+        .card-front {
+            background: #ffffff;
+            border: 1px solid #c2cbd4;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3px 4px;
+            height: 100%;
+            border-radius: var(--card-radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-front.red {
+            color: var(--red-suit);
+        }
+
+        .card-front.black {
+            color: var(--black-suit);
+        }
+
+        .card-corner-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            font-weight: 900;
+            font-size: 0.72rem;
+        }
+
+        @media (min-width: 500px) {
+            .card-corner-top { font-size: 0.9rem; }
+        }
+
+        .card-suit-small {
+            font-size: 0.68rem;
+            line-height: 1;
+        }
+
+        @media (min-width: 500px) {
+            .card-suit-small { font-size: 0.82rem; }
+        }
+
+        .card-center-suit {
+            font-size: 1.15rem;
+            align-self: center;
+            filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2));
+        }
+
+        @media (min-width: 500px) {
+            .card-center-suit { font-size: 1.6rem; }
+        }
+
+        .card-face-art {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            font-weight: 900;
+            align-self: center;
+            color: #b8860b;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        @media (min-width: 500px) {
+            .card-face-art { font-size: 1.25rem; }
+        }
+
+        .card-corner-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            transform: rotate(180deg);
+            font-weight: 900;
+            font-size: 0.72rem;
+        }
+
+        @media (min-width: 500px) {
+            .card-corner-bottom { font-size: 0.9rem; }
+        }
+
+        /* Dorso da Carta */
+        .card-back {
+            background: radial-gradient(circle at 50% 50%, #2e1754 0%, #15092b 75%, #0a0416 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.6);
+            height: 100%;
+            border-radius: var(--card-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 0 6px rgba(0,0,0,0.8);
+        }
+
+        .card-back::after {
+            content: '';
+            position: absolute;
+            width: 82%;
+            height: 86%;
+            border: 1px dashed rgba(255, 215, 0, 0.4);
+            border-radius: 4px;
+        }
+
+        .back-pattern {
+            font-size: 1rem;
+            color: var(--accent-gold);
+            filter: drop-shadow(0 1px 3px rgba(255, 215, 0, 0.4));
+        }
+
+        /* Modal de Vitória */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 12, 8, 0.9);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .win-modal-card {
+            background: linear-gradient(155deg, #153828 0%, #0c2016 100%);
+            border: 2px solid var(--accent-gold);
+            border-radius: 24px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px var(--gold-glow);
+            padding: 24px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .win-crown {
+            font-size: 3rem;
+            filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
+            animation: bounce 1.2s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        .win-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .win-desc {
+            font-size: 0.88rem;
+            color: #d1dfd8;
+            line-height: 1.45;
+        }
+
+        .win-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            padding: 10px;
+            margin: 4px 0;
+        }
+
+        .win-stat-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .win-stat-lbl {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .win-stat-val {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        /* Banner Viva Sorte no Modal */
+        .vivasorte-win-card {
+            background: linear-gradient(135deg, rgba(20, 48, 34, 0.95), rgba(12, 32, 22, 0.95));
+            border: 1.5px solid rgba(255, 215, 0, 0.4);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            width: 100%;
+        }
+
+        .vivasorte-win-text {
+            font-size: 0.82rem;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        .vivasorte-win-text strong {
+            color: var(--accent-gold);
+        }
+
+        .btn-vivasorte-win {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-vivasorte-win:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-play-again {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--text-muted);
+            padding: 7px 18px;
+            border-radius: 16px;
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 2px;
+        }
+
+        .btn-play-again:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* Canvas de Cascata de Cartas Clássica do Windows */
+        #winCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Botão Voltar */
+        .back-link {
+            margin-top: 22px;
+            color: #4b5563;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: #25521a;
+            border-color: #25521a;
+            background: #f0fdf4;
+            transform: translateX(-4px);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="winCanvas"></canvas>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <span>♠️ Paciência Clássica VIP • 100% Gratuito</span>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte Oficial</a>
+    </div>
+
+    <div class="game-table">
+        
+        <!-- Header Bar -->
+        <div class="header-bar">
+            <div class="logo-box">
+                <div class="game-title">
+                    🃏 PACIÊNCIA <span style="font-size: 0.82rem; color: var(--accent-gold);">VIP</span>
+                </div>
+                <div class="game-tag">Klondike Clássico • Rede Premium TV</div>
+            </div>
+
+            <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+        </div>
+
+        <!-- Controles e Estatísticas -->
+        <div class="controls-bar">
+            <div class="stat-item">
+                <span>⏱️</span> <span class="stat-val" id="timerVal">00:00</span>
+            </div>
+            <div class="stat-item">
+                <span>🎯 Movs:</span> <span class="stat-val" id="movesVal">0</span>
+            </div>
+            <div class="stat-item">
+                <span>⭐ Pontos:</span> <span class="stat-val" id="scoreVal">0</span>
+            </div>
+
+            <div class="btn-action-row">
+                <button class="btn-action" id="ruleModeBtn" onclick="toggleEmptySlotRule()" title="Alternar regra de vagas vazias">✨ Vagas: Qualquer Carta</button>
+                <button class="btn-action btn-autocomplete" id="autoCompleteBtn" onclick="autoCompleteGame()">⚡ Completar</button>
+                <button class="btn-action" id="hintBtn" onclick="giveHint()" title="Ver uma dica de jogada">💡 Dica</button>
+                <button class="btn-action" id="undoBtn" onclick="undoMove()" title="Desfazer último movimento">↩️ Desfazer</button>
+                <button class="btn-action" onclick="startNewGame()" title="Reiniciar com novo baralho">🔄 Novo</button>
+            </div>
+        </div>
+
+        <!-- Painel Interativo de Dicas -->
+        <div class="hint-box" id="hintBox" style="display: none;">
+            <div class="hint-content">
+                <span class="hint-icon">💡</span>
+                <div class="hint-text-wrapper">
+                    <span class="hint-label">Sugestão de Jogada</span>
+                    <span class="hint-text" id="hintText"></span>
+                </div>
+            </div>
+            <div class="hint-actions">
+                <button class="btn-execute-hint" id="btnExecuteHint" type="button">Fazer Movimento ➔</button>
+                <button class="btn-close-hint" onclick="clearHint()" title="Fechar dica" type="button">✕</button>
+            </div>
+        </div>
+
+        <!-- ÁREA SUPERIOR: TALÃO (STOCK), DESCARTE (WASTE) E 4 FUNDAÇÕES -->
+        <div class="top-deck-area">
+            <div class="stock-waste-group">
+                <!-- Talão de Compra -->
+                <div class="card-slot slot-stock" id="stockSlot" onclick="drawCard()" title="Comprar carta"></div>
+                <!-- Descarte / Aberta -->
+                <div class="card-slot" id="wasteSlot"></div>
+            </div>
+
+            <!-- 4 Fundações (Copas, Ouros, Paus, Espadas) -->
+            <div class="foundations-group">
+                <div class="card-slot slot-foundation slot-empty-icon" data-suit="H" id="foundation-0" onclick="handleFoundationClick(0)"></div>
+                <div class="card-slot slot-foundation slot-empty-icon" data-suit="D" id="foundation-1" onclick="handleFoundationClick(1)"></div>
+                <div class="card-slot slot-foundation slot-empty-icon" data-suit="C" id="foundation-2" onclick="handleFoundationClick(2)"></div>
+                <div class="card-slot slot-foundation slot-empty-icon" data-suit="S" id="foundation-3" onclick="handleFoundationClick(3)"></div>
+            </div>
+        </div>
+
+        <!-- ÁREA INFERIOR: AS 7 COLUNAS DA MESA (TABLEAU) -->
+        <div class="tableau-area" id="tableauContainer">
+            <div class="tableau-col" id="tableau-0" onclick="handleTableauColClick(0)"></div>
+            <div class="tableau-col" id="tableau-1" onclick="handleTableauColClick(1)"></div>
+            <div class="tableau-col" id="tableau-2" onclick="handleTableauColClick(2)"></div>
+            <div class="tableau-col" id="tableau-3" onclick="handleTableauColClick(3)"></div>
+            <div class="tableau-col" id="tableau-4" onclick="handleTableauColClick(4)"></div>
+            <div class="tableau-col" id="tableau-5" onclick="handleTableauColClick(5)"></div>
+            <div class="tableau-col" id="tableau-6" onclick="handleTableauColClick(6)"></div>
+        </div>
+
+    </div>
+
+    <!-- Link Voltar -->
+    <a href="../index.html" class="back-link">
+        ← Voltar à Central de Jogos
+    </a>
+
+    <!-- MODAL DE VITÓRIA -->
+    <div class="modal-overlay" id="winModal">
+        <div class="win-modal-card">
+            <div class="win-crown">🏆</div>
+            <h2 class="win-title">PARABÉNS! VOCÊ VENCEU!</h2>
+            <p class="win-desc">Você organizou todas as 52 cartas nas fundações com extrema maestria e concentração!</p>
+
+            <div class="win-stats-grid">
+                <div class="win-stat-col">
+                    <span class="win-stat-lbl">Tempo</span>
+                    <span class="win-stat-val" id="winTimeVal">00:00</span>
+                </div>
+                <div class="win-stat-col">
+                    <span class="win-stat-lbl">Movimentos</span>
+                    <span class="win-stat-val" id="winMovesVal">0</span>
+                </div>
+                <div class="win-stat-col">
+                    <span class="win-stat-lbl">Pontos</span>
+                    <span class="win-stat-val" id="winScoreVal">0</span>
+                </div>
+            </div>
+
+            <!-- Funil Viva Sorte -->
+            <div class="vivasorte-win-card">
+                <p class="vivasorte-win-text">
+                    🍀 <strong>Sua mente está afiada e a sorte ao seu lado!</strong> Que tal transformar essa energia vencedora em prêmios de verdade? Concorra a carros, motos e PIX no <strong>Viva Sorte por apenas R$ 0,99</strong>!
+                </p>
+                <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-vivasorte-win">
+                    Garantir Meu Título Viva Sorte 👉
+                </a>
+            </div>
+
+            <button class="btn-play-again" onclick="closeModalAndRestart()">Jogar Nova Partida 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const VIVASORTE_URL = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+
+        // NAIPES E VALORES
+        const SUITS = [
+            { code: 'H', symbol: '♥', color: 'red', name: 'Copas' },
+            { code: 'D', symbol: '♦', color: 'red', name: 'Ouros' },
+            { code: 'C', symbol: '♣', color: 'black', name: 'Paus' },
+            { code: 'S', symbol: '♠', color: 'black', name: 'Espadas' }
+        ];
+
+        const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+
+        // ESTADO DO JOGO
+        let stock = [];
+        let waste = [];
+        let foundations = [[], [], [], []];
+        let tableau = [[], [], [], [], [], [], []];
+
+        let selectedPile = null; // { type: 'waste' | 'tableau', colIndex: number, cardIndex: number }
+        let moveHistory = [];
+        let moves = 0;
+        let score = 0;
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let gameActive = false;
+        let soundEnabled = true;
+        let currentHint = null;
+        let hintTimeout = null;
+
+        // REGRA DAS VAGAS VAZIAS (LIVRE OU APENAS REI)
+        // Por padrão: ativado (Permite qualquer carta / Modo Livre), com botão para alternar
+        let allowAnyCardOnEmpty = localStorage.getItem('paciencia_vaga_livre') !== 'false';
+
+        function updateRuleButtonUI() {
+            const btn = document.getElementById('ruleModeBtn');
+            if (!btn) return;
+            if (allowAnyCardOnEmpty) {
+                btn.innerHTML = '✨ Vagas: Qualquer Carta';
+                btn.title = 'Modo Livre Ativado: Qualquer carta ou sequência (como 5, 4, 3) pode ocupar vagas vazias! (Toque para alternar)';
+                btn.style.borderColor = 'var(--accent-gold)';
+                btn.style.color = 'var(--accent-gold)';
+            } else {
+                btn.innerHTML = '👑 Vagas: Apenas Rei';
+                btn.title = 'Modo Clássico Oficial: Apenas Reis (K) podem ocupar vagas vazias (Toque para alternar)';
+                btn.style.borderColor = 'rgba(255, 215, 0, 0.3)';
+                btn.style.color = '#fff';
+            }
+        }
+
+        function toggleEmptySlotRule() {
+            allowAnyCardOnEmpty = !allowAnyCardOnEmpty;
+            localStorage.setItem('paciencia_vaga_livre', allowAnyCardOnEmpty);
+            updateRuleButtonUI();
+            renderTable();
+            playSound('snap');
+        }
+
+        // WEB AUDIO API
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                if (type === 'slide') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(180, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'snap') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.exponentialRampToValueAtTime(580, now + 0.05);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'chime') {
+                    [523, 659, 783].forEach((f, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(f, now + (i * 0.04));
+                        gain.gain.setValueAtTime(0.15, now + (i * 0.04));
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.04) + 0.6);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + (i * 0.04));
+                        osc.stop(now + (i * 0.04) + 0.62);
+                    });
+                } else if (type === 'fanfare') {
+                    [523, 659, 783, 1046].forEach((f, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(f, now + (i * 0.08));
+                        gain.gain.setValueAtTime(0.2, now + (i * 0.08));
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.08) + 1.2);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + (i * 0.08));
+                        osc.stop(now + (i * 0.08) + 1.25);
+                    });
+                }
+            } catch(e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // CRIAÇÃO E EMBARALHAMENTO DO BARALHO
+        function createDeck() {
+            const deck = [];
+            SUITS.forEach(suit => {
+                for (let val = 1; val <= 13; val++) {
+                    deck.push({
+                        suit: suit.code,
+                        symbol: suit.symbol,
+                        color: suit.color,
+                        value: val,
+                        rank: RANKS[val - 1],
+                        faceUp: false,
+                        id: `${suit.code}_${val}`
+                    });
+                }
+            });
+
+            // Fisher-Yates Shuffle
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            return deck;
+        }
+
+        // INICIAR NOVO JOGO
+        function startNewGame() {
+            clearHint();
+            clearInterval(timerInterval);
+            timerSeconds = 0;
+            moves = 0;
+            score = 0;
+            moveHistory = [];
+            selectedPile = null;
+            document.getElementById('winModal').classList.remove('active');
+            document.getElementById('autoCompleteBtn').style.display = 'none';
+
+            const deck = createDeck();
+
+            // Distribuição das 7 colunas do Tableau
+            tableau = [[], [], [], [], [], [], []];
+            for (let col = 0; col < 7; col++) {
+                for (let row = 0; row <= col; row++) {
+                    const card = deck.pop();
+                    if (row === col) {
+                        card.faceUp = true;
+                    }
+                    tableau[col].push(card);
+                }
+            }
+
+            // O restante vai para o Talão (Stock)
+            stock = deck;
+            waste = [];
+            foundations = [[], [], [], []];
+
+            gameActive = true;
+            timerInterval = setInterval(updateTimer, 1000);
+            updateStats();
+            updateRuleButtonUI();
+            renderTable();
+            playSound('slide');
+        }
+
+        function updateTimer() {
+            timerSeconds++;
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const secs = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timerVal').innerText = `${mins}:${secs}`;
+        }
+
+        function updateStats() {
+            document.getElementById('movesVal').innerText = moves;
+            document.getElementById('scoreVal').innerText = score;
+        }
+
+        // RENDERIZAÇÃO COMPLETA DA MESA
+        function renderTable() {
+            renderStockAndWaste();
+            renderFoundations();
+            renderTableau();
+            checkAutoCompletePossibility();
+        }
+
+        // RENDER TALÃO E DESCARTE
+        function renderStockAndWaste() {
+            const stockEl = document.getElementById('stockSlot');
+            stockEl.innerHTML = '';
+            if (stock.length > 0) {
+                const backCard = createCardElement(stock[stock.length - 1]);
+                backCard.id = 'stock-top-card';
+                stockEl.appendChild(backCard);
+            }
+
+            const wasteEl = document.getElementById('wasteSlot');
+            wasteEl.innerHTML = '';
+            if (waste.length > 0) {
+                const topWaste = waste[waste.length - 1];
+                const cardEl = createCardElement(topWaste);
+                cardEl.id = 'waste-top-card';
+                if (selectedPile && selectedPile.type === 'waste') {
+                    cardEl.classList.add('selected');
+                }
+                cardEl.onclick = (e) => {
+                    e.stopPropagation();
+                    handleCardClick({ type: 'waste', card: topWaste });
+                };
+                wasteEl.appendChild(cardEl);
+            }
+        }
+
+        // RENDER FUNDAÇÕES
+        function renderFoundations() {
+            for (let f = 0; f < 4; f++) {
+                const fEl = document.getElementById(`foundation-${f}`);
+                fEl.innerHTML = '';
+                const pile = foundations[f];
+                if (pile.length > 0) {
+                    const topCard = pile[pile.length - 1];
+                    const cardEl = createCardElement(topCard);
+                    cardEl.id = `foundation-card-${f}`;
+                    cardEl.onclick = (e) => {
+                        e.stopPropagation();
+                        handleFoundationClick(f);
+                    };
+                    fEl.appendChild(cardEl);
+                }
+            }
+        }
+
+        // RENDER TABLEAU (7 COLUNAS)
+        function renderTableau() {
+            const container = document.getElementById('tableauContainer');
+
+            // Altura do deslocamento vertical das cartas
+            const isMobile = window.innerWidth < 500;
+            const offsetDown = isMobile ? 12 : 16;
+            const offsetUp = isMobile ? 18 : 25;
+
+            for (let col = 0; col < 7; col++) {
+                const colEl = document.getElementById(`tableau-${col}`);
+                colEl.innerHTML = '';
+
+                const pile = tableau[col];
+                if (pile.length === 0) {
+                    const emptySlot = document.createElement('div');
+                    emptySlot.className = 'tableau-slot-empty';
+                    emptySlot.id = `empty-col-${col}`;
+                    emptySlot.innerText = allowAnyCardOnEmpty ? '✦' : 'K';
+                    emptySlot.title = allowAnyCardOnEmpty ? 'Vaga Livre: Qualquer carta ou sequência pode ser colocada aqui' : 'Vaga Clássica: Apenas Reis (K) podem ser colocados aqui';
+                    colEl.appendChild(emptySlot);
+                } else {
+                    let currentTop = 0;
+                    pile.forEach((card, idx) => {
+                        const cardEl = createCardElement(card);
+                        cardEl.id = `card-${col}-${idx}`;
+                        cardEl.style.top = `${currentTop}px`;
+                        cardEl.style.zIndex = idx + 1;
+
+                        if (selectedPile && selectedPile.type === 'tableau' && selectedPile.colIndex === col && idx >= selectedPile.cardIndex) {
+                            cardEl.classList.add('selected');
+                        }
+
+                        if (card.faceUp) {
+                            cardEl.onclick = (e) => {
+                                e.stopPropagation();
+                                handleCardClick({ type: 'tableau', colIndex: col, cardIndex: idx, card: card });
+                            };
+                            currentTop += offsetUp;
+                        } else {
+                            currentTop += offsetDown;
+                        }
+
+                        colEl.appendChild(cardEl);
+                    });
+                }
+            }
+        }
+
+        // ELEMENTO VISUAL DA CARTA
+        function createCardElement(card) {
+            const el = document.createElement('div');
+            el.className = 'card';
+
+            if (!card.faceUp) {
+                el.innerHTML = `
+                    <div class="card-back">
+                        <span class="back-pattern">🍀</span>
+                    </div>
+                `;
+            } else {
+                const isFace = ['J', 'Q', 'K'].includes(card.rank);
+                el.innerHTML = `
+                    <div class="card-front ${card.color}">
+                        <div class="card-corner-top">
+                            <span>${card.rank}</span>
+                            <span class="card-suit-small">${card.symbol}</span>
+                        </div>
+                        <div class="${isFace ? 'card-face-art' : 'card-center-suit'}">
+                            ${isFace ? (card.rank === 'K' ? '👑' : (card.rank === 'Q' ? '💎' : '⚔️')) : card.symbol}
+                        </div>
+                        <div class="card-corner-bottom">
+                            <span>${card.rank}</span>
+                            <span class="card-suit-small">${card.symbol}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return el;
+        }
+
+        // COMPRAR DO TALÃO
+        function drawCard() {
+            if (!gameActive) return;
+            clearHint();
+
+            saveState();
+
+            if (stock.length > 0) {
+                const card = stock.pop();
+                card.faceUp = true;
+                waste.push(card);
+                playSound('slide');
+            } else if (waste.length > 0) {
+                // Recicla descarte de volta ao talão
+                while (waste.length > 0) {
+                    const card = waste.pop();
+                    card.faceUp = false;
+                    stock.push(card);
+                }
+                playSound('slide');
+            }
+
+            selectedPile = null;
+            moves++;
+            updateStats();
+            renderTable();
+        }
+
+        // CLIQUE INTELIGENTE EM CARTA (AUTO-MOVE OU SELEÇÃO)
+        function handleCardClick(item) {
+            if (!gameActive) return;
+            clearHint();
+
+            // Se já tínhamos uma seleção e clicamos em outra carta do Tableau
+            if (selectedPile) {
+                if (selectedPile.type === item.type && selectedPile.colIndex === item.colIndex && selectedPile.cardIndex === item.cardIndex) {
+                    // Desmarca
+                    selectedPile = null;
+                    renderTable();
+                    return;
+                }
+
+                // Tenta mover a seleção anterior para esta coluna do tableau
+                if (item.type === 'tableau') {
+                    const moved = tryMoveSelectionToTableau(item.colIndex);
+                    if (moved) return;
+                }
+            }
+
+            // TENTA AUTO-MOVE DIRETO (Para agilizar no celular!)
+            // 1. Tenta mover para as Fundações primeiro
+            if (item.type === 'waste' || (item.type === 'tableau' && item.cardIndex === tableau[item.colIndex].length - 1)) {
+                for (let f = 0; f < 4; f++) {
+                    if (canMoveToFoundation(item.card, f)) {
+                        executeMoveToFoundation(item, f);
+                        return;
+                    }
+                }
+            }
+
+            // 2. Se for carta do Tableau ou Waste, tenta auto-move para outra coluna do Tableau
+            if (item.type === 'waste' || item.type === 'tableau') {
+                const targetCol = findBestTableauMove(item);
+                if (targetCol !== -1) {
+                    executeMoveToTableau(item, targetCol);
+                    return;
+                }
+            }
+
+            // 3. Se não tem auto-move imediato, seleciona a carta para mover manualmente
+            selectedPile = item;
+            playSound('snap');
+            renderTable();
+        }
+
+        // CLIQUE NA COLUNA VAZIA DO TABLEAU
+        function handleTableauColClick(colIndex) {
+            if (!gameActive || !selectedPile) return;
+            tryMoveSelectionToTableau(colIndex);
+        }
+
+        // CLIQUE NA FUNDAÇÃO
+        function handleFoundationClick(fIndex) {
+            if (!gameActive || !selectedPile) return;
+
+            // Só pode mover carta única para fundação
+            let cardToMove = null;
+            if (selectedPile.type === 'waste') {
+                cardToMove = waste[waste.length - 1];
+            } else if (selectedPile.type === 'tableau') {
+                if (selectedPile.cardIndex === tableau[selectedPile.colIndex].length - 1) {
+                    cardToMove = tableau[selectedPile.colIndex][selectedPile.cardIndex];
+                }
+            }
+
+            if (cardToMove && canMoveToFoundation(cardToMove, fIndex)) {
+                executeMoveToFoundation(selectedPile, fIndex);
+            } else {
+                selectedPile = null;
+                renderTable();
+            }
+        }
+
+        // REGRAS DE MOVIMENTO PARA FUNDAÇÃO
+        function canMoveToFoundation(card, fIndex) {
+            const fPile = foundations[fIndex];
+            const targetSuit = SUITS[fIndex].code;
+
+            if (card.suit !== targetSuit) return false;
+
+            if (fPile.length === 0) {
+                return card.value === 1; // Deve ser Ás
+            } else {
+                const topFCard = fPile[fPile.length - 1];
+                return card.value === topFCard.value + 1;
+            }
+        }
+
+        function executeMoveToFoundation(item, fIndex) {
+            saveState();
+
+            let card = null;
+            if (item.type === 'waste') {
+                card = waste.pop();
+            } else if (item.type === 'tableau') {
+                card = tableau[item.colIndex].pop();
+                // Desvira a carta anterior do tableau se estiver de costas
+                if (tableau[item.colIndex].length > 0) {
+                    const topRemaining = tableau[item.colIndex][tableau[item.colIndex].length - 1];
+                    if (!topRemaining.faceUp) {
+                        topRemaining.faceUp = true;
+                        score += 5;
+                    }
+                }
+            }
+
+            foundations[fIndex].push(card);
+            selectedPile = null;
+            moves++;
+            score += 15;
+            playSound('chime');
+            updateStats();
+            renderTable();
+            checkWinCondition();
+        }
+
+        // REGRAS DE MOVIMENTO PARA TABLEAU
+        function canMoveToTableau(card, targetColIndex) {
+            const targetPile = tableau[targetColIndex];
+            if (targetPile.length === 0) {
+                return allowAnyCardOnEmpty ? true : (card.value === 13);
+            } else {
+                const targetCard = targetPile[targetPile.length - 1];
+                return targetCard.faceUp && (card.color !== targetCard.color) && (card.value === targetCard.value - 1);
+            }
+        }
+
+        function findBestTableauMove(item) {
+            const card = (item.type === 'waste') ? item.card : tableau[item.colIndex][item.cardIndex];
+
+            // 1º: Prioridade para colunas que já têm cartas onde esta se encaixa (ex: 5 em 6)
+            for (let c = 0; c < 7; c++) {
+                if (item.type === 'tableau' && c === item.colIndex) continue;
+                const targetPile = tableau[c];
+                if (targetPile.length > 0 && canMoveToTableau(card, c)) {
+                    return c;
+                }
+            }
+
+            // 2º: Se não encontrou coluna com carta, verifica se pode ir para uma vaga vazia
+            if (allowAnyCardOnEmpty || card.value === 13) {
+                // Não mover se a carta já estiver sozinha na base de uma coluna vazia
+                const isAlreadySoloOnEmpty = (item.type === 'tableau' && item.cardIndex === 0 && tableau[item.colIndex].length === 1);
+                if (!isAlreadySoloOnEmpty) {
+                    for (let c = 0; c < 7; c++) {
+                        if (tableau[c].length === 0) {
+                            return c;
+                        }
+                    }
+                }
+            }
+
+            return -1;
+        }
+
+        function tryMoveSelectionToTableau(targetColIndex) {
+            if (!selectedPile) return false;
+
+            let cardToTest = null;
+            if (selectedPile.type === 'waste') {
+                cardToTest = waste[waste.length - 1];
+            } else if (selectedPile.type === 'tableau') {
+                cardToTest = tableau[selectedPile.colIndex][selectedPile.cardIndex];
+            }
+
+            if (cardToTest && canMoveToTableau(cardToTest, targetColIndex)) {
+                executeMoveToTableau(selectedPile, targetColIndex);
+                return true;
+            } else {
+                selectedPile = null;
+                renderTable();
+                return false;
+            }
+        }
+
+        function executeMoveToTableau(item, targetColIndex) {
+            saveState();
+
+            if (item.type === 'waste') {
+                const card = waste.pop();
+                tableau[targetColIndex].push(card);
+                score += 10;
+            } else if (item.type === 'tableau') {
+                const movingStack = tableau[item.colIndex].splice(item.cardIndex);
+                movingStack.forEach(c => tableau[targetColIndex].push(c));
+
+                // Desvira carta que ficou no topo
+                if (tableau[item.colIndex].length > 0) {
+                    const topRemaining = tableau[item.colIndex][tableau[item.colIndex].length - 1];
+                    if (!topRemaining.faceUp) {
+                        topRemaining.faceUp = true;
+                        score += 5;
+                    }
+                }
+                score += 5;
+            }
+
+            selectedPile = null;
+            moves++;
+            playSound('snap');
+            updateStats();
+            renderTable();
+        }
+
+        // SISTEMA DE DESFAZER (UNDO)
+        function saveState() {
+            const snapshot = {
+                stock: JSON.parse(JSON.stringify(stock)),
+                waste: JSON.parse(JSON.stringify(waste)),
+                foundations: JSON.parse(JSON.stringify(foundations)),
+                tableau: JSON.parse(JSON.stringify(tableau)),
+                moves: moves,
+                score: score
+            };
+            moveHistory.push(snapshot);
+            if (moveHistory.length > 30) moveHistory.shift();
+        }
+
+        function undoMove() {
+            if (!gameActive || moveHistory.length === 0) return;
+            clearHint();
+
+            const prev = moveHistory.pop();
+            stock = prev.stock;
+            waste = prev.waste;
+            foundations = prev.foundations;
+            tableau = prev.tableau;
+            moves = prev.moves;
+            score = Math.max(0, prev.score - 5);
+            selectedPile = null;
+
+            playSound('slide');
+            updateStats();
+            renderTable();
+        }
+
+        // HELPER PARA FORMATAR NOME DA CARTA E NAIPE
+        function getSuitName(code) {
+            const s = SUITS.find(item => item.code === code);
+            return s ? s.name : '';
+        }
+
+        function formatCardName(card) {
+            if (!card) return '';
+            let r = card.rank;
+            if (r === 'A') r = 'Ás';
+            else if (r === 'J') r = 'Valete (J)';
+            else if (r === 'Q') r = 'Dama (Q)';
+            else if (r === 'K') r = 'Rei (K)';
+            return `${r} de ${getSuitName(card.suit)} ${card.symbol}`;
+        }
+
+        // LIMPAR DESTAQUES DE DICA
+        function clearHint() {
+            if (hintTimeout) {
+                clearTimeout(hintTimeout);
+                hintTimeout = null;
+            }
+            const hintBox = document.getElementById('hintBox');
+            if (hintBox) hintBox.style.display = 'none';
+
+            document.querySelectorAll('.hint-source-card').forEach(el => el.classList.remove('hint-source-card'));
+            document.querySelectorAll('.hint-target-slot').forEach(el => el.classList.remove('hint-target-slot'));
+            const b1 = document.getElementById('hintBadgeSource');
+            if (b1) b1.remove();
+            const b2 = document.getElementById('hintBadgeTarget');
+            if (b2) b2.remove();
+
+            currentHint = null;
+        }
+
+        // EXECUTAR JOGADA SUGERIDA PELA DICA
+        function executeCurrentHint() {
+            if (!currentHint || !currentHint.action) return;
+            const actionToRun = currentHint.action;
+            clearHint();
+            actionToRun();
+        }
+
+        // APLICAR INTERFACE E ANIMAÇÃO DA DICA
+        function applyHintUI(hint) {
+            const hintBox = document.getElementById('hintBox');
+            const hintText = document.getElementById('hintText');
+            const btnExecute = document.getElementById('btnExecuteHint');
+
+            if (!hintBox || !hintText) return;
+
+            hintText.innerHTML = hint.message;
+
+            if (hint.action) {
+                btnExecute.style.display = 'inline-flex';
+                btnExecute.onclick = () => {
+                    executeCurrentHint();
+                };
+            } else {
+                btnExecute.style.display = 'none';
+            }
+
+            hintBox.style.display = 'flex';
+
+            // Destaca carta de origem
+            if (hint.sourceElId) {
+                const srcEl = document.getElementById(hint.sourceElId);
+                if (srcEl) {
+                    srcEl.classList.add('hint-source-card');
+                    const badge = document.createElement('span');
+                    badge.className = 'hint-badge-source';
+                    badge.id = 'hintBadgeSource';
+                    badge.innerText = '👉 MOVER';
+                    srcEl.appendChild(badge);
+                }
+            }
+
+            // Destaca local de destino
+            if (hint.targetElId) {
+                const tgtEl = document.getElementById(hint.targetElId);
+                if (tgtEl) {
+                    tgtEl.classList.add('hint-target-slot');
+                    const badge = document.createElement('span');
+                    badge.className = 'hint-badge-target';
+                    badge.id = 'hintBadgeTarget';
+                    badge.innerText = '🎯 COLOCAR AQUI';
+                    tgtEl.appendChild(badge);
+                }
+            }
+
+            playSound('chime');
+            hintTimeout = setTimeout(clearHint, 8000);
+        }
+
+        // MOTOR INTELIGENTE DE DICAS (HINT)
+        function giveHint() {
+            if (!gameActive) return;
+            clearHint();
+
+            let hint = null;
+
+            // 1. PRIORIDADE MÁXIMA: Movimentos para as Fundações
+            // 1A. Do Tableau para a Fundação (especialmente no topo)
+            for (let c = 0; c < 7; c++) {
+                if (tableau[c].length > 0) {
+                    const topIdx = tableau[c].length - 1;
+                    const topC = tableau[c][topIdx];
+                    if (topC.faceUp) {
+                        for (let f = 0; f < 4; f++) {
+                            if (canMoveToFoundation(topC, f)) {
+                                hint = {
+                                    sourceElId: `card-${c}-${topIdx}`,
+                                    targetElId: `foundation-${f}`,
+                                    message: `Mova o <strong>${formatCardName(topC)}</strong> da Coluna ${c + 1} para a <strong>Fundação de ${SUITS[f].name} (${SUITS[f].symbol})</strong>!`,
+                                    action: () => executeMoveToFoundation({ type: 'tableau', colIndex: c }, f)
+                                };
+                                break;
+                            }
+                        }
+                        if (hint) break;
+                    }
+                }
+            }
+
+            // 1B. Do Descarte (Waste) para a Fundação
+            if (!hint && waste.length > 0) {
+                const topW = waste[waste.length - 1];
+                for (let f = 0; f < 4; f++) {
+                    if (canMoveToFoundation(topW, f)) {
+                        hint = {
+                            sourceElId: 'waste-top-card',
+                            targetElId: `foundation-${f}`,
+                            message: `Mova o <strong>${formatCardName(topW)}</strong> do Descarte para a <strong>Fundação de ${SUITS[f].name} (${SUITS[f].symbol})</strong>!`,
+                            action: () => executeMoveToFoundation({ type: 'waste' }, f)
+                        };
+                        break;
+                    }
+                }
+            }
+
+            // 2. PRIORIDADE ESTRATÉGICA: Revelar cartas ocultas no Tableau
+            if (!hint) {
+                for (let c = 0; c < 7; c++) {
+                    const pile = tableau[c];
+                    for (let i = 0; i < pile.length; i++) {
+                        if (pile[i].faceUp) {
+                            const unlocksHidden = (i > 0 && !pile[i - 1].faceUp);
+                            if (unlocksHidden) {
+                                const targetCol = findBestTableauMove({ type: 'tableau', colIndex: c, cardIndex: i });
+                                if (targetCol !== -1) {
+                                    const movingCard = pile[i];
+                                    const targetPile = tableau[targetCol];
+                                    let targetElId = '';
+                                    let targetDesc = '';
+
+                                    if (targetPile.length > 0) {
+                                        const destCard = targetPile[targetPile.length - 1];
+                                        targetElId = `card-${targetCol}-${targetPile.length - 1}`;
+                                        targetDesc = `cima do <strong>${formatCardName(destCard)}</strong> (Coluna ${targetCol + 1})`;
+                                    } else {
+                                        targetElId = `empty-col-${targetCol}`;
+                                        targetDesc = `a <strong>Coluna ${targetCol + 1} vazia</strong>`;
+                                    }
+
+                                    hint = {
+                                        sourceElId: `card-${c}-${i}`,
+                                        targetElId: targetElId,
+                                        message: `Mova o <strong>${formatCardName(movingCard)}</strong> para ${targetDesc} para <em>desvirar a carta oculta</em>!`,
+                                        action: () => executeMoveToTableau({ type: 'tableau', colIndex: c, cardIndex: i }, targetCol)
+                                    };
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (hint) break;
+                }
+            }
+
+            // 3. MOVIMENTO DO DESCARTE PARA O TABLEAU
+            if (!hint && waste.length > 0) {
+                const targetCol = findBestTableauMove({ type: 'waste' });
+                if (targetCol !== -1) {
+                    const topW = waste[waste.length - 1];
+                    const targetPile = tableau[targetCol];
+                    let targetElId = '';
+                    let targetDesc = '';
+
+                    if (targetPile.length > 0) {
+                        const destCard = targetPile[targetPile.length - 1];
+                        targetElId = `card-${targetCol}-${targetPile.length - 1}`;
+                        targetDesc = `cima do <strong>${formatCardName(destCard)}</strong> (Coluna ${targetCol + 1})`;
+                    } else {
+                        targetElId = `empty-col-${targetCol}`;
+                        targetDesc = `a <strong>Coluna ${targetCol + 1} vazia</strong>`;
+                    }
+
+                    hint = {
+                        sourceElId: 'waste-top-card',
+                        targetElId: targetElId,
+                        message: `Mova o <strong>${formatCardName(topW)}</strong> do Descarte para ${targetDesc}!`,
+                        action: () => executeMoveToTableau({ type: 'waste' }, targetCol)
+                    };
+                }
+            }
+
+            // 4. OUTROS MOVIMENTOS ENTRE COLUNAS DO TABLEAU (com cartas existentes)
+            if (!hint) {
+                for (let c = 0; c < 7; c++) {
+                    const pile = tableau[c];
+                    for (let i = 0; i < pile.length; i++) {
+                        if (pile[i].faceUp) {
+                            const targetCol = findBestTableauMove({ type: 'tableau', colIndex: c, cardIndex: i });
+                            if (targetCol !== -1 && tableau[targetCol].length > 0) {
+                                const movingCard = pile[i];
+                                const destCard = tableau[targetCol][tableau[targetCol].length - 1];
+                                hint = {
+                                    sourceElId: `card-${c}-${i}`,
+                                    targetElId: `card-${targetCol}-${tableau[targetCol].length - 1}`,
+                                    message: `Mova o <strong>${formatCardName(movingCard)}</strong> para cima do <strong>${formatCardName(destCard)}</strong> (Coluna ${targetCol + 1})!`,
+                                    action: () => executeMoveToTableau({ type: 'tableau', colIndex: c, cardIndex: i }, targetCol)
+                                };
+                                break;
+                            }
+                        }
+                    }
+                    if (hint) break;
+                }
+            }
+
+            // 5. MOVIMENTOS PARA UMA VAGA VAZIA
+            if (!hint) {
+                for (let c = 0; c < 7; c++) {
+                    const pile = tableau[c];
+                    if (pile.length > 1) {
+                        for (let i = 0; i < pile.length; i++) {
+                            if (pile[i].faceUp) {
+                                const targetCol = findBestTableauMove({ type: 'tableau', colIndex: c, cardIndex: i });
+                                if (targetCol !== -1 && tableau[targetCol].length === 0) {
+                                    const movingCard = pile[i];
+                                    hint = {
+                                        sourceElId: `card-${c}-${i}`,
+                                        targetElId: `empty-col-${targetCol}`,
+                                        message: `Mova o <strong>${formatCardName(movingCard)}</strong> para a <strong>Coluna ${targetCol + 1} vazia</strong>!`,
+                                        action: () => executeMoveToTableau({ type: 'tableau', colIndex: c, cardIndex: i }, targetCol)
+                                    };
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (hint) break;
+                }
+            }
+
+            // 6. COMPRAR CARTA DO MONTE (STOCK)
+            if (!hint) {
+                if (stock.length > 0) {
+                    hint = {
+                        sourceElId: 'stockSlot',
+                        targetElId: null,
+                        message: `Não há movimentos livres na mesa. Clique no <strong>Monte de Compras</strong> para virar uma nova carta!`,
+                        action: () => drawCard()
+                    };
+                } else if (waste.length > 0) {
+                    hint = {
+                        sourceElId: 'stockSlot',
+                        targetElId: null,
+                        message: `O monte acabou. Clique no <strong>Espaço do Monte</strong> para reciclar o descarte e continuar!`,
+                        action: () => drawCard()
+                    };
+                } else {
+                    hint = {
+                        sourceElId: null,
+                        targetElId: null,
+                        message: `Nenhum movimento disponível no momento. Tente usar o botão <strong>↩️ Desfazer</strong> para testar outro caminho ou inicie uma <strong>🔄 Nova</strong> partida.`,
+                        action: null
+                    };
+                }
+            }
+
+            currentHint = hint;
+            applyHintUI(hint);
+        }
+
+        // AUTO-COMPLETAR QUANDO TODAS AS CARTAS ESTÃO VIRADAS
+        function checkAutoCompletePossibility() {
+            if (!gameActive) return;
+
+            // Se stock ou waste tiverem cartas não reveladas, não
+            let allTableauUp = true;
+            for (let c = 0; c < 7; c++) {
+                for (let card of tableau[c]) {
+                    if (!card.faceUp) {
+                        allTableauUp = false;
+                        break;
+                    }
+                }
+            }
+
+            const btn = document.getElementById('autoCompleteBtn');
+            if (allTableauUp && stock.length === 0 && waste.length === 0) {
+                btn.style.display = 'inline-flex';
+            } else {
+                btn.style.display = 'none';
+            }
+        }
+
+        function autoCompleteGame() {
+            if (!gameActive) return;
+
+            let movedAny = false;
+
+            // Tenta mover uma carta válida para a fundação
+            for (let c = 0; c < 7; c++) {
+                if (tableau[c].length > 0) {
+                    const topCard = tableau[c][tableau[c].length - 1];
+                    for (let f = 0; f < 4; f++) {
+                        if (canMoveToFoundation(topCard, f)) {
+                            executeMoveToFoundation({ type: 'tableau', colIndex: c }, f);
+                            movedAny = true;
+                            setTimeout(autoCompleteGame, 120);
+                            return;
+                        }
+                    }
+                }
+            }
+
+            if (!movedAny) {
+                checkWinCondition();
+            }
+        }
+
+        // VERIFICAÇÃO DE VITÓRIA
+        function checkWinCondition() {
+            let totalInFoundations = 0;
+            for (let f = 0; f < 4; f++) {
+                totalInFoundations += foundations[f].length;
+            }
+
+            if (totalInFoundations === 52) {
+                triggerVictory();
+            }
+        }
+
+        function triggerVictory() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            playSound('fanfare');
+
+            document.getElementById('winTimeVal').innerText = document.getElementById('timerVal').innerText;
+            document.getElementById('winMovesVal').innerText = moves;
+            document.getElementById('winScoreVal').innerText = score;
+
+            startCardCascadeAnimation();
+
+            setTimeout(() => {
+                document.getElementById('winModal').classList.add('active');
+            }, 1800);
+        }
+
+        function closeModalAndRestart() {
+            document.getElementById('winModal').classList.remove('active');
+            startNewGame();
+        }
+
+        // ANIMAÇÃO CLÁSSICA DO WINDOWS: CASCATA DE CARTAS QUICANDO NO CANVAS
+        function startCardCascadeAnimation() {
+            const canvas = document.getElementById('winCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const suitsSymbols = ['♥', '♦', '♣', '♠'];
+            const colors = ['#e6223b', '#ffd700', '#00ff88', '#ffffff'];
+
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: -50,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: Math.random() * 5 + 3,
+                    gravity: 0.25,
+                    symbol: suitsSymbols[Math.floor(Math.random() * suitsSymbols.length)],
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 24 + 18,
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 8
+                });
+            }
+
+            let frames = 0;
+            function animate() {
+                if (frames > 250) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    return;
+                }
+                frames++;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.rotation += p.vRot;
+
+                    // Quique no chão
+                    if (p.y > canvas.height - 30) {
+                        p.y = canvas.height - 30;
+                        p.vy = -p.vy * 0.75;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.font = `900 ${p.size}px Outfit, sans-serif`;
+                    ctx.fillStyle = p.color;
+                    ctx.fillText(p.symbol, 0, 0);
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // INICIALIZAÇÃO
+        window.addEventListener('DOMContentLoaded', () => {
+            startNewGame();
+        });
+    </script>
+</body>
+</html>

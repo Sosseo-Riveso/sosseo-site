@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Quiz da Sorte - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0914;
+            --card-bg: #171123;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent: #ffd700;
+            --text-color: #ffffff;
+            --text-muted: #a59db5;
+            --input-bg: #221a30;
+            --success: #00ff88;
+            --error: #ff2a85;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 40%);
+            padding: 20px;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff 30%, var(--primary-glow) 70%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(138, 43, 226, 0.3);
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .game-container {
+            background: var(--card-bg);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(138, 43, 226, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 480px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #221a30;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-glow) 100%);
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-btn {
+            background: #221a30;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary-glow);
+            background: rgba(138, 43, 226, 0.1);
+            transform: translateX(4px);
+        }
+
+        .option-btn.correct {
+            background: rgba(0, 255, 136, 0.15) !important;
+            border-color: var(--success) !important;
+            color: var(--success);
+        }
+
+        .option-btn.incorrect {
+            background: rgba(255, 42, 133, 0.15) !important;
+            border-color: var(--error) !important;
+            color: var(--error);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Modal / Form de Pré-Cadastro */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 9, 20, 0.85);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lead-modal {
+            background: var(--card-bg);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 30px rgba(138, 43, 226, 0.15);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.active .lead-modal {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            padding: 0.9rem 1.2rem;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--success) 0%, #00cc6e 100%);
+            border: none;
+            color: #021a0e;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.8rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4);
+        }
+
+        .redirecting-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 215, 0, 0.2);
+            border-bottom-color: var(--accent);
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+            margin: 2rem 0;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">REDE PREMIUM TV</div>
+        <div class="subtitle">Quiz da Sorte</div>
+    </header>
+
+    <div class="game-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+        <div class="question-text" id="question">Carregando pergunta...</div>
+        <div class="options-list" id="options"></div>
+    </div>
+
+    <!-- Modal de Pré-Cadastro -->
+    <div class="modal-overlay" id="leadModal">
+        <div class="lead-modal">
+            <div id="formStep">
+                <div class="modal-title" id="quizWinTitle">PARABÉNS! 🧠</div>
+                <p class="modal-desc" id="quizWinDesc">Você acertou as perguntas de conhecimento do Quiz! Faça o seu pré-cadastro abaixo e receba mais benefícios de apostas na área VIP do Viva Sorte!</p>
+                
+                <form id="leadForm" onsubmit="handleLeadSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" class="form-input" placeholder="Ex: João da Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" class="form-input" placeholder="Ex: joao@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Celular (WhatsApp)</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="Ex: (11) 99999-9999" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">Cidade</label>
+                        <input type="text" id="city" class="form-input" placeholder="Ex: São Paulo" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Resgatar e Ir para o Viva Sorte</button>
+                </form>
+            </div>
+
+            <div id="redirectStep" class="redirecting-box">
+                <div class="modal-title">Redirecionando... 🚀</div>
+                <p class="modal-desc">Criando seu perfil de convidado VIP no Viva Sorte...</p>
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "Qual é o maior prêmio lotérico já pago em uma única cartela no Brasil?",
+                options: ["Mega da Virada", "Dupla Sena", "Quina de São João", "Lotofácil"],
+                answer: 0
+            },
+            {
+                q: "Quantos números existem em um volante tradicional da Mega-Sena?",
+                options: ["50 números", "60 números", "80 números", "100 números"],
+                answer: 1
+            },
+            {
+                q: "Qual o dia de sorte oficial dos sorteios especiais do Viva Sorte?",
+                options: ["Quarta-feira", "Sexta-feira", "Sábado", "Domingo"],
+                answer: 3
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const progressEl = document.getElementById('progress');
+
+        function loadQuestion() {
+            if (currentQuestion >= questions.length) {
+                showResults();
+                return;
+            }
+
+            // Atualiza barra de progresso
+            const percent = (currentQuestion / questions.length) * 100;
+            progressEl.style.width = percent + '%';
+
+            const qData = questions[currentQuestion];
+            questionEl.textContent = qData.q;
+            optionsEl.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.classList.add('option-btn');
+                btn.textContent = opt;
+                btn.addEventListener('click', () => selectOption(idx));
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function selectOption(index) {
+            const qData = questions[currentQuestion];
+            const buttons = optionsEl.querySelectorAll('.option-btn');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === qData.answer) {
+                    btn.classList.add('correct');
+                } else if (idx === index) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            if (index === qData.answer) {
+                score++;
+            }
+
+            setTimeout(() => {
+                currentQuestion++;
+                loadQuestion();
+            }, 1500);
+        }
+
+        function showResults() {
+            progressEl.style.width = '100%';
+            questionEl.textContent = "Quiz Concluído!";
+            optionsEl.innerHTML = `<p style="text-align:center;font-size:1.1rem;margin-bottom:1.5rem;">Você acertou ${score} de ${questions.length} perguntas.</p>`;
+            
+            document.getElementById('quizWinTitle').textContent = `FIM DO QUIZ! 🏆`;
+            document.getElementById('quizWinDesc').innerHTML = `Você pontuou <strong>${score}/${questions.length}</strong>! Cadastre-se abaixo e libere os prêmios exclusivos de afiliado no Viva Sorte!`;
+            
+            setTimeout(() => {
+                document.getElementById('leadModal').classList.add('active');
+            }, 1000);
+        }
+
+        function handleLeadSubmit(event) {
+            event.preventDefault();
+            const leadData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                city: document.getElementById('city').value,
+                game: 'quiz',
+                score: `${score}/${questions.length}`,
+                date: new Date().toISOString()
+            };
+            localStorage.setItem('lead_premium_quiz', JSON.stringify(leadData));
+            document.getElementById('formStep').style.display = 'none';
+            document.getElementById('redirectStep').style.display = 'flex';
+            setTimeout(() => {
+                window.location.href = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+            }, 3000);
+        }
+
+        // Inicia o Quiz
+        loadQuestion();
+    </script>
+</body>
+</html>

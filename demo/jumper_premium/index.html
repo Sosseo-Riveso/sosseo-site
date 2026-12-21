@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Jumper Premium - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0612;
+            --card-bg: #140e24;
+            --panel-bg: #1c1432;
+            --primary: #8a2be2;
+            --primary-light: #a855f7;
+            --accent-gold: #ffd700;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --text-main: #ffffff;
+            --text-muted: #9f95b5;
+            --border-glow: rgba(138, 43, 226, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.28) 0%, transparent 60%),
+                radial-gradient(circle at 90% 100%, rgba(255, 215, 0, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(0, 255, 136, 0.08) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top Partner Banner */
+        .top-banner {
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Game Wrapper */
+        .game-wrapper {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(138, 43, 226, 0.25);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 35%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-tag {
+            font-size: 0.65rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .sound-btn:hover {
+            color: #fff;
+        }
+
+        /* Placar Bar */
+        .scoreboard {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            background: var(--panel-bg);
+            padding: 8px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+        }
+
+        .score-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .score-lbl {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .score-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .score-val.highlight {
+            color: var(--accent-gold);
+        }
+
+        .score-val.target {
+            color: var(--accent-green);
+        }
+
+        /* Game Arena Canvas Container */
+        .canvas-container {
+            width: 100%;
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid rgba(138, 43, 226, 0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 0 20px rgba(0,0,0,0.5);
+            aspect-ratio: 4 / 3;
+            background: #0d061a;
+        }
+
+        #gameCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* OVERLAYS DENTRO DA ARENA */
+        .arena-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 6, 20, 0.88);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            gap: 12px;
+            z-index: 10;
+            transition: opacity 0.3s ease;
+        }
+
+        .arena-overlay.hidden {
+            display: none;
+        }
+
+        .overlay-icon {
+            font-size: 2.8rem;
+            animation: floatIcon 2s infinite ease-in-out;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .overlay-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+
+        .overlay-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            max-width: 320px;
+        }
+
+        .controls-hint {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: rgba(255,255,255,0.06);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-start-game {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #00b359 100%);
+            color: #002b13;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.4);
+            transition: transform 0.2s;
+            animation: pulsePlay 1.5s infinite;
+        }
+
+        @keyframes pulsePlay {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        /* Affiliate Card */
+        .affiliate-card {
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(30, 20, 50, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 100%;
+        }
+
+        .affiliate-badge {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+        }
+
+        .affiliate-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .affiliate-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn-affiliate-cta {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6a800 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .btn-affiliate-cta:hover {
+            transform: scale(1.04);
+        }
+
+        /* MODAL DE RESGATE & LEAD */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 4, 15, 0.9);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lead-modal {
+            background: var(--card-bg);
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9), 0 0 35px rgba(255, 215, 0, 0.3);
+            animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .prize-highlight {
+            background: #110a21;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 10px 16px;
+            width: 100%;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+
+        .form-group {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #0d081a;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .btn-submit-lead {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-green) 0%, #00b359 100%);
+            color: #002b13;
+            font-size: 0.95rem;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+            margin-top: 6px;
+        }
+
+        .redirecting-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .loader {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(255, 215, 0, 0.2);
+            border-bottom-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <span>🍀 Desafio Jumper Premiado!</span>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte Oficial</a>
+    </div>
+
+    <div class="game-wrapper">
+        
+        <!-- Header -->
+        <div class="header-bar">
+            <div class="logo-box">
+                <div class="game-title">
+                    🚀 JUMPER <span style="font-size: 0.85rem; color: var(--accent-gold);">PREMIUM</span>
+                </div>
+                <div class="game-tag">100% Gratuito & Recreativo</div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+            </div>
+        </div>
+
+        <!-- Placar -->
+        <div class="scoreboard">
+            <div class="score-col">
+                <span class="score-lbl">Pontos</span>
+                <span class="score-val highlight" id="scoreDisplay">0</span>
+            </div>
+            <div class="score-col">
+                <span class="score-lbl">Recorde</span>
+                <span class="score-val" id="highScoreDisplay">0</span>
+            </div>
+            <div class="score-col">
+                <span class="score-lbl">Meta Viva Sorte</span>
+                <span class="score-val target" id="targetDisplay">10 🎯</span>
+            </div>
+        </div>
+
+        <!-- Arena do Jogo -->
+        <div class="canvas-container" id="gameArena">
+            <canvas id="gameCanvas" width="480" height="360"></canvas>
+
+            <!-- TELA 1: INÍCIO (Pronto para Jogar) -->
+            <div class="arena-overlay" id="startOverlay">
+                <div class="overlay-icon">🚀</div>
+                <div class="overlay-title">JUMPER PREMIUM</div>
+                <div class="overlay-desc">
+                    Colete as <strong>Moedas Viva Sorte 🪙</strong> e <strong>Diamantes 💎</strong> no ar, e salte por cima das <strong>Bombas e Lasers 💣⚡</strong>!
+                </div>
+                <div class="controls-hint">
+                    <span>👆 Toque na Tela ou aperte <strong>Espaço</strong></span>
+                </div>
+                <div style="font-size: 0.72rem; color: var(--accent-gold);">
+                    ⭐ DICA: Dê 2 toques rápidos para <strong>Pulo Duplo</strong>!
+                </div>
+                <button class="btn-start-game" onclick="startGame()">
+                    Iniciar Corrida 🎮
+                </button>
+            </div>
+
+            <!-- TELA 2: GAME OVER (Bateu no perigo) -->
+            <div class="arena-overlay hidden" id="gameOverOverlay">
+                <div class="overlay-icon" style="animation: none;">💥</div>
+                <div class="overlay-title" style="color: var(--accent-red);">FIM DE JOGO!</div>
+                <div class="overlay-desc" id="gameOverDesc">
+                    Você colidiu com um obstáculo! Tente novamente para alcançar a meta de 10 pontos.
+                </div>
+                <button class="btn-start-game" onclick="startGame()" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff;">
+                    Tentar Novamente 🔄
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Affiliate Card -->
+        <div class="affiliate-card">
+            <div class="affiliate-badge">🍀 Parceria Viva Sorte Oficial</div>
+            <div class="affiliate-title">Concorra a carros, motos e PIX todo domingo!</div>
+            <div class="affiliate-sub">Títulos oficiais a partir de R$ 0,99.</div>
+            <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-affiliate-cta">
+                Garantir Meu Título por R$ 0,99 👉
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Modal de Vitória (Meta de 10 Pontos) -->
+    <div class="modal-overlay" id="leadModal">
+        <div class="lead-modal">
+            <div id="formStep" style="width: 100%;">
+                <div style="font-size: 3rem;">🏆</div>
+                <div style="font-size: 1.45rem; font-weight: 900; color: var(--accent-gold);">META CONQUISTADA!</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin: 6px 0;">Você completou o Desafio Jumper com mais de 10 pontos!</div>
+                
+                <div class="prize-highlight">
+                    ⭐ CUPOM VIP LIBERADO!
+                </div>
+
+                <p style="font-size: 0.78rem; color: var(--accent-gold); margin: 10px 0 6px 0; font-weight: 600;">
+                    Cadastre-se para validar seus pontos e concorrer na premiação ao vivo da Viva Sorte:
+                </p>
+
+                <form id="leadForm" onsubmit="handleLeadSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" class="form-input" placeholder="Ex: João da Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Seu Melhor E-mail</label>
+                        <input type="email" id="email" class="form-input" placeholder="Ex: joao@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">WhatsApp (com DDD)</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="Ex: (11) 99999-9999" required>
+                    </div>
+                    <button type="submit" class="btn-submit-lead">Validar Pontos & Concorrer 🚀</button>
+                </form>
+            </div>
+
+            <div id="redirectStep" class="redirecting-box" style="width: 100%;">
+                <div style="font-size: 3rem;">🚀</div>
+                <div style="font-size: 1.3rem; font-weight: 900; color: var(--accent-gold);">Liberando Acesso VIP...</div>
+                <div class="loader"></div>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Redirecionando para o Viva Sorte...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const VIVASORTE_URL = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+        const TARGET_SCORE = 10;
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // ESTADOS DO JOGO
+        const STATE_IDLE = 0;
+        const STATE_PLAYING = 1;
+        const STATE_OVER = 2;
+        let gameState = STATE_IDLE;
+
+        let score = 0;
+        let highScore = parseInt(localStorage.getItem('jumper_high_score') || '0');
+        let soundEnabled = true;
+        let gameLoopId = null;
+
+        document.getElementById('highScoreDisplay').innerText = highScore;
+
+        // WEB AUDIO API SYNTHESIZER
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctxA = getAudioContext();
+                const now = ctxA.currentTime;
+
+                if (type === 'jump') {
+                    const osc = ctxA.createOscillator();
+                    const gain = ctxA.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(260, now);
+                    osc.frequency.exponentialRampToValueAtTime(540, now + 0.12);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.12);
+                    osc.connect(gain);
+                    gain.connect(ctxA.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.13);
+                } 
+                else if (type === 'double_jump') {
+                    const osc = ctxA.createOscillator();
+                    const gain = ctxA.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(450, now);
+                    osc.frequency.exponentialRampToValueAtTime(850, now + 0.14);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.14);
+                    osc.connect(gain);
+                    gain.connect(ctxA.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                }
+                else if (type === 'coin') {
+                    const osc = ctxA.createOscillator();
+                    const gain = ctxA.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(987.77, now); // B5
+                    osc.frequency.setValueAtTime(1318.51, now + 0.06); // E6
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.connect(gain);
+                    gain.connect(ctxA.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.26);
+                }
+                else if (type === 'crash') {
+                    const osc = ctxA.createOscillator();
+                    const gain = ctxA.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.exponentialRampToValueAtTime(30, now + 0.3);
+                    gain.gain.setValueAtTime(0.35, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
+                    osc.connect(gain);
+                    gain.connect(ctxA.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
+                }
+                else if (type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const osc = ctxA.createOscillator();
+                        const gain = ctxA.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + (idx * 0.1));
+                        gain.gain.setValueAtTime(0.25, now + (idx * 0.1));
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.1) + 0.3);
+                        osc.connect(gain);
+                        gain.connect(ctxA.destination);
+                        osc.start(now + (idx * 0.1));
+                        osc.stop(now + (idx * 0.1) + 0.32);
+                    });
+                }
+            } catch(e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // CONSTANTES FÍSICAS E CENÁRIO
+        const FLOOR_Y = 290;
+        let gameSpeed = 5;
+        let frameCount = 0;
+
+        // SISTEMA DE PARTÍCULAS DO FOGUETE
+        let jetParticles = [];
+        class JetParticle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.vx = -(Math.random() * 3 + 2);
+                this.vy = (Math.random() - 0.5) * 2;
+                this.size = Math.random() * 5 + 3;
+                this.color = Math.random() > 0.5 ? '#ffd700' : '#ff3366';
+                this.alpha = 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.size *= 0.92;
+                this.alpha -= 0.04;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // PERSONAGEM (Foguete Cyber Neon com Pulo Duplo)
+        const player = {
+            x: 60,
+            y: FLOOR_Y - 34,
+            width: 36,
+            height: 34,
+            gravity: 0.65,
+            lift: -12.5,
+            velocity: 0,
+            jumpCount: 0,
+            maxJumps: 2,
+            jump() {
+                if (gameState !== STATE_PLAYING) return;
+                if (this.jumpCount < this.maxJumps) {
+                    this.velocity = this.lift;
+                    if (this.jumpCount === 0) {
+                        playSound('jump');
+                    } else {
+                        playSound('double_jump');
+                    }
+                    this.jumpCount++;
+                    // Gera burst de partículas
+                    for (let i = 0; i < 8; i++) {
+                        jetParticles.push(new JetParticle(this.x + 8, this.y + this.height - 4));
+                    }
+                }
+            },
+            update() {
+                this.velocity += this.gravity;
+                this.y += this.velocity;
+
+                if (this.y > FLOOR_Y - this.height) {
+                    this.y = FLOOR_Y - this.height;
+                    this.velocity = 0;
+                    this.jumpCount = 0; // Reseta pulos ao tocar o chão
+                }
+
+                // Emite rastro de partículas
+                if (frameCount % 2 === 0) {
+                    jetParticles.push(new JetParticle(this.x + 6, this.y + this.height / 2));
+                }
+            },
+            draw() {
+                ctx.save();
+                ctx.translate(this.x + this.width / 2, this.y + this.height / 2);
+
+                // Inclina ligeiramente com a velocidade
+                const angle = Math.min(Math.max(this.velocity * 0.04, -0.4), 0.4);
+                ctx.rotate(angle);
+
+                // Corpo do Foguete (Triângulo / Ogiva estilizada)
+                ctx.fillStyle = '#8a2be2';
+                ctx.beginPath();
+                ctx.moveTo(18, 0);
+                ctx.lineTo(-12, -14);
+                ctx.lineTo(-6, 0);
+                ctx.lineTo(-12, 14);
+                ctx.closePath();
+                ctx.fill();
+
+                // Asa Dourada
+                ctx.fillStyle = '#ffd700';
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(-14, -12);
+                ctx.lineTo(-8, 0);
+                ctx.lineTo(-14, 12);
+                ctx.closePath();
+                ctx.fill();
+
+                // Cabine de Luz Neon
+                ctx.fillStyle = '#00ff88';
+                ctx.beginPath();
+                ctx.arc(4, 0, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+        };
+
+        // OBSTÁCULOS (Bombas e Lasers no chão)
+        let obstacles = [];
+        class Obstacle {
+            constructor() {
+                this.width = 28;
+                this.height = 36;
+                this.x = canvas.width + 10;
+                this.y = FLOOR_Y - this.height;
+                this.type = Math.random() > 0.4 ? 'bomb' : 'laser';
+            }
+            update() {
+                this.x -= gameSpeed;
+            }
+            draw() {
+                if (this.type === 'bomb') {
+                    // Bomba com pavio aceso
+                    ctx.save();
+                    ctx.fillStyle = '#ff2a5f';
+                    ctx.beginPath();
+                    ctx.arc(this.x + 14, this.y + 20, 14, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Pavio
+                    ctx.strokeStyle = '#ffd700';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x + 14, this.y + 6);
+                    ctx.quadraticCurveTo(this.x + 22, this.y - 2, this.x + 20, this.y - 6);
+                    ctx.stroke();
+
+                    // Faísca
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(this.x + 20, this.y - 6, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                } else {
+                    // Barreira de Laser Neon
+                    ctx.save();
+                    ctx.fillStyle = '#9b51e0';
+                    ctx.fillRect(this.x + 4, this.y + 4, 20, 32);
+
+                    ctx.strokeStyle = '#00ff88';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(this.x + 4, this.y + 4, 20, 32);
+
+                    // Efeito de raio central
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(this.x + 12, this.y + 8, 4, 24);
+                    ctx.restore();
+                }
+            }
+        }
+
+        // COLETÁVEIS (Moedas Viva Sorte e Diamantes que flutuam no ar)
+        let collectibles = [];
+        class Collectible {
+            constructor() {
+                this.x = canvas.width + 10;
+                // Flutua a alturas variadas para exigir pulo
+                this.y = FLOOR_Y - 70 - Math.random() * 80;
+                this.size = 14;
+                this.type = Math.random() > 0.3 ? 'coin' : 'diamond';
+            }
+            update() {
+                this.x -= gameSpeed;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+
+                if (this.type === 'coin') {
+                    // Moeda Dourada
+                    ctx.fillStyle = '#ffd700';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#b8860b';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#b8860b';
+                    ctx.font = 'bold 12px Outfit, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('$', 0, 1);
+                } else {
+                    // Diamante Azul/Verde
+                    ctx.fillStyle = '#00ff88';
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.lineTo(this.size, 0);
+                    ctx.lineTo(0, this.size);
+                    ctx.lineTo(-this.size, 0);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+        }
+
+        // FUNDO EM PARALAXE (Cidade Neon e Chão com Grid)
+        let groundOffset = 0;
+        function drawBackground() {
+            // Céu
+            ctx.fillStyle = '#0d061a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Estrelas distantes
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+            for (let i = 0; i < 20; i++) {
+                const x = ((i * 47) - (frameCount * 0.4)) % canvas.width;
+                const starX = x < 0 ? x + canvas.width : x;
+                const y = (i * 29) % (FLOOR_Y - 60);
+                ctx.fillRect(starX, y, 2, 2);
+            }
+
+            // Silhueta de Prédios Cyber (Paralaxe lenta)
+            ctx.fillStyle = '#170c2e';
+            for (let i = 0; i < 8; i++) {
+                const bWidth = 55;
+                const bHeight = 80 + ((i * 37) % 70);
+                const bx = ((i * 65) - (frameCount * 0.8)) % (canvas.width + 100);
+                const actualX = bx < -65 ? bx + canvas.width + 100 : bx;
+                ctx.fillRect(actualX, FLOOR_Y - bHeight, bWidth, bHeight);
+
+                // Janelas iluminadas
+                ctx.fillStyle = 'rgba(255, 215, 0, 0.25)';
+                ctx.fillRect(actualX + 10, FLOOR_Y - bHeight + 15, 8, 8);
+                ctx.fillRect(actualX + 28, FLOOR_Y - bHeight + 35, 8, 8);
+                ctx.fillStyle = '#170c2e';
+            }
+
+            // Chão Futurista
+            ctx.fillStyle = '#1b1035';
+            ctx.fillRect(0, FLOOR_Y, canvas.width, canvas.height - FLOOR_Y);
+
+            // Linha Neon de Chão
+            ctx.strokeStyle = '#8a2be2';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(0, FLOOR_Y);
+            ctx.lineTo(canvas.width, FLOOR_Y);
+            ctx.stroke();
+
+            // Linhas de perspectiva do Grid no chão
+            groundOffset = (groundOffset - gameSpeed) % 24;
+            ctx.strokeStyle = 'rgba(0, 255, 136, 0.25)';
+            ctx.lineWidth = 2;
+            for (let x = groundOffset; x < canvas.width; x += 24) {
+                ctx.beginPath();
+                ctx.moveTo(x, FLOOR_Y);
+                ctx.lineTo(x - 20, canvas.height);
+                ctx.stroke();
+            }
+        }
+
+        // INICIAR RODADA
+        function startGame() {
+            document.getElementById('startOverlay').classList.add('hidden');
+            document.getElementById('gameOverOverlay').classList.add('hidden');
+
+            score = 0;
+            gameSpeed = 5;
+            obstacles = [];
+            collectibles = [];
+            jetParticles = [];
+            frameCount = 0;
+
+            player.y = FLOOR_Y - player.height;
+            player.velocity = 0;
+            player.jumpCount = 0;
+
+            updateScore();
+            gameState = STATE_PLAYING;
+
+            if (!gameLoopId) {
+                animate();
+            }
+        }
+
+        // FIM DE JOGO (COLISÃO COM OBSTÁCULO)
+        function gameOver() {
+            gameState = STATE_OVER;
+            playSound('crash');
+
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('jumper_high_score', highScore);
+                document.getElementById('highScoreDisplay').innerText = highScore;
+            }
+
+            document.getElementById('gameOverDesc').innerHTML = `
+                Você fez <strong>${score} pontos</strong>!<br>
+                A meta para resgatar o bônus VIP é <strong>${TARGET_SCORE} pontos</strong>.
+            `;
+            document.getElementById('gameOverOverlay').classList.remove('hidden');
+        }
+
+        // VITÓRIA / META ATINGIDA (10 PONTOS)
+        function handleVictory() {
+            gameState = STATE_OVER;
+            playSound('win');
+            triggerConfetti();
+
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('jumper_high_score', highScore);
+                document.getElementById('highScoreDisplay').innerText = highScore;
+            }
+
+            setTimeout(() => {
+                document.getElementById('leadModal').classList.add('active');
+            }, 600);
+        }
+
+        // LOOP PRINCIPAL
+        function animate() {
+            gameLoopId = requestAnimationFrame(animate);
+
+            drawBackground();
+
+            // Atualiza e desenha partículas
+            for (let i = jetParticles.length - 1; i >= 0; i--) {
+                jetParticles[i].update();
+                jetParticles[i].draw();
+                if (jetParticles[i].alpha <= 0) {
+                    jetParticles.splice(i, 1);
+                }
+            }
+
+            // Jogador
+            player.update();
+            player.draw();
+
+            if (gameState === STATE_PLAYING) {
+                frameCount++;
+
+                // Aumenta velocidade sutilmente
+                if (frameCount % 400 === 0 && gameSpeed < 9) {
+                    gameSpeed += 0.5;
+                }
+
+                // Spawn de Obstáculos (Bombas / Lasers)
+                if (frameCount % 90 === 0) {
+                    obstacles.push(new Obstacle());
+                }
+
+                // Spawn de Coletáveis (Moedas / Diamantes)
+                if (frameCount % 65 === 0) {
+                    collectibles.push(new Collectible());
+                }
+
+                // Gerencia Obstáculos
+                for (let i = obstacles.length - 1; i >= 0; i--) {
+                    const obs = obstacles[i];
+                    obs.update();
+                    obs.draw();
+
+                    // Colisão com jogador
+                    if (
+                        player.x + 8 < obs.x + obs.width &&
+                        player.x + player.width - 8 > obs.x &&
+                        player.y + 6 < obs.y + obs.height &&
+                        player.y + player.height > obs.y
+                    ) {
+                        gameOver();
+                        return;
+                    }
+
+                    // Remove obstáculo fora da tela e soma score
+                    if (obs.x + obs.width < 0) {
+                        obstacles.splice(i, 1);
+                        score++;
+                        updateScore();
+
+                        if (score >= TARGET_SCORE) {
+                            handleVictory();
+                            return;
+                        }
+                    }
+                }
+
+                // Gerencia Coletáveis (Moedas e Diamantes)
+                for (let i = collectibles.length - 1; i >= 0; i--) {
+                    const col = collectibles[i];
+                    col.update();
+                    col.draw();
+
+                    // Coleta pelo jogador
+                    const dx = (player.x + player.width / 2) - col.x;
+                    const dy = (player.y + player.height / 2) - col.y;
+                    const dist = Math.hypot(dx, dy);
+
+                    if (dist < player.width / 2 + col.size) {
+                        collectibles.splice(i, 1);
+                        if (col.type === 'diamond') {
+                            score += 2;
+                            playSound('coin');
+                        } else {
+                            score += 1;
+                            playSound('coin');
+                        }
+                        updateScore();
+
+                        if (score >= TARGET_SCORE) {
+                            handleVictory();
+                            return;
+                        }
+                    } else if (col.x + col.size < 0) {
+                        collectibles.splice(i, 1);
+                    }
+                }
+            }
+        }
+
+        function updateScore() {
+            document.getElementById('scoreDisplay').innerText = score;
+        }
+
+        // CONTROLES DE PULO
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' || e.code === 'ArrowUp') {
+                e.preventDefault();
+                if (gameState === STATE_PLAYING) {
+                    player.jump();
+                } else if (gameState === STATE_IDLE || gameState === STATE_OVER) {
+                    startGame();
+                }
+            }
+        });
+
+        const arena = document.getElementById('gameArena');
+        arena.addEventListener('touchstart', (e) => {
+            // Evita se clicou em botões de overlay
+            if (e.target.tagName === 'BUTTON') return;
+            e.preventDefault();
+            player.jump();
+        }, { passive: false });
+
+        arena.addEventListener('mousedown', (e) => {
+            if (e.target.tagName === 'BUTTON') return;
+            player.jump();
+        });
+
+        // FORMULÁRIO DE LEAD & VIVA SORTE
+        function handleLeadSubmit(e) {
+            e.preventDefault();
+            const leadData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                score: score,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('lead_jumper_premium', JSON.stringify(leadData));
+
+            document.getElementById('formStep').style.display = 'none';
+            document.getElementById('redirectStep').style.display = 'flex';
+
+            setTimeout(() => {
+                window.location.href = VIVASORTE_URL;
+            }, 2500);
+        }
+
+        // CONFETTI
+        function triggerConfetti() {
+            const c = document.getElementById('confettiCanvas');
+            const cctx = c.getContext('2d');
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd700', '#8a2be2', '#00ff88', '#ff3366', '#ffffff'];
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: c.width / 2,
+                    y: c.height / 2,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.7) * 18,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360
+                });
+            }
+
+            function renderConfetti() {
+                cctx.clearRect(0, 0, c.width, c.height);
+                let alive = false;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35;
+                    p.alpha -= 0.008;
+
+                    if (p.alpha > 0) {
+                        alive = true;
+                        cctx.save();
+                        cctx.globalAlpha = p.alpha;
+                        cctx.fillStyle = p.color;
+                        cctx.translate(p.x, p.y);
+                        cctx.rotate((p.rotation * Math.PI) / 180);
+                        cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                        cctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(renderConfetti);
+                } else {
+                    cctx.clearRect(0, 0, c.width, c.height);
+                }
+            }
+            requestAnimationFrame(renderConfetti);
+        }
+
+        // Desenho inicial antes de iniciar
+        window.addEventListener('DOMContentLoaded', () => {
+            drawBackground();
+            player.draw();
+        });
+    </script>
+</body>
+</html>

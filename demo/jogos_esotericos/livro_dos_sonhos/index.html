@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Livro dos Sonhos Místico - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090414;
+            --card-bg: #140a26;
+            --panel-bg: #1c0e35;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #aba0bf;
+            --border-glow: rgba(255, 215, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .mystic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14px 10px 30px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.3) 0%, transparent 65%),
+                radial-gradient(circle at 85% 90%, rgba(255, 215, 0, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 70%, rgba(0, 255, 136, 0.06) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Banner Viva Sorte Superior */
+        .top-banner {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.12), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 9px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Altar Principal */
+        .altar-wrapper {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(155deg, #190c33 0%, #0d061c 100%);
+            border-radius: 26px;
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(138, 43, 226, 0.2);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 35%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-tag {
+            font-size: 0.68rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+        }
+
+        /* Campo de Busca Mística */
+        .search-container {
+            width: 100%;
+            position: relative;
+            margin-top: 4px;
+        }
+
+        .search-input-wrapper {
+            display: flex;
+            background: #0d061c;
+            border: 1.5px solid rgba(255, 215, 0, 0.4);
+            border-radius: 16px;
+            padding: 4px 6px 4px 14px;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input-wrapper:focus-within {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .search-input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 0.95rem;
+            padding: 8px 0;
+        }
+
+        .search-input::placeholder {
+            color: #7b6e94;
+            font-size: 0.85rem;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6a800 100%);
+            color: #000;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.03);
+        }
+
+        /* Tags de Sonhos Populares */
+        .quick-tags-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quick-tags-lbl {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            max-height: 80px;
+            overflow-y: auto;
+            padding-bottom: 2px;
+        }
+
+        .tag-pill {
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            color: #e0d4fc;
+            padding: 5px 11px;
+            border-radius: 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tag-pill:hover, .tag-pill.active {
+            background: var(--accent-gold);
+            color: #000;
+            border-color: var(--accent-gold);
+            font-weight: 800;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.4);
+        }
+
+        /* O Livro Místico Aberto (Stage) */
+        .book-stage {
+            width: 100%;
+            background: linear-gradient(135deg, #1b0e35 0%, #110724 100%);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        .book-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+            padding-bottom: 8px;
+        }
+
+        .book-dream-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .book-archetype-badge {
+            background: rgba(0, 255, 136, 0.15);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            color: var(--accent-green);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+
+        .book-content-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .book-text-block {
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: #e5def5;
+        }
+
+        .book-highlight-box {
+            background: rgba(138, 43, 226, 0.15);
+            border-left: 3px solid var(--accent-green);
+            padding: 10px 12px;
+            border-radius: 4px 10px 10px 4px;
+            font-size: 0.82rem;
+            color: #d1ffea;
+            line-height: 1.35;
+        }
+
+        /* Cartela de Números da Sorte do Sonho */
+        .lucky-matrix-card {
+            background: #0d061c;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .lucky-matrix-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .lucky-balls-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lucky-item-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .lucky-item-col span {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .lucky-badge-ball {
+            min-width: 44px;
+            height: 38px;
+            padding: 0 10px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #8a2be2 0%, #4b0082 100%);
+            border: 1px solid var(--accent-gold);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(138, 43, 226, 0.4);
+        }
+
+        /* Ações */
+        .action-links-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-bet-partner {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-bet-partner:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-share-zap {
+            background: #25d366;
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .btn-share-zap:hover {
+            transform: scale(1.02);
+        }
+
+        /* Affiliate Footer Card */
+        .affiliate-card {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(35, 15, 55, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .affiliate-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .affiliate-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .nav-back-link {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-back-link:hover {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner Viva Sorte Superior -->
+    <div class="top-banner">
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <span>🍀</span>
+            <span>Aposte suas dezenas nos sorteios oficiais</span>
+        </div>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte R$ 0,99 👉</a>
+    </div>
+
+    <main class="altar-wrapper">
+        
+        <!-- Header -->
+        <header class="header-bar">
+            <div class="logo-box">
+                <h1 class="game-title">🌙 LIVRO <span style="font-size: 0.9rem; color: var(--accent-gold);">DOS SONHOS</span></h1>
+                <span class="game-tag">Interpretação Mística & Dezenas da Sorte</span>
+            </div>
+            <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+        </header>
+
+        <!-- Barra de Busca -->
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <span style="font-size: 1.1rem; margin-right: 8px;">🔍</span>
+                <input type="text" id="dreamSearch" class="search-input" placeholder="O que você sonhou? Ex: Cobra, Dinheiro..." onkeyup="handleSearchKey(event)">
+                <button class="search-btn" onclick="searchDream()">Revelar</button>
+            </div>
+        </div>
+
+        <!-- Tags Rápidas -->
+        <div class="quick-tags-container">
+            <div class="quick-tags-lbl">Sonhos Mais Buscados:</div>
+            <div class="tags-row" id="tagsContainer"></div>
+        </div>
+
+        <!-- Palco do Livro Místico Aberto -->
+        <section class="book-stage" id="bookStage">
+            <div class="book-header">
+                <div class="book-dream-title" id="bookTitle">
+                    <span id="bookIcon">🐍</span>
+                    <span id="bookName">Sonhar com Cobra</span>
+                </div>
+                <div class="book-archetype-badge" id="bookArchetype">Transformação & Alerta</div>
+            </div>
+
+            <div class="book-content-section">
+                <div class="book-text-block" id="bookMeaning">
+                    A cobra representa sabedoria ancestral, renovação de ciclos e a necessidade de ficar atento a pessoas ou propostas ao seu redor. É um forte presságio de que algo em sua vida precisa ser mudado para que a prosperidade circule livremente.
+                </div>
+
+                <div class="book-highlight-box" id="bookProsperity">
+                    💰 <strong>Sinal de Prosperidade:</strong> Indica que um dinheiro que parecia travado ou uma oportunidade financeira inesperada está para se desenrolar, desde que você confie em sua própria intuição e não compartilhe seus planos com qualquer pessoa.
+                </div>
+
+                <!-- Painel de Números da Sorte -->
+                <div class="lucky-matrix-card">
+                    <div class="lucky-matrix-title">🍀 Dezenas & Centenas da Sorte para este Sonho:</div>
+                    <div class="lucky-balls-grid">
+                        <div class="lucky-item-col">
+                            <span>Bicho Arquetípico</span>
+                            <div class="lucky-badge-ball" id="valAnimal" style="font-size: 0.9rem; min-width: 80px;">Cobra (Gr. 09)</div>
+                        </div>
+                        <div class="lucky-item-col">
+                            <span>Dezenas</span>
+                            <div class="lucky-badge-ball" id="valDezena">33 - 35</div>
+                        </div>
+                        <div class="lucky-item-col">
+                            <span>Centena</span>
+                            <div class="lucky-badge-ball" id="valCentena">834</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="action-links-group">
+                <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-bet-partner">
+                    Apostar estes Números no Viva Sorte (R$ 0,99) 🍀
+                </a>
+                
+                <a href="#" id="zapShareLink" target="_blank" class="btn-share-zap">
+                    Compartilhar Significado no WhatsApp 📲
+                </a>
+            </div>
+        </section>
+
+        <!-- Affiliate Viva Sorte Footer Card -->
+        <section class="affiliate-card">
+            <div class="affiliate-title">Concorra a Carro 0Km, Casas e PIX no Viva Sorte!</div>
+            <div class="affiliate-desc">Transforme a mensagem dos seus sonhos em prêmios reais por apenas R$ 0,99 todo domingo.</div>
+        </section>
+
+        <a href="../index.html" class="nav-back-link">
+            ← Voltar ao Portal de Jogos Esotéricos
+        </a>
+
+    </main>
+
+    <script>
+        // BANCO DE DADOS COMPLETO DOS SONHOS POPULARES
+        const DREAMS = [
+            {
+                id: "cobra",
+                name: "Sonhar com Cobra",
+                icon: "🐍",
+                archetype: "Transformação & Alerta",
+                meaning: "A cobra é um dos símbolos mais poderosos do inconsciente. Representa regeneração, quebra de padrões antigos e intuição aguçada. Alerta para não revelar seus segredos financeiros a estranhos.",
+                prosperity: "Indica grande virada financeira logo após você superar um obstáculo que parecia difícil. Momento ideal para agir com discrição e foco.",
+                animal: "Cobra (Gr. 09)",
+                dezena: "33 - 36",
+                centena: "435"
+            },
+            {
+                id: "agua",
+                name: "Sonhar com Água Limpa",
+                icon: "🌊",
+                archetype: "Purificação & Abundância",
+                meaning: "Água limpa e cristalina jorrando ou em rio calmo indica purificação da alma, paz interior e abertura total dos caminhos. Dificuldades passadas estão sendo levadas pela correnteza.",
+                prosperity: "Um dos maiores presságios de fluxo financeiro livre! Bons ventos nos negócios, entrada de dinheiro inesperado e harmonia no lar.",
+                animal: "Jacaré (Gr. 15)",
+                dezena: "57 - 60",
+                centena: "258"
+            },
+            {
+                id: "dinheiro",
+                name: "Sonhar com Dinheiro / Moedas",
+                icon: "💰",
+                archetype: "Reconhecimento & Autovalor",
+                meaning: "Achar ou manusear dinheiro no sonho simboliza que você está reconhecendo seus próprios dons e talentos. O universo está espelhando sua capacidade de gerar riqueza.",
+                prosperity: "Grandes chances de ganhos em sorteios, fechamento de negócios lucrativos ou recebimento de valores atrasados. Acredite na sua sorte hoje!",
+                animal: "Leão (Gr. 16)",
+                dezena: "61 - 64",
+                centena: "763"
+            },
+            {
+                id: "dente",
+                name: "Sonhar com Dente Caindo",
+                icon: "🦷",
+                archetype: "Mudança de Ciclo",
+                meaning: "Sonhar com dente caindo ou frouxo indica transição e amadurecimento. Algo que já não servia na sua vida está caindo para dar espaço a uma nova versão de você.",
+                prosperity: "Liberação de dívidas ou de preocupações antigas. Você logo sentirá uma sensação de alívio e renovação nos seus recursos.",
+                animal: "Camelo (Gr. 08)",
+                dezena: "29 - 32",
+                centena: "931"
+            },
+            {
+                id: "peixe",
+                name: "Sonhar com Peixe",
+                icon: "🐟",
+                archetype: "Multiplicação & Fartura",
+                meaning: "O peixe é universalmente ligado aos milagres e à multiplicação. Ver peixes nadando indica fertilidade em suas ideias e fartura em sua mesa.",
+                prosperity: "Investimentos e apostas com altíssima probabilidade de retorno. Não hesite em tentar a sorte nesta semana!",
+                animal: "Peixe (Gr. 07)",
+                dezena: "25 - 28",
+                centena: "527"
+            },
+            {
+                id: "carro",
+                name: "Sonhar com Carro Novo",
+                icon: "🚗",
+                archetype: "Autonomia & Conquista",
+                meaning: "Dirigir ou ver um carro novo e reluzente simboliza que você assumiu o volante da sua vida e está acelerando rumo a grandes metas materiais.",
+                prosperity: "Sinal forte de conquista material (como casa própria ou automóvel). Conexão direta com os prêmios dos sorteios do Viva Sorte!",
+                animal: "Cavalo (Gr. 11)",
+                dezena: "41 - 44",
+                centena: "842"
+            },
+            {
+                id: "bebe",
+                name: "Sonhar com Bebê / Criança",
+                icon: "👶",
+                archetype: "Novos Começos & Alegria",
+                meaning: "Um bebê traz a mensagem de pureza, projetos nascendo e bênçãos inéditas. Indica que uma ideia que você teve recentemente tem potencial brilhante.",
+                prosperity: "Ciclo de boas notícias na família e prosperidade chegando de fontes com as quais você não contava.",
+                animal: "Coelho (Gr. 10)",
+                dezena: "37 - 40",
+                centena: "139"
+            },
+            {
+                id: "fogo",
+                name: "Sonhar com Fogo",
+                icon: "🔥",
+                archetype: "Paixão & Purificação",
+                meaning: "O fogo aceso e controlado representa energia vital e destruição de tudo que é negativo. Ele queima invejas e aquece novas oportunidades.",
+                prosperity: "Entusiasmo nos negócios! Uma proposta quente pode surgir nos próximos dias. Confie no seu dinamismo.",
+                animal: "Tigre (Gr. 22)",
+                dezena: "85 - 88",
+                centena: "687"
+            },
+            {
+                id: "voar",
+                name: "Sonhar que está Voando",
+                icon: "🦅",
+                archetype: "Liberdade & Vitória",
+                meaning: "Sonhar que voa livremente acima de montanhas ou cidades indica elevação espiritual e superação de limitações que antes pareciam intransponíveis.",
+                prosperity: "Você está acima dos problemas mesquinhos. Suas metas financeiras estão prestes a alcançar patamares muito maiores.",
+                animal: "Águia (Gr. 02)",
+                dezena: "05 - 08",
+                centena: "307"
+            },
+            {
+                id: "ouro",
+                name: "Sonhar com Ouro e Joias",
+                icon: "💍",
+                archetype: "Riqueza Espiritual & Material",
+                meaning: "O ouro reflete a luz solar e a nobreza de espírito. Sonhar com ouro revela que seu trabalho e dedicação estão no ápice de maturidade.",
+                prosperity: "Indicação máxima de prêmios, lucros expressivos e prosperidade duradoura. Excelente para palpites fortes em apostas.",
+                animal: "Pavão (Gr. 19)",
+                dezena: "73 - 76",
+                centena: "875"
+            },
+            {
+                id: "cachorro",
+                name: "Sonhar com Cachorro",
+                icon: "🐕",
+                archetype: "Lealdade & Proteção",
+                meaning: "Cachorros amigos simbolizam aliados fiéis, proteção espiritual invisível e lealdade de pessoas do seu convívio mais próximo.",
+                prosperity: "Parcerias de confiança trarão lucros. Um amigo de bom coração pode te dar a dica certa para um ganho considerável.",
+                animal: "Cachorro (Gr. 05)",
+                dezena: "17 - 20",
+                centena: "419"
+            },
+            {
+                id: "casa",
+                name: "Sonhar com Casa Nova",
+                icon: "🏡",
+                archetype: "Estrutura & Estabilidade",
+                meaning: "A casa representa o seu templo interior e sua segurança emocional. Uma casa bonita e espaçosa indica crescimento e estabilidade.",
+                prosperity: "Bênçãos no patrimônio da família. Sonho muito frequente entre pessoas prestes a realizar o sonho da casa própria.",
+                animal: "Touro (Gr. 21)",
+                dezena: "81 - 84",
+                centena: "583"
+            }
+        ];
+
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function playPageTurnSound() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                // Efeito suave de folhas de pergaminho
+                const bufferSize = ctx.sampleRate * 0.15;
+                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+                }
+
+                const noise = ctx.createBufferSource();
+                noise.buffer = noiseBuffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1400, now);
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.4, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start(now);
+
+                // Harpa mística ao revelar
+                const notes = [440, 554.37, 659.25];
+                notes.forEach((freq, idx) => {
+                    const t = now + 0.08 + (idx * 0.05);
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, t);
+                    g.gain.setValueAtTime(0.15, t);
+                    g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.4);
+                });
+            } catch (e) {}
+        }
+
+        // INICIALIZAÇÃO DE TAGS E TELA
+        function initTags() {
+            const container = document.getElementById('tagsContainer');
+            container.innerHTML = '';
+            DREAMS.forEach((item, index) => {
+                const pill = document.createElement('div');
+                pill.className = `tag-pill ${index === 0 ? 'active' : ''}`;
+                pill.id = `tag-${item.id}`;
+                pill.innerHTML = `${item.icon} ${item.name.replace('Sonhar com ', '')}`;
+                pill.onclick = () => selectDream(item);
+                container.appendChild(pill);
+            });
+
+            // Exibe o primeiro por padrão
+            renderDream(DREAMS[0]);
+        }
+
+        function selectDream(dream) {
+            document.querySelectorAll('.tag-pill').forEach(p => p.classList.remove('active'));
+            const targetPill = document.getElementById(`tag-${dream.id}`);
+            if (targetPill) targetPill.classList.add('active');
+
+            playPageTurnSound();
+            renderDream(dream);
+        }
+
+        function renderDream(dream) {
+            document.getElementById('bookIcon').innerText = dream.icon;
+            document.getElementById('bookName').innerText = dream.name;
+            document.getElementById('bookArchetype').innerText = dream.archetype;
+            document.getElementById('bookMeaning').innerText = dream.meaning;
+            document.getElementById('bookProsperity').innerHTML = `💰 <strong>Sinal de Prosperidade:</strong> ${dream.prosperity}`;
+            document.getElementById('valAnimal').innerText = dream.animal;
+            document.getElementById('valDezena').innerText = dream.dezena;
+            document.getElementById('valCentena').innerText = dream.centena;
+
+            const zapText = encodeURIComponent(
+                `🌙 *Livro dos Sonhos - ${dream.name}:*\n${dream.meaning}\n\n🍀 *Palpites da Sorte:* ${dream.animal} | Dezenas: ${dream.dezena} | Centena: ${dream.centena}\n\nConsulte seus sonhos na Rede Premium TV:`
+            );
+            document.getElementById('zapShareLink').href = `https://api.whatsapp.com/send?text=${zapText}`;
+        }
+
+        function handleSearchKey(e) {
+            if (e.key === 'Enter') {
+                searchDream();
+            }
+        }
+
+        function searchDream() {
+            const query = document.getElementById('dreamSearch').value.trim().toLowerCase();
+            if (!query) return;
+
+            const found = DREAMS.find(d => 
+                d.name.toLowerCase().includes(query) || 
+                d.meaning.toLowerCase().includes(query) ||
+                d.archetype.toLowerCase().includes(query) ||
+                d.id.includes(query)
+            );
+
+            if (found) {
+                selectDream(found);
+            } else {
+                // Se não achar exato, gera um oráculo de interpretação sintética inspirada
+                playPageTurnSound();
+                const customDream = {
+                    id: "custom",
+                    name: `Sonhar com "${document.getElementById('dreamSearch').value}"`,
+                    icon: "✨",
+                    archetype: "Mensagem do Inconsciente",
+                    meaning: `Sonhar com este elemento revela que sua mente está processando emoções profundas e preparando o terreno para novas decisões. Toda imagem marcante no sono é um convite para você olhar com mais atenção para os sinais do dia a dia.`,
+                    prosperity: `Este sonho aponta que a sorte caminha ao lado daqueles que são determinados. Concentre sua energia em seus objetivos e confie no fluxo da abundância.`,
+                    animal: "Borboleta (Gr. 04)",
+                    dezena: "13 - 16",
+                    centena: "714"
+                };
+                renderDream(customDream);
+            }
+        }
+
+        // Executar inicialização ao carregar
+        window.addEventListener('DOMContentLoaded', initTags);
+    </script>
+</body>
+</html>

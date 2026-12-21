@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Central de Jogos Gratuitos - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0612;
+            --card-bg: #140e24;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent-gold: #ffd700;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #9f95b5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 90% 100%, rgba(255, 215, 0, 0.1) 0%, transparent 40%);
+        }
+
+        header {
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            color: var(--primary-glow);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 40%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        p.lead {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Banner de Parceria Viva Sorte */
+        .partner-banner {
+            width: 100%;
+            max-width: 800px;
+            background: linear-gradient(90deg, rgba(20, 14, 36, 0.95), rgba(35, 15, 55, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 16px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            flex-wrap: wrap;
+        }
+
+        .partner-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .partner-icon {
+            font-size: 2rem;
+        }
+
+        .partner-text h3 {
+            font-size: 0.95rem;
+            color: var(--accent-gold);
+            font-weight: 800;
+        }
+
+        .partner-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .btn-partner {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.35);
+            transition: transform 0.2s;
+        }
+
+        .btn-partner:hover {
+            transform: scale(1.05);
+        }
+
+        /* Games Grid */
+        .games-grid {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(138, 43, 226, 0.25);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-glow);
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.3);
+        }
+
+        .card-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .tag-hot {
+            background: rgba(255, 51, 102, 0.2);
+            color: #ff3366;
+            border: 1px solid rgba(255, 51, 102, 0.4);
+        }
+
+        .tag-gold {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--accent-gold);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+
+        .tag-fun {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+        }
+
+        .game-card-icon {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .game-card h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .game-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .btn-play-card {
+            width: 100%;
+            background: #1e1533;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: #fff;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .game-card:hover .btn-play-card {
+            background: var(--primary);
+            border-color: var(--primary-glow);
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.5);
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-badge">Demonstração Interativa</div>
+        <h1>Portal de Jogos Recreativos</h1>
+        <p class="lead">Jogos 100% gratuitos com mecânicas envolventes, sem risco financeiro e integrados a sorteios oficiais.</p>
+    </header>
+
+    <!-- Banner Viva Sorte -->
+    <div class="partner-banner">
+        <div class="partner-info">
+            <div class="partner-icon">🍀</div>
+            <div class="partner-text">
+                <h3>Quer prêmios reais? Conheça o Viva Sorte!</h3>
+                <p>Títulos de capitalização oficiais a partir de R$ 0,99 todo domingo.</p>
+            </div>
+        </div>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-partner">Conferir Prêmios 👉</a>
+    </div>
+
+    <!-- Grade de Jogos -->
+    <div class="games-grid">
+        
+        <!-- Jogo 1: FreeCell VIP Clássico -->
+        <a href="freecell/index.html" class="game-card" style="border: 2px solid var(--accent-gold);">
+            <span class="card-tag tag-hot" style="background: rgba(255, 215, 0, 0.2); color: var(--accent-gold); border-color: var(--accent-gold);">🃏 100% Estratégico • 4 Células Livres</span>
+            <div class="game-card-icon">🃏</div>
+            <h2>FreeCell VIP</h2>
+            <p>Todas as 52 cartas abertas na mesa: use as 4 células livres estrategicamente para manobrar cartas e vencer o quebra-cabeça!</p>
+            <div class="btn-play-card" style="background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%); color: #000; font-weight: 900;">Jogar FreeCell 🃏</div>
+        </a>
+
+        <!-- Jogo 2: Paciência Spider VIP -->
+        <a href="paciencia_spider/index.html" class="game-card">
+            <span class="card-tag tag-hot">🕷️ 1, 2 e 4 Naipes • Desafio</span>
+            <div class="game-card-icon">🕷️</div>
+            <h2>Paciência Spider VIP</h2>
+            <p>O lendário Solitaire Spider com 10 colunas em feltro verde: toque inteligente em 1 clique, modos de 1 a 4 naipes e cascata de vitória!</p>
+            <div class="btn-play-card">Jogar Spider 🕷️</div>
+        </a>
+
+        <!-- Jogo 3: Paciência Clássica VIP -->
+        <a href="paciencia/index.html" class="game-card">
+            <span class="card-tag tag-hot">♠️ O Clássico dos Clássicos</span>
+            <div class="game-card-icon">🂠</div>
+            <h2>Paciência Clássica VIP</h2>
+            <p>O lendário Solitaire Klondike em mesa de feltro verde: toque inteligente, desfazer jogadas, dicas e a famosa cascata de vitória!</p>
+            <div class="btn-play-card">Jogar Paciência ♠️</div>
+        </a>
+
+        <!-- Jogo 4: Mines -->
+        <a href="mines/index.html" class="game-card">
+            <span class="card-tag tag-hot">💎 Estilo Bets / Diamantes</span>
+            <div class="game-card-icon">💎</div>
+            <h2>Mines Premium</h2>
+            <p>Descubra diamantes na grade 5x5, fuja das bombas e multiplique suas fichas com efeitos sonoros e adrenalina pura.</p>
+            <div class="btn-play-card">Jogar Agora 💎</div>
+        </a>
+
+        <!-- Jogo 5: Slot Machine 777 -->
+        <a href="slot_machine/index.html" class="game-card">
+            <span class="card-tag tag-hot">🎰 Clássico das Bets / Alavanca</span>
+            <div class="game-card-icon">🎰</div>
+            <h2>Slots 777 Premium</h2>
+            <p>Puxe a alavanca mecânica 3D, gire os 3 rolos e tente a trinca de 777, Diamantes ou Carro 0Km com efeitos sonoros!</p>
+            <div class="btn-play-card">Puxar Alavanca 🎰</div>
+        </a>
+
+        <!-- Jogo 6: Roleta da Sorte -->
+        <a href="roleta/index.html" class="game-card">
+            <span class="card-tag tag-gold">🎁 Prêmios & Captura</span>
+            <div class="game-card-icon">🎡</div>
+            <h2>Roleta da Sorte</h2>
+            <p>Gire a roleta de alta fidelidade para liberar bônus, brindes e ser redirecionado para a área de sorteios reais.</p>
+            <div class="btn-play-card">Girar Roleta 🎲</div>
+        </a>
+
+        <!-- Destaque: Portal de Jogos Esotéricos VIP -->
+        <a href="https://sosseo.com.br/demo/jogos_esotericos/index.html" class="game-card" style="border: 2px solid var(--accent-gold); background: linear-gradient(145deg, #240e42 0%, #110624 100%);">
+            <span class="card-tag tag-hot" style="background: rgba(255, 215, 0, 0.2); color: var(--accent-gold); border-color: var(--accent-gold);">✨ NOVO PORTAL • 8 ORÁCULOS</span>
+            <div class="game-card-icon">🔮</div>
+            <h2>Jogos Esotéricos VIP</h2>
+            <p>Acesse o novo portal místico completo: Biscoito da Sorte, Livro dos Sonhos, Bola de Cristal, Baralho Cigano, Runas, Cristais, Tarô e Numerologia.</p>
+            <div class="btn-play-card" style="background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%); color: #000; font-weight: 900;">Acessar Portal Místico ✨</div>
+        </a>
+
+        <!-- Jogo 5: Jumper Premium -->
+        <a href="jumper_premium/index.html" class="game-card">
+            <span class="card-tag tag-fun">🚀 Corrida Neon / Arcade</span>
+            <div class="game-card-icon">⚡</div>
+            <h2>Jumper Premium</h2>
+            <p>Salte com o foguete cyber, use pulo duplo, desvie de bombas e colete moedas Viva Sorte para desbloquear prêmios.</p>
+            <div class="btn-play-card">Correr Agora 🎮</div>
+        </a>
+
+        <!-- Jogo 6: Quebra-Cabeça da Sorte -->
+        <a href="quebra_cabeca/index.html" class="game-card">
+            <span class="card-tag tag-gold">🧩 Desafio Visual</span>
+            <div class="game-card-icon">🧩</div>
+            <h2>Quebra-Cabeça</h2>
+            <p>Monte o Carro 0Km, o Diamante ou o Trevo da Sorte deslizando as peças com sons e cronômetro em tempo real.</p>
+            <div class="btn-play-card">Montar Peças 🎯</div>
+        </a>
+
+        <!-- Jogo 7: Quiz da Sorte -->
+        <a href="quiz_da_sorte/index.html" class="game-card">
+            <span class="card-tag tag-fun">🧠 Conhecimento</span>
+            <div class="game-card-icon">❓</div>
+            <h2>Quiz da Sorte</h2>
+            <p>Teste seus conhecimentos com perguntas dinâmicas e desbloqueie recompensas especiais ao acertar as respostas.</p>
+            <div class="btn-play-card">Iniciar Quiz 💡</div>
+        </a>
+
+        <!-- Jogo 8: Jogo da Memória -->
+        <a href="jogo_da_memoria/index.html" class="game-card">
+            <span class="card-tag tag-fun">⚡ Casual</span>
+            <div class="game-card-icon">🎯</div>
+            <h2>Jogo da Memória</h2>
+            <p>Encontre os pares de cartas no menor tempo possível para treinar o cérebro e acumular pontuação VIP.</p>
+            <div class="btn-play-card">Encontrar Pares 🎯</div>
+        </a>
+    </div>
+
+    <footer>
+        <p>© 2026 Rede Premium TV - Ambiente de Demonstração & Entretenimento Recreativo.</p>
+    </footer>
+
+</body>
+</html>

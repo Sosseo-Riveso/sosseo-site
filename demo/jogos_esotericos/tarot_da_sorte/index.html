@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Tarô Terapêutico & Autoconhecimento - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090414;
+            --card-bg: #130a24;
+            --panel-bg: #1c0e35;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #aba0bf;
+            --border-glow: rgba(255, 215, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        h1, h2, h3, h4, .mystic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14px 10px 30px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.3) 0%, transparent 65%),
+                radial-gradient(circle at 85% 90%, rgba(255, 215, 0, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 70%, rgba(0, 255, 136, 0.06) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top Partner Banner */
+        .top-banner {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.12), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 9px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Altar Principal Wrapper */
+        .altar-wrapper {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(155deg, #190c33 0%, #0d061c 100%);
+            border-radius: 26px;
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(138, 43, 226, 0.2);
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff 30%, var(--gold-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-tag {
+            font-size: 0.68rem;
+            color: var(--accent-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 2px;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover {
+            color: #fff;
+            border-color: var(--accent-gold);
+        }
+
+        /* Modo de Tiragem */
+        .mode-toggle-box {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-mode {
+            flex: 1;
+            background: #120921;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: var(--text-muted);
+            padding: 10px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-mode.active {
+            background: linear-gradient(135deg, var(--primary) 0%, #53118f 100%);
+            color: #fff;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Instruções Terapêuticas */
+        .oracle-instructions {
+            width: 100%;
+            background: rgba(13, 6, 26, 0.7);
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            border-radius: 12px;
+            padding: 10px 14px;
+            text-align: center;
+            font-size: 0.84rem;
+            color: #f1ecfa;
+            line-height: 1.45;
+        }
+
+        .oracle-instructions strong {
+            color: var(--gold-bright);
+        }
+
+        /* Mesa de Cartas em Leque */
+        .deck-arena {
+            width: 100%;
+            min-height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            perspective: 1000px;
+            padding: 15px 0 10px;
+        }
+
+        .card-spread {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            height: 190px;
+        }
+
+        /* Carta de Tarô 3D */
+        .tarot-card {
+            width: 100px;
+            height: 168px;
+            position: absolute;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+            border-radius: 12px;
+        }
+
+        .tarot-card:hover {
+            z-index: 20 !important;
+            filter: brightness(1.18);
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.6);
+        }
+
+        .tarot-card.flipped {
+            transform: translateY(-20px) rotateY(180deg) scale(1.1) !important;
+            z-index: 25 !important;
+        }
+
+        .card-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+        }
+
+        /* Dorso da Carta */
+        .tarot-back {
+            background: radial-gradient(circle at 50% 50%, #2e1754 0%, #170b2e 70%, #0c0419 100%);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transform: rotateY(0deg);
+        }
+
+        .tarot-back::after {
+            content: '';
+            position: absolute;
+            width: 84%;
+            height: 88%;
+            border: 1px dashed rgba(255, 215, 0, 0.35);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .mandala-symbol {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.5));
+            color: var(--accent-gold);
+        }
+
+        /* Frente da Carta */
+        .tarot-front {
+            background: linear-gradient(145deg, #1c0e33 0%, #0c051a 100%);
+            border: 2.5px solid var(--accent-gold);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 6px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .arcana-num {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .arcana-icon {
+            font-size: 2.6rem;
+            margin: 2px 0;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+        }
+
+        .arcana-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.74rem;
+            font-weight: 900;
+            color: #fff;
+            text-align: center;
+            line-height: 1.15;
+            letter-spacing: 0.5px;
+        }
+
+        /* PAINEL DE LEITURA TERAPÊUTICA */
+        .reading-sheet {
+            width: 100%;
+            background: linear-gradient(150deg, #150a2b 0%, #0c051a 100%);
+            border: 1.5px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 18px 16px;
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+            animation: fadeIn 0.45s ease;
+        }
+
+        .reading-sheet.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reading-badge {
+            align-self: center;
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--gold-bright);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            padding: 4px 14px;
+            border-radius: 14px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reading-header {
+            text-align: center;
+        }
+
+        .reading-name {
+            font-size: 1.25rem;
+            color: var(--gold-bright);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        /* Modo 1 Carta: Layout */
+        .single-reading-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: rgba(13, 6, 26, 0.6);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .single-reading-text {
+            font-size: 0.88rem;
+            color: #ede7fb;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .reflection-quote-box {
+            background: rgba(138, 43, 226, 0.15);
+            border-left: 3px solid var(--accent-gold);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            color: #f7f3ff;
+            line-height: 1.45;
+        }
+
+        /* Modo 3 Cartas: Os 3 Itens Aprofundados */
+        .triad-steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .triad-step-item {
+            background: rgba(13, 6, 26, 0.75);
+            border: 1px solid rgba(138, 43, 226, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color 0.2s;
+        }
+
+        .triad-step-item:hover {
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .badge-present {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .badge-challenge {
+            background: rgba(255, 165, 0, 0.18);
+            color: #ffaa33;
+            border: 1px solid rgba(255, 165, 0, 0.35);
+        }
+
+        .badge-advice {
+            background: rgba(178, 102, 255, 0.18);
+            color: var(--primary-glow);
+            border: 1px solid rgba(178, 102, 255, 0.35);
+        }
+
+        .step-card-name {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: #f0ecfa;
+            line-height: 1.55;
+            text-align: justify;
+        }
+
+        /* SÍNTESE TERAPÊUTICA DA UNIÃO DAS 3 CARTAS (~200 palavras) */
+        .triad-synthesis-card {
+            background: linear-gradient(145deg, rgba(30, 16, 56, 0.92) 0%, rgba(16, 7, 34, 0.98) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.45);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 215, 0, 0.25);
+        }
+
+        .synthesis-header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .synthesis-tag {
+            font-size: 0.72rem;
+            color: var(--gold-bright);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .synthesis-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .synthesis-body {
+            font-size: 0.86rem;
+            color: #f4f0fd;
+            line-height: 1.62;
+            text-align: justify;
+        }
+
+        .synthesis-body p {
+            margin-bottom: 9px;
+        }
+        .synthesis-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* NÚMEROS ASTRAIS DE HOJE */
+        .lucky-numbers-box {
+            background: #090312;
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lucky-lbl {
+            font-size: 0.74rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lucky-balls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .lucky-ball {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffea79, #ffd700, #b8860b);
+            color: #000;
+            font-weight: 900;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+            border: 2px solid #fff;
+        }
+
+        /* Conexão com Prosperidade Viva Sorte */
+        .oracle-vivasorte-card {
+            background: linear-gradient(135deg, rgba(22, 11, 42, 0.95), rgba(36, 16, 58, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .oracle-cta-text {
+            font-size: 0.82rem;
+            color: #f1ecfa;
+            line-height: 1.45;
+        }
+
+        .oracle-cta-text strong {
+            color: var(--gold-bright);
+        }
+
+        .btn-oracle-cta {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--accent-gold) 50%, #d49b00 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-oracle-cta:hover {
+            transform: scale(1.04);
+        }
+
+        .btn-reset-tarot {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.25);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            align-self: center;
+            transition: color 0.2s, border-color 0.2s;
+            margin-top: 4px;
+        }
+
+        .btn-reset-tarot:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <span>🌿 Autoconhecimento, Consciência & Harmonia</span>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Área Viva Sorte</a>
+    </div>
+
+    <div class="altar-wrapper">
+        
+        <!-- Header -->
+        <div class="header-bar">
+            <div class="logo-box">
+                <div class="game-title">
+                    🔮 TARÔ <span style="font-size: 0.9rem; color: var(--accent-gold);">TERAPÊUTICO</span>
+                </div>
+                <div class="game-tag">Autoconhecimento & Arquétipos • Rede Premium TV</div>
+            </div>
+
+            <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+        </div>
+
+        <!-- Seletor de Modo -->
+        <div class="mode-toggle-box">
+            <button class="btn-mode active" id="mode-single" onclick="setMode('single')">✨ Carta do Momento (Reflexão Diária)</button>
+            <button class="btn-mode" id="mode-triple" onclick="setMode('triple')">🌟 Tríade Terapêutica (3 Cartas)</button>
+        </div>
+
+        <!-- Instruções -->
+        <div class="oracle-instructions" id="instructionBox">
+            Concentre-se em sua respiração, mentalize sua questão e <strong>toque em 1 carta</strong> para revelar o arquétipo do seu momento:
+        </div>
+
+        <!-- Mesa de Cartas em Leque -->
+        <div class="deck-arena">
+            <div class="card-spread" id="cardSpread">
+                <!-- 7 cartas geradas em leque -->
+            </div>
+        </div>
+
+        <!-- Painel da Leitura Terapêutica -->
+        <div class="reading-sheet" id="readingSheet">
+            <div class="reading-badge" id="readingBadge">Leitura Terapêutica Integrada</div>
+            
+            <div class="reading-header">
+                <h3 class="reading-name mystic-font" id="readingTitle">Título da Leitura</h3>
+            </div>
+
+            <!-- Conteúdo Dinâmico (1 Carta ou Tríade dos 3 Itens) -->
+            <div id="readingContent"></div>
+
+            <!-- SÍNTESE TERAPÊUTICA DA UNIÃO DAS 3 CARTAS (~200 palavras) -->
+            <div class="triad-synthesis-card" id="synthesisContainer" style="display: none;">
+                <div class="synthesis-header">
+                    <span class="synthesis-tag">✨ Visão Integrada da Alma</span>
+                    <h4 class="synthesis-title">A União das 3 Cartas (Síntese da Sua Jornada)</h4>
+                </div>
+                <div class="synthesis-body" id="synthesisText">
+                    <!-- Gerado dinamicamente com ~200 palavras -->
+                </div>
+            </div>
+
+            <!-- Números Astrais de Hoje -->
+            <div class="lucky-numbers-box">
+                <span class="lucky-lbl">✨ Seus Números Astrais de Sincronicidade:</span>
+                <div class="lucky-balls" id="luckyBalls">
+                    <div class="lucky-ball">07</div>
+                    <div class="lucky-ball">21</div>
+                    <div class="lucky-ball">33</div>
+                </div>
+            </div>
+
+            <!-- Conexão com Prosperidade Viva Sorte -->
+            <div class="oracle-vivasorte-card">
+                <p class="oracle-cta-text">
+                    🍀 <strong>Sincronicidade & Prosperidade:</strong> Quando encontramos equilíbrio interior e clareza de propósito, abrimos espaço para a prosperidade material fluir com naturalidade. Que tal levar a energia positiva das suas dezenas astrais para os sorteios de domingo do <strong>Viva Sorte Oficial por apenas R$ 0,99</strong>?
+                </p>
+                <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-oracle-cta">
+                    Colocar Meus Números em Ação 👉
+                </a>
+            </div>
+
+            <button class="btn-reset-tarot" onclick="resetSpread()">Tirar Outras Cartas 🔄</button>
+        </div>
+
+    </div>
+
+    <a href="../index.html" style="margin-top: 18px; color: var(--text-muted); text-decoration: none; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--text-muted)'">
+        ← Voltar à Central de Jogos
+    </a>
+
+    <script>
+        const VIVASORTE_URL = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+
+        // OS ARCANOS MAIORES TERAPÊUTICOS E ARQUETÍPICOS
+        const ARCANAS = [
+            {
+                num: "0",
+                name: "O LOUCO",
+                icon: "🎒",
+                archetype: "A Espontaneidade & O Salto de Fé",
+                single: "O Louco convida você a desarmar o excesso de controle mental e confiar na sabedoria orgânica da existência. Este arcano sinaliza que você está diante de um recomeço significativo, onde o receio de errar não pode ser maior que o entusiasmo de viver plenamente. Permita-se dar o primeiro passo com leveza no coração, desapegando-se de julgamentos alheios e de exigências rígidas de perfeição. A verdadeira coragem não reside em ter todas as garantias prévias, mas em caminhar com curiosidade e autenticidade perante o desconhecido. Respire fundo e abrace o novo com inocência e esperança.",
+                singleQuote: "💡 Reflexão: O que você começaria hoje se não tivesse medo do julgamento alheio? Permita-se ser um aprendiz da sua própria história.",
+                present: "Você se encontra diante de um limiar importante, sentindo um chamado interior para romper com rotinas sufocantes e dar espaço à sua verdade mais genuína. Há um anseio profundo por liberdade, novidade e reinvenção pessoal. Suas energias pedem desapego de velhas amarras para que um novo capítulo floresça com frescor e vitalidade.",
+                challenge: "O desafio do Louco reside na impulsividade cega e na tentação de fugir de responsabilidades essenciais sob o pretexto de liberdade. Esteja atento para não negligenciar detalhes práticos nem dispersar sua energia em direções desencontradas por pura ansiedade. O aprendizado é ousar com presença de espírito e maturidade emocional.",
+                advice: "Abrace a coragem de começar de novo, mas mantenha seus pés conscientes no chão. Desfaça-se do peso desnecessário de culpas e expectativas antigas. Confie que a vida apoia seus passos quando sua intenção é transparente, sincera e movida pelo amor à sua evolução pessoal.",
+                synthPresent: "O Louco abre esta jornada trazendo a necessidade de ousar e confiar no fluxo da existência, rompendo com convenções rígidas que limitavam sua espontaneidade",
+                synthChallenge: "a instabilidade e a hesitação diante do desconhecido criam tensões entre o impulso de avançar e o medo inconsciente de perder a segurança",
+                synthAdvice: "a sabedoria libertadora do Louco ensina você a dar o salto de fé com o coração pacificado, reconhecendo que cada passo dado com verdade traz sua própria proteção",
+                numbers: [5, 14, 23]
+            },
+            {
+                num: "I",
+                name: "O MAGO",
+                icon: "🧙‍♂️",
+                archetype: "O Criador Consciente & A Autoeficácia",
+                single: "O Mago espelha sua capacidade inata de transformar intenções em atitudes concretas. Todos os recursos fundamentais de que você necessita — inteligência, comunicação lúcida, sensibilidade e determinação — já estão ao seu alcance. Este arcano terapêutico recorda que você não é mero espectador das circunstâncias, mas o artífice ativo da sua própria realidade. Canalize sua energia mental com clareza de propósito, evitando dispersões. Ao alinhar sua intenção consciente com ações coerentes, aquilo que antes parecia obstáculo se transmuta em solo fértil para o seu florescimento.",
+                singleQuote: "💡 Reflexão: Quais talentos e recursos internos você tem guardado por insegurança? O momento presente pede iniciativa e ação focada.",
+                present: "Você vive uma fase fértil de iniciativa e autoconfiança. Sua mente está lúcida e aberta para articular projetos, diálogos construtivos e soluções criativas. Os instrumentos necessários para iniciar a transformação que você tanto deseja já estão repousando sobre a sua mesa; basta utilizá-los com foco.",
+                challenge: "O ponto cego do Mago surge quando você tenta controlar excessivamente as variáveis ou se deixa levar por ilusões de onipotência. Cuidado com a procrastinação disfarçada de planejamento infinito e com a dispersão de talentos. A verdadeira maestria exige integridade e foco persistente.",
+                advice: "Assuma o protagonismo do seu destino com responsabilidade. Escolha uma prioridade clara, mobilize seus dons e dê o primeiro passo concreto hoje. Quando você expressa sua verdade com intenção pura, a vida conspira para que as soluções se materializem.",
+                synthPresent: "O Mago estabelece uma base de autoeficácia e poder realizador no momento atual, convocando sua determinação e foco para conduzir a própria história",
+                synthChallenge: "o excesso de autocrítica ou a dispersão mental atuam como barreiras, gerando dúvidas temporárias sobre sua capacidade de realizar o que planejou",
+                synthAdvice: "a maestria do Mago orienta você a canalizar sua força criativa com serenidade, transformando ideias abstratas em atitudes diárias consistentes",
+                numbers: [1, 11, 29]
+            },
+            {
+                num: "II",
+                name: "A SACERDOTISA",
+                icon: "🌙",
+                archetype: "A Intuição Profunda & A Sabedoria Silenciosa",
+                single: "A Sacerdotisa surge como um convite sagrado ao silêncio e à escuta interior. Em um mundo ruidoso e apressado, a resposta que você procura não virá de pressões externas, mas da sua intuição profunda. Este arcano pede que você respeite o tempo de gestação dos seus sentimentos e projetos. Há sabedoria oculta no que você sente, mesmo quando sua mente racional ainda não consegue decifrar. Resguarde sua energia, evite julgamentos precipitados e permita que a quietude revele as verdades que merecem ser acolhidas com serenidade.",
+                singleQuote: "💡 Reflexão: O que o silêncio da sua alma está tentando lhe dizer que a pressa do dia a dia impede de ouvir?",
+                present: "Seu estado interior pede introspecção, refinamento e escuta sensível. Você está percebendo nuances e sinais sutis que antes passavam despercebidos. É um momento de nutrir sua vida emocional e espiritual, guardando seus planos mais preciosos em sigilo até que amadureçam por completo.",
+                challenge: "A sombra da Sacerdotisa manifesta-se no isolamento excessivo, na passividade ou no medo de se expor. O perigo é guardar segredos dolorosos ou se fechar em um refúgio frio por desconfiança das relações. O aprendizado é unir a sabedoria intuitiva à participação ativa no mundo.",
+                advice: "Aquiete os pensamentos e confie no que sussurra a sua voz interior. Não se precipite em tomar decisões sob estresse. Conceda-se tempo para meditar, escrever e sentir; a verdade se desvelará com naturalidade e trará a paz necessária para o seu discernimento.",
+                synthPresent: "A Sacerdotisa ancora o presente em uma atmosfera de introspecção e sabedoria silenciosa, pedindo paciência e respeito aos ciclos internos",
+                synthChallenge: "a tendência ao recolhimento defensivo e a dificuldade de expressar sentimentos guardados nas profundezas da alma criam um manto de reserva excessiva",
+                synthAdvice: "o conselho compassivo da Sacerdotisa ensina que a intuição serena é a sua bússola mais confiável para atravessar tempos de incerteza",
+                numbers: [2, 16, 32]
+            },
+            {
+                num: "III",
+                name: "A IMPERATRIZ",
+                icon: "👑",
+                archetype: "A Nutrição Emocional & A Abundância Criativa",
+                single: "A Imperatriz representa a força viva da fecundidade, do amor-próprio e do florescimento material e emocional. Este arcano terapêutico lembra que você merece desfrutar da beleza, do prazer e do conforto da existência sem culpa. É hora de nutrir seus sonhos com afeto e paciência, cuidando de seu corpo e de sua saúde emocional com carinho genuíno. Deixe que sua criatividade se expresse com generosidade; quando você se acolhe com ternura, a abundância se torna uma consequência natural do seu alinhamento com a vida.",
+                singleQuote: "💡 Reflexão: Como você pode demonstrar carinho e acolhimento prático a si mesmo hoje? A abundância começa no autoamor.",
+                present: "Você se conecta a uma energia calorosa de acolhimento, beleza e magnetismo. Suas relações e projetos ganham vitalidade quando cultivados com empatia e afeto. O momento é propício para embelezar seu ambiente, cuidar da autoestima e celebrar o prazer das pequenas conquistas diárias.",
+                challenge: "A sombra da Imperatriz reside na dependência emocional, no apego ao conforto que gera estagnação ou na necessidade de controlar as pessoas sob a capa de zelo excessivo. Evite sobrecarregar-se cuidando de todos enquanto esquece de nutrir suas próprias carências.",
+                advice: "Pratique o autocuidado irrestrito. Dê a si mesmo a mesma generosidade e compreensão que costuma oferecer a quem ama. Cultive projetos que façam seus olhos brilharem e confie que a vida é generosa quando você se permite receber.",
+                synthPresent: "A Imperatriz irradia uma atmosfera de nutrição e fertilidade emocional, estimulando a autoestima e a criação de laços harmoniosos no presente",
+                synthChallenge: "a sobrecarga por tentar agradar a todos e o receio da escassez exigem que você estabeleça limites saudáveis sem culpa",
+                synthAdvice: "a nutrição maternal da Imperatriz recorda que você deve primeiro acolher suas próprias necessidades antes de transbordar para o mundo",
+                numbers: [3, 14, 30]
+            },
+            {
+                num: "VIII",
+                name: "A FORÇA",
+                icon: "🦁",
+                archetype: "A Maestria Emocional & A Coragem Compassiva",
+                single: "A Força ensina que a verdadeira bravura não reside na agressividade ou na imposição rígida, mas no domínio amoroso de suas próprias emoções. O leão simboliza nossas paixões primitivas, impulsos de raiva ou ansiedades que não devem ser reprimidos, mas sim domesticados com paciência e ternura. Este arcano terapêutico confirma que você possui uma resiliência inabalável para atravessar tempestades. Olhe para suas vulnerabilidades sem medo; quando você trata suas feridas com compaixão, sua alma se torna invencível e serena.",
+                singleQuote: "💡 Reflexão: Onde você tem gastado energia tentando lutar contra a realidade, em vez de acolhê-la com paciência ativa?",
+                present: "Você está aprendendo a lidar com pressões internas e externas sem perder a doçura. Há uma firmeza tranquila brotando em seu peito, permitindo que você enfrente desafios complexos com compostura, dignidade e clareza de limites.",
+                challenge: "A armadilha da Força ocorre quando você tenta reprimir sentimentos incômodos através de um esforço hercúleo de autocontrole, gerando desgaste físico ou tensões acumuladas. Reconheça seus limites humanos; ser forte não significa ser invulnerável.",
+                advice: "Substitua a autocobrança implacável pela gentileza consciente. Encare conversas difíceis com serenidade no tom e firmeza no propósito. Sua gentileza aliada à clareza de valores desarmará qualquer resistência ao seu redor.",
+                synthPresent: "A Força sustenta o momento com resiliência e maturidade moral, convidando você a conduzir suas emoções com firmeza e brandura",
+                synthChallenge: "a exigência de perfeição e a repressão de dores interiores revelam o desgaste de sustentar uma fortaleza sem pedir auxílio",
+                synthAdvice: "a nobreza da Força guia você a transformar o confronto em acolhimento, permitindo que a paciência desarme tensões antigas",
+                numbers: [8, 18, 36]
+            },
+            {
+                num: "IX",
+                name: "O EREMITA",
+                icon: "🏮",
+                archetype: "A Sabedoria Interior & O Discernimento Consciente",
+                single: "O Eremita caminha devagar, iluminando o próprio caminho com a lanterna da experiência e da reflexão prudente. Este arcano terapêutico sinaliza a necessidade de desacelerar o ritmo frenético para reencontrar sua bússola moral. Não busque respostas em consensos superficiais ou na aprovação das redes sociais; o que você necessita agora é de clareza ética e autoverdade. A solitude consciente não é isolamento, mas um reencontro sagrado consigo mesmo. Dê um passo por vez, guiado pela luz límpida de sua própria consciência.",
+                singleQuote: "💡 Reflexão: Qual verdade você tem evitado encarar por medo de ter que mudar seus hábitos ou relações?",
+                present: "Sua alma pede pausa e sobriedade. Você está em um ciclo de filtragem, compreendendo que quantidade não substitui qualidade em suas relações e escolhas. A maturidade que você acumulou é sua maior aliada para clarear os próximos passos com segurança.",
+                challenge: "O risco do Eremita é a amargura, o ceticismo excessivo ou a fuga do contato humano por desilusão com o mundo. Cuidado para que a prudência não se transforme em muralha intransponível de solidão. Compartilhar sua sabedoria também faz parte da cura.",
+                advice: "Conceda-se momentos diários de retiro e desconexão do excesso de estímulos. Examine suas prioridades à luz de seus valores mais nobres. Simplifique sua rotina; o essencial ocupa pouco espaço e traz uma paz incomparável.",
+                synthPresent: "O Eremita traz a lanterna da prudência para o centro da leitura, convidando você a desacelerar e discernir o que realmente tem valor duradouro",
+                synthChallenge: "o recolhimento defensivo e o excesso de ceticismo dificultam o compartilhamento de sentimentos e o recebimento de apoio sincero",
+                synthAdvice: "o discernimento do Eremita ensina que um único passo dado com clareza vale mais do que uma maratona cega movida pela pressa",
+                numbers: [9, 19, 27]
+            },
+            {
+                num: "X",
+                name: "A RODA DA FORTUNA",
+                icon: "🎡",
+                archetype: "A Impermanência Consciente & A Dança dos Ciclos",
+                single: "A Roda da Fortuna recorda a verdade imutável de que tudo na existência é fluxo, movimento e transformação contínua. As fases difíceis não duram para sempre, assim como os momentos de ápice exigem humildade e preparo. Este arcano convida você a encontrar o seu centro de gravidade — o eixo imóvel da roda —, para que as reviravoltas da vida não desestabilizem sua paz interior. Aceite o encerramento de ciclos com gratidão e esteja aberto para as oportunidades inesperadas que estão prestes a se desdobrar.",
+                singleQuote: "💡 Reflexão: A que você ainda se apega que já completou seu ciclo e pede para ser libertado com gratidão?",
+                present: "Mudanças inevitáveis estão em curso ao seu redor, reposicionando peças e abrindo novas perspectivas. O momento exige adaptabilidade e inteligência emocional para surfar a onda dos acontecimentos sem resistir rigidamente ao que a vida está reorganizando.",
+                challenge: "A sombra da Roda da Fortuna é o fatalismo ou a sensação de impotência, atribuindo tudo ao acaso ou a uma suposta 'falta de sorte'. O desafio é assumir a responsabilidade pelas suas reações, compreendendo que você escolhe como responder a cada giro do destino.",
+                advice: "Abrace a flexibilidade. Solte as expectativas rígidas sobre como as coisas 'deveriam ser' e trabalhe com a realidade como ela se apresenta hoje. Cada virada de ciclo traz lições preciosas que pavimentam sua ascensão pessoal.",
+                synthPresent: "A Roda da Fortuna dinamiza o presente com a energia da impermanência, convidando à flexibilidade diante das mudanças inevitáveis de ciclo",
+                synthChallenge: "a resistência em aceitar o fim de etapas e a ilusão de controle absoluto geram ansiedade desnecessária diante dos imprevistos",
+                synthAdvice: "a sabedoria da Roda da Fortuna ensina você a ancorar sua serenidade no centro do seu ser, confiando na renovação constante da vida",
+                numbers: [10, 25, 40]
+            },
+            {
+                num: "XIV",
+                name: "A TEMPERANÇA",
+                icon: "🏺",
+                archetype: "A Alquimia Interior & A Serenidade Restaurada",
+                single: "A Temperança é o bálsamo da alma que verte a água de um vaso para o outro em perfeito equilíbrio, misturando o consciente e o inconsciente com graça divina. Este arcano terapêutico anuncia um período de cura, apaziguamento de conflitos e recuperação do equilíbrio biológico e emocional. Nada deve ser levado aos extremos agora; o caminho do meio é a chave para a sua harmonia. Reconcilie-se com o passado, perdoe mágoas antigas e permita que o tempo cure o que a pressa não pôde resolver.",
+                singleQuote: "💡 Reflexão: Em qual área da sua vida você tem agido com radicalismo ou ansiedade? Onde a moderação traria paz imediata?",
+                present: "Você vivencia um processo gradual de regeneração. Tensões antigas começam a se dissipar, dando lugar a uma sensação de moderação, cooperação e bem-estar. A paciência passa a ser sua maior virtude para harmonizar polaridades e desatar nós emocionais.",
+                challenge: "O desafio da Temperança é a mornidão ou a fuga de tomadas de posição necessárias por medo do confronto. Buscar equilíbrio não significa conformismo passivo; evite adiar resoluções importantes sob o manto de uma falsa tranquilidade.",
+                advice: "Cultive a moderação em suas palavras, reações e hábitos. Busque a via do diálogo conciliador e dê tempo ao tempo. A cura autêntica é um processo sereno que se consolida dia a dia, como água pura que renova a fonte.",
+                synthPresent: "A Temperança traz o bálsamo da moderação para o momento presente, equilibrando excessos e restabelecendo o fluxo da harmonia interior",
+                synthChallenge: "a dificuldade de encontrar o ponto de equilíbrio entre dar e receber cria oscilações entre a pressa ansiosa e a estagnação temporária",
+                synthAdvice: "a alquimia da Temperança orienta você a pacificar conflitos através do diálogo sensato, confiando no ritmo curativo de cada processo",
+                numbers: [4, 14, 28]
+            },
+            {
+                num: "XVII",
+                name: "A ESTRELA",
+                icon: "⭐",
+                archetype: "A Esperança Renovada & O Alinhamento Cósmico",
+                single: "A Estrela surge no céu da sua consciência após a tempestade, derramando as águas da renovação sobre a terra árida. Este é o arcano da fé reconquistada, da inspiração límpida e da cura espiritual profunda. Você está sendo convidado a sonhar novamente com o coração desarmado. Suas cicatrizes não são motivos de vergonha, mas testemunhos da sua capacidade de renascer. Conecte-se com propósitos elevados, seja generoso com seu tempo e confie que o universo apoia seus passos mais nobres com proteção e bênçãos discretas.",
+                singleQuote: "💡 Reflexão: Qual sonho esquecido em seu coração merece ser reaceso agora com amor e esperança renovada?",
+                present: "Um sopro de otimismo e clareza refresca sua mente. Você começa a enxergar saídas luminosas onde antes havia confusão. É uma fase abençoada para canalizar inspiração artística, reconectar-se com amizades leais e renovar a fé na beleza da vida.",
+                challenge: "A sombra da Estrela é o idealismo ingênuo, sonhar acordado sem construir alicerces concretos ou desanimar quando os resultados práticos demoram a se manifestar. Mantenha os olhos fixos nas estrelas, mas seus pés firmes na terra.",
+                advice: "Deixe sua luz brilhar sem medo do julgamento alheio. Compartilhe sua esperança e confie na sua intuição límpida. O pior já passou; abra espaço para que a serenidade e a graça reconstruam suas certezas mais doces.",
+                synthPresent: "A Estrela ilumina o presente com uma aura límpida de esperança e renovação, restaurando sua fé após momentos de desgaste ou incerteza",
+                synthChallenge: "o apego a expectativas irrealistas ou a desconfiança residual podem ofuscar a beleza do horizonte de oportunidades que se descortina",
+                synthAdvice: "a pureza da Estrela inspira você a compartilhar sua luz autêntica, ancorando a esperança em atitudes concretas e generosas",
+                numbers: [8, 17, 34]
+            },
+            {
+                num: "XIX",
+                name: "O SOL",
+                icon: "☀️",
+                archetype: "A Clareza Consciente & A Vitalidade Radiante",
+                single: "O Sol é a expressão máxima da consciência desperta, da alegria autêntica e da plenitude do ser. Este arcano terapêutico dissipa as névoas da dúvida, do medo e da confusão mental, iluminando sua verdade com calor e transparência. É tempo de celebrar sua existência, reconhecer seu valor e permitir que sua energia vital contagie positivamente quem o cerca. Não oculte seus dons por modéstia excessiva; o mundo precisa do seu brilho e da sua verdade expressa com simplicidade e amor.",
+                singleQuote: "💡 Reflexão: O que faz seu coração se alegrar espontaneamente? Como você pode expressar mais da sua verdade sem máscaras?",
+                present: "Você experimenta clareza absoluta sobre quem é e o que deseja. Projetos, sentimentos e propósitos tornam-se nítidos como a luz do meio-dia. O momento transborda vitalidade, sinceridade nas relações e capacidade de inspirar alegria ao seu redor.",
+                challenge: "O ponto cego do Sol surge no orgulho excessivo, na arrogância ou na incapacidade de tolerar os momentos de sombra e vulnerabilidade inevitáveis da vida. Lembre-se de que a verdadeira luz aquece sem queimar e ilumina sem ofuscar.",
+                advice: "Comunique-se com transparência, celebre cada conquista e irradie generosidade. Deixe para trás ambiguidades e meias-verdades; a honestidade consigo mesmo e com os outros é a sua chave definitiva para a paz duradoura.",
+                synthPresent: "O Sol banha o momento presente com clareza meridiana e vigor criativo, dissipando incertezas e revelando sua verdade essencial",
+                synthChallenge: "o orgulho ferido ou a intolerância diante de pequenas imperfeições temporárias ameaçam obscurecer sua capacidade de celebração",
+                synthAdvice: "o calor dourado do Sol convida você a viver com transparência e entusiasmo, compartilhando sua generosidade e brilho com o mundo",
+                numbers: [7, 19, 28]
+            },
+            {
+                num: "XXI",
+                name: "O MUNDO",
+                icon: "🌍",
+                archetype: "A Integração do Ser & A Plenitude Realizada",
+                single: "O Mundo coroa a jornada da consciência, representando a vitória interior, o fechamento harmonioso de um grande ciclo e a conquista da paz de espírito. Todas as experiências, aprendizados e superações do passado encontram agora o seu devido lugar no mosaico da sua alma. Você não é mais prisioneiro de velhos padrões repetitivos; conquistou maturidade e inteireza. Olhe para trás com gratidão, celebre a pessoa sábia que você se tornou e sinta-se plenamente acolhido na vida, pronto para inaugurar uma nova espiral de realizações.",
+                singleQuote: "💡 Reflexão: Quais aprendizados preciosos você já consolidou? Honre a sua trajetória com amor e celebre o seu renascimento.",
+                present: "Você atinge um estado harmonioso de completude e síntese. Algo importante em sua vida atinge maturidade e merecido reconhecimento. É um momento de colheita profunda, reconciliação consigo mesmo e expansão de horizontes emocionais e existenciais.",
+                challenge: "A sombra do Mundo é o apego excessivo à zona de conforto alcançada, recusando-se a inaugurar o ciclo seguinte por receio de abrir mão da segurança. Compreenda que todo fim vitorioso é também a semente fértil de um novo despertar.",
+                advice: "Agradeça por cada etapa vencida e sinta o orgulho legítimo de suas superações. Você está completo. Agora, compartilhe sua maturidade com o mundo e prepare-se para expandir seus horizontes com plenitude e serenidade.",
+                synthPresent: "O Mundo coroa o momento presente com uma sensação acolhedora de completude e maturidade, indicando que lições fundamentais foram integradas",
+                synthChallenge: "o receio de encerrar vínculos desgastados ou a resistência em desapegar de antigos papéis podem postergar a inauguração de novos horizontes",
+                synthAdvice: "a plenitude do Mundo celebra sua vitória interior e assegura que você está plenamente apto a viver com liberdade, paz e propósito pleno",
+                numbers: [21, 27, 42]
+            }
+        ];
+
+        let mode = 'single'; // 'single' ou 'triple'
+        let pickedCards = [];
+        let soundEnabled = true;
+
+        // SÍNTESE TERAPÊUTICA DA UNIÃO DAS 3 CARTAS (~200 PALAVRAS)
+        function generateTriadSynthesis(c1, c2, c3) {
+            // Parágrafo 1: Diagnóstico e Dinâmica do Presente (~70 palavras)
+            const p1 = `A confluência arquetípica entre <strong>${c1.name}</strong>, <strong>${c2.name}</strong> e <strong>${c3.name}</strong> descortina uma profunda cartografia da sua alma neste momento de transição. Na posição inicial do presente, ${c1.synthPresent}. Essa energia central não atua de forma isolada; ela estabelece um diálogo imediato com as aspirações do seu mundo emocional, convidando você a olhar com honestidade para as motivações que guiam suas decisões cotidianas.`;
+
+            // Parágrafo 2: A Tensão Criativa e o Ponto Cego (~70 palavras)
+            const p2 = `Contudo, a jornada ganha densidade psicológica ao confrontar <strong>${c2.name}</strong> no campo dos desafios interiores. Aqui, ${c2.synthChallenge}. Esse embate interno não deve ser interpretado como um obstáculo punitivo, mas como um fértil ponto de mutação. É exatamente nessa tensão entre o que você busca manifestar e os receios que ainda tenta controlar que reside a sua maior oportunidade de amadurecimento e cura interior.`;
+
+            // Parágrafo 3: A Resolução Integrada e o Conselho Terapêutico (~70 palavras)
+            const p3 = `A culminação com <strong>${c3.name}</strong> na posição de conselho coroa a tríade oferecendo a chave integradora para pacificar sua mente. Afinal, ${c3.synthAdvice}. Ao acolher a verdade do presente e abraçar a lição do desafio com compaixão, você alinha pensamento, sentimento e atitude prática. Confie nesse caminho de autorrealização: sua consciência está se expandindo para sustentar uma vida com muito mais equilíbrio, serenidade e propósito autêntico.`;
+
+            return `<p>${p1}</p><p>${p2}</p><p>${p3}</p>`;
+        }
+
+        // WEB AUDIO API (Sintetizador Místico)
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                if (type === 'draw') {
+                    // Som suave de carta deslizando no veludo
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(260, now);
+                    osc.frequency.exponentialRampToValueAtTime(540, now + 0.09);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.09);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                }
+                else if (type === 'bell') {
+                    // Sino tibetano / Taça de cristal celestial
+                    [528, 880, 1320].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + (i * 0.04));
+                        gain.gain.setValueAtTime(0.18, now + (i * 0.04));
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.04) + 1.1);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + (i * 0.04));
+                        osc.stop(now + (i * 0.04) + 1.15);
+                    });
+                }
+            } catch(e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function setMode(newMode) {
+            mode = newMode;
+            document.getElementById('mode-single').classList.toggle('active', mode === 'single');
+            document.getElementById('mode-triple').classList.toggle('active', mode === 'triple');
+
+            if (mode === 'single') {
+                document.getElementById('instructionBox').innerHTML = `Concentre-se em sua respiração, mentalize sua questão e <strong>toque em 1 carta</strong> para revelar o arquétipo do seu momento:`;
+            } else {
+                document.getElementById('instructionBox').innerHTML = `Concentre-se em sua jornada atual e <strong>escolha 3 cartas</strong> para revelar seu Momento Presente, Desafio Oculto e Conselho de Cura:`;
+            }
+
+            resetSpread();
+        }
+
+        // RENDERIZAÇÃO DO LEQUE DE CARTAS
+        function renderSpread() {
+            const spread = document.getElementById('cardSpread');
+            spread.innerHTML = '';
+            pickedCards = [];
+
+            const totalInDeck = 7;
+            const shuffledArcanas = [...ARCANAS].sort(() => Math.random() - 0.5);
+
+            for (let i = 0; i < totalInDeck; i++) {
+                const arcana = shuffledArcanas[i];
+                const card = document.createElement('div');
+                card.className = 'tarot-card';
+                card.dataset.index = i;
+
+                // Cálculo da curvatura em leque
+                const offset = i - (totalInDeck - 1) / 2; // -3, -2, -1, 0, 1, 2, 3
+                const rot = offset * 6; // graus
+                const posX = offset * 46; // pixels
+                const posY = Math.abs(offset) * 6; // elevação do arco
+
+                card.style.transform = `translateX(${posX}px) translateY(${posY}px) rotate(${rot}deg)`;
+
+                card.innerHTML = `
+                    <div class="card-face tarot-back">
+                        <span class="mandala-symbol">☀️</span>
+                    </div>
+                    <div class="card-face tarot-front">
+                        <span class="arcana-num">${arcana.num}</span>
+                        <span class="arcana-icon">${arcana.icon}</span>
+                        <span class="arcana-title">${arcana.name}</span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => pickCard(card, arcana));
+                spread.appendChild(card);
+            }
+        }
+
+        // ESCOLHER CARTA
+        function pickCard(cardEl, arcana) {
+            if (cardEl.classList.contains('flipped')) return;
+
+            playSound('draw');
+            cardEl.classList.add('flipped');
+            pickedCards.push(arcana);
+
+            playSound('bell');
+
+            if (mode === 'single') {
+                showReading([arcana]);
+            } else if (mode === 'triple' && pickedCards.length === 3) {
+                setTimeout(() => {
+                    showReading(pickedCards);
+                }, 750);
+            } else if (mode === 'triple') {
+                const left = 3 - pickedCards.length;
+                document.getElementById('instructionBox').innerHTML = `Excelente sintonia! Escolha mais <strong>${left} carta${left > 1 ? 's' : ''}</strong> para completar sua tríade:`;
+            }
+        }
+
+        // EXIBIR LEITURA TERAPÊUTICA
+        function showReading(arcanas) {
+            const sheet = document.getElementById('readingSheet');
+            const badgeEl = document.getElementById('readingBadge');
+            const titleEl = document.getElementById('readingTitle');
+            const contentEl = document.getElementById('readingContent');
+            const synthContainer = document.getElementById('synthesisContainer');
+            const synthText = document.getElementById('synthesisText');
+            const ballsEl = document.getElementById('luckyBalls');
+
+            if (mode === 'single') {
+                const a = arcanas[0];
+                badgeEl.innerText = "✨ Reflexão Terapêutica Diária";
+                titleEl.innerText = `${a.name} • Arcano ${a.num} (${a.archetype})`;
+
+                contentEl.innerHTML = `
+                    <div class="single-reading-box">
+                        <p class="single-reading-text">${a.single}</p>
+                        <div class="reflection-quote-box">${a.singleQuote}</div>
+                    </div>
+                `;
+
+                synthContainer.style.display = 'none';
+
+                // Números da carta
+                ballsEl.innerHTML = `
+                    <div class="lucky-ball">${String(a.numbers[0]).padStart(2, '0')}</div>
+                    <div class="lucky-ball">${String(a.numbers[1]).padStart(2, '0')}</div>
+                    <div class="lucky-ball">${String(a.numbers[2]).padStart(2, '0')}</div>
+                `;
+            } else {
+                const c1 = arcanas[0];
+                const c2 = arcanas[1];
+                const c3 = arcanas[2];
+
+                badgeEl.innerText = "🌿 Tríade Terapêutica Integrada";
+                titleEl.innerText = `Jornada da Alma: ${c1.name}, ${c2.name} & ${c3.name}`;
+
+                // 3 ITENS APROFUNDADOS COM MAIS PALAVRAS E SIGNIFICADO
+                contentEl.innerHTML = `
+                    <div class="triad-steps-container">
+                        <!-- Item 1: Presente -->
+                        <div class="triad-step-item">
+                            <div class="step-header">
+                                <span class="step-badge badge-present">🌿 1. O Momento Presente</span>
+                                <span class="step-card-name">${c1.name} (Arcano ${c1.num})</span>
+                            </div>
+                            <p class="step-desc">${c1.present}</p>
+                        </div>
+
+                        <!-- Item 2: Desafio -->
+                        <div class="triad-step-item">
+                            <div class="step-header">
+                                <span class="step-badge badge-challenge">⚖️ 2. O Desafio Interior / Sombra</span>
+                                <span class="step-card-name">${c2.name} (Arcano ${c2.num})</span>
+                            </div>
+                            <p class="step-desc">${c2.challenge}</p>
+                        </div>
+
+                        <!-- Item 3: Conselho -->
+                        <div class="triad-step-item">
+                            <div class="step-header">
+                                <span class="step-badge badge-advice">🕊️ 3. O Conselho Terapêutico</span>
+                                <span class="step-card-name">${c3.name} (Arcano ${c3.num})</span>
+                            </div>
+                            <p class="step-desc">${c3.advice}</p>
+                        </div>
+                    </div>
+                `;
+
+                // COMPLEMENTO DE ~200 PALAVRAS: UNIÃO DAS 3 CARTAS
+                synthText.innerHTML = generateTriadSynthesis(c1, c2, c3);
+                synthContainer.style.display = 'flex';
+
+                // Números combinados das 3 cartas
+                ballsEl.innerHTML = `
+                    <div class="lucky-ball">${String(c1.numbers[0]).padStart(2, '0')}</div>
+                    <div class="lucky-ball">${String(c2.numbers[1]).padStart(2, '0')}</div>
+                    <div class="lucky-ball">${String(c3.numbers[2]).padStart(2, '0')}</div>
+                `;
+            }
+
+            sheet.classList.add('active');
+            triggerConfetti();
+
+            // Rola suavemente até o resultado
+            sheet.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetSpread() {
+            document.getElementById('readingSheet').classList.remove('active');
+            renderSpread();
+        }
+
+        // CONFETTI MÍSTICO
+        function triggerConfetti() {
+            const c = document.getElementById('confettiCanvas');
+            const cctx = c.getContext('2d');
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd700', '#ffea79', '#b266ff', '#00ff88', '#ffffff'];
+
+            for (let i = 0; i < 90; i++) {
+                particles.push({
+                    x: c.width / 2,
+                    y: c.height / 2,
+                    vx: (Math.random() - 0.5) * 11,
+                    vy: (Math.random() - 0.7) * 13,
+                    size: Math.random() * 5 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360
+                });
+            }
+
+            function render() {
+                cctx.clearRect(0, 0, c.width, c.height);
+                let alive = false;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.22;
+                    p.alpha -= 0.009;
+
+                    if (p.alpha > 0) {
+                        alive = true;
+                        cctx.save();
+                        cctx.globalAlpha = p.alpha;
+                        cctx.fillStyle = p.color;
+                        cctx.translate(p.x, p.y);
+                        cctx.rotate((p.rotation * Math.PI) / 180);
+                        cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                        cctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(render);
+                } else {
+                    cctx.clearRect(0, 0, c.width, c.height);
+                }
+            }
+            requestAnimationFrame(render);
+        }
+
+        // INICIALIZAÇÃO
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSpread();
+        });
+    </script>
+</body>
+</html>

@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /demo/
 Disallow: /painel-leads/
 Disallow: /painel-leads
 Disallow: /painel-geral/

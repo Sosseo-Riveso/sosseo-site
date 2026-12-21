@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Oráculo dos Cristais da Riqueza - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090414;
+            --card-bg: #140a26;
+            --panel-bg: #1c0e35;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #aba0bf;
+            --border-glow: rgba(255, 215, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        h1, h2, h3, h4, .mystic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14px 10px 30px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.3) 0%, transparent 65%),
+                radial-gradient(circle at 85% 90%, rgba(255, 215, 0, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 70%, rgba(0, 255, 136, 0.06) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Banner Viva Sorte */
+        .top-banner {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.12), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 9px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Altar Principal */
+        .altar-wrapper {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(155deg, #190c33 0%, #0d061c 100%);
+            border-radius: 26px;
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(138, 43, 226, 0.2);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 35%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-tag {
+            font-size: 0.68rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+        }
+
+        .oracle-guidance {
+            width: 100%;
+            background: rgba(138, 43, 226, 0.12);
+            border-left: 3px solid var(--accent-gold);
+            padding: 8px 12px;
+            border-radius: 6px 12px 12px 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        /* Grade dos 6 Cristais Sagrados */
+        .crystals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin: 4px 0;
+        }
+
+        .crystal-card {
+            background: #110724;
+            border: 1.5px solid rgba(255, 215, 0, 0.25);
+            border-radius: 16px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .crystal-card:hover {
+            transform: translateY(-4px) scale(1.03);
+            border-color: var(--accent-gold);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .crystal-card.active {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.4) 0%, rgba(255, 215, 0, 0.2) 100%);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .crystal-icon {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+        }
+
+        .crystal-name {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #fff;
+            text-align: center;
+        }
+
+        .crystal-property {
+            font-size: 0.65rem;
+            color: var(--accent-green);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Painel de Revelação do Cristal */
+        .revelation-panel {
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 16px;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rev-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .rev-title {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rev-chakra {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.15);
+            padding: 4px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+        }
+
+        .rev-affirmation-box {
+            background: rgba(138, 43, 226, 0.15);
+            border-left: 3px solid var(--accent-gold);
+            padding: 10px 12px;
+            border-radius: 4px 10px 10px 4px;
+            font-size: 0.88rem;
+            font-style: italic;
+            color: #ffea79;
+            line-height: 1.4;
+        }
+
+        .rev-desc {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: #e5def5;
+        }
+
+        .lucky-crystal-box {
+            background: #0d061c;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .crystal-number {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-bet-partner {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-bet-partner:hover {
+            transform: scale(1.02);
+        }
+
+        /* Affiliate Card */
+        .affiliate-card {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(35, 15, 55, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .affiliate-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .affiliate-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .nav-back-link {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-back-link:hover {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner Viva Sorte -->
+    <div class="top-banner">
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <span>🍀</span>
+            <span>Aposte suas dezenas nos sorteios oficiais</span>
+        </div>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte R$ 0,99 👉</a>
+    </div>
+
+    <main class="altar-wrapper">
+        
+        <!-- Header -->
+        <header class="header-bar">
+            <div class="logo-box">
+                <h1 class="game-title">💎 CRISTAIS <span style="font-size: 0.9rem; color: var(--accent-gold);">DA RIQUEZA</span></h1>
+                <span class="game-tag">Chakras & Sintonia de Prosperidade</span>
+            </div>
+            <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+        </header>
+
+        <!-- Orientação -->
+        <section class="oracle-guidance">
+            Feche os olhos por um instante. Toque no cristal que mais chamar sua intuição para desbloquear sua energia de abundância hoje!
+        </section>
+
+        <!-- Grade dos 6 Cristais Sagrados -->
+        <section class="crystals-grid" id="crystalsGrid"></section>
+
+        <!-- Painel Detalhado da Revelação -->
+        <section class="revelation-panel" id="revPanel">
+            <div class="rev-header">
+                <div class="rev-title" id="revTitle">
+                    <span id="revIcon">💎</span>
+                    <span id="revName">Pirita Dourada</span>
+                </div>
+                <div class="rev-chakra" id="revChakra">Plexo Solar</div>
+            </div>
+
+            <div class="rev-affirmation-box" id="revAffirmation">
+                "Eu sou um ímã irresistível para bênçãos materiais, lucro honesto e fartura contínua."
+            </div>
+
+            <div class="rev-desc" id="revDesc">
+                A Pirita é a pedra magnética da riqueza e dos realizadores. Ela corta a escassez mental e magnetiza oportunidades de negócios lucrativos.
+            </div>
+
+            <div class="lucky-crystal-box">
+                <div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Dezenas Vibradas pelo Cristal:</div>
+                    <div style="font-size: 0.68rem; color: var(--gold-bright);">Frequência de manifestação</div>
+                </div>
+                <div class="crystal-number" id="revNumbers">15 - 28 - 42</div>
+            </div>
+
+            <div class="action-group">
+                <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-bet-partner">
+                    Apostar estas Dezenas no Viva Sorte (R$ 0,99) 🍀
+                </a>
+            </div>
+        </section>
+
+        <!-- Affiliate Footer Card -->
+        <section class="affiliate-card">
+            <div class="affiliate-title">Concorra a Carro 0Km, Casas e PIX todo domingo!</div>
+            <div class="affiliate-desc">Títulos de capitalização oficiais autorizados a partir de apenas R$ 0,99 no Viva Sorte.</div>
+        </section>
+
+        <a href="../index.html" class="nav-back-link">
+            ← Voltar ao Portal de Jogos Esotéricos
+        </a>
+
+    </main>
+
+    <script>
+        const CRYSTALS = [
+            {
+                id: "pirita",
+                name: "Pirita Dourada",
+                icon: "🪙",
+                property: "Ímã do Ouro",
+                chakra: "Plexo Solar (Poder Pessoal)",
+                affirmation: "“Eu sou um canal aberto para a riqueza. O dinheiro chega até mim com facilidade e propósito.”",
+                desc: "Conhecida como a pedra do ouro, a Pirita emana vitalidade e atrai fartura imediata. Ideal para quem está fechando negócios ou quer impulsionar vendas e promoções.",
+                numbers: "08 - 28 - 56"
+            },
+            {
+                id: "citrino",
+                name: "Citrino Solar",
+                icon: "☀️",
+                property: "Prosperidade Pura",
+                chakra: "Sacral & Plexo Solar",
+                affirmation: "“Minha criatividade gera valor infinito. Onde coloco meu coração, a fartura floresce.”",
+                desc: "O Citrino carrega a energia do Sol e jamais acumula negatividade. Desbloqueia medos financeiros e atrai sorte em sorteios e investimentos.",
+                numbers: "14 - 35 - 49"
+            },
+            {
+                id: "olhodetigre",
+                name: "Olho de Tigre",
+                icon: "🐅",
+                property: "Foco & Proteção",
+                chakra: "Plexo Solar & Básico",
+                affirmation: "“Minha visão é precisa e protegida. Eu enxergo oportunidades de ouro antes de todos.”",
+                desc: "Combina a energia da Terra com o Sol. Afasta inveja sobre seus ganhos e dá a frieza estratégica necessária para tomar grandes decisões financeiras.",
+                numbers: "10 - 27 - 44"
+            },
+            {
+                id: "esmeralda",
+                name: "Esmeralda",
+                icon: "💚",
+                property: "Abundância Real",
+                chakra: "Cardíaco (Coração)",
+                affirmation: "“Eu mereço uma vida farta, harmoniosa e cercada de conquistas nobres.”",
+                desc: "A pedra dos reis e rainhas. Alinha o merecimento interior com a riqueza exterior. Atrai estabilidade duradoura e tranquilidade patrimonial.",
+                numbers: "19 - 33 - 52"
+            },
+            {
+                id: "ametista",
+                name: "Ametista Real",
+                icon: "🔮",
+                property: "Transmutação",
+                chakra: "Coronário (Espiritual)",
+                affirmation: "“Eu transformo qualquer desafio em triunfo. Minha paz mental é minha maior riqueza.”",
+                desc: "A pedra da sabedoria espiritual e purificação. Transmuta dívidas e preocupações em clareza, trazendo soluções inesperadas para problemas materiais.",
+                numbers: "07 - 21 - 47"
+            },
+            {
+                id: "quartzo_verde",
+                name: "Quartzo Verde",
+                icon: "🌿",
+                property: "Cura & Fartura",
+                chakra: "Cardíaco (Vitalidade)",
+                affirmation: "“Minha vida transborda saúde, equilíbrio e multiplicação contínua de recursos.”",
+                desc: "O cristal da saúde e do crescimento contínuo. Traz harmonia para o lar e mantém a circulação sadia dos recursos da família.",
+                numbers: "12 - 30 - 58"
+            }
+        ];
+
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function playCrystalBell() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                // Efeito sonoro de taça de cristal tibetana / bell
+                const freqs = [880, 1760, 2640];
+                freqs.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.2 / (idx + 1), now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 1.7);
+                });
+            } catch (e) {}
+        }
+
+        function initCrystals() {
+            const grid = document.getElementById('crystalsGrid');
+            grid.innerHTML = '';
+            CRYSTALS.forEach((c) => {
+                const card = document.createElement('div');
+                card.className = 'crystal-card';
+                card.id = `crystal-${c.id}`;
+                card.innerHTML = `
+                    <div class="crystal-icon">${c.icon}</div>
+                    <div class="crystal-name">${c.name}</div>
+                    <div class="crystal-property">${c.property}</div>
+                `;
+                card.onclick = () => selectCrystal(c);
+                grid.appendChild(card);
+            });
+        }
+
+        function selectCrystal(c) {
+            document.querySelectorAll('.crystal-card').forEach(card => card.classList.remove('active'));
+            const target = document.getElementById(`crystal-${c.id}`);
+            if (target) target.classList.add('active');
+
+            playCrystalBell();
+
+            document.getElementById('revIcon').innerText = c.icon;
+            document.getElementById('revName').innerText = c.name;
+            document.getElementById('revChakra').innerText = c.chakra;
+            document.getElementById('revAffirmation').innerText = c.affirmation;
+            document.getElementById('revDesc').innerText = c.desc;
+            document.getElementById('revNumbers').innerText = c.numbers;
+
+            document.getElementById('revPanel').style.display = 'flex';
+        }
+
+        window.addEventListener('DOMContentLoaded', initCrystals);
+    </script>
+</body>
+</html>

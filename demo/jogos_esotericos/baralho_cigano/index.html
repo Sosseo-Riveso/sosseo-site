@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Baralho Cigano da Prosperidade - Escolha suas Cartas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090414;
+            --card-bg: #140a26;
+            --panel-bg: #1c0e35;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #aba0bf;
+            --border-glow: rgba(255, 215, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        h1, h2, h3, h4, .mystic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14px 10px 35px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.35) 0%, transparent 65%),
+                radial-gradient(circle at 85% 90%, rgba(255, 215, 0, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 70%, rgba(0, 255, 136, 0.06) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Banner Viva Sorte */
+        .top-banner {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.12), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 9px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Altar Principal */
+        .altar-wrapper {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(155deg, #190c33 0%, #0d061c 100%);
+            border-radius: 26px;
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(138, 43, 226, 0.2);
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 35%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-tag {
+            font-size: 0.68rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+        }
+
+        /* Orientação e Contador */
+        .oracle-guidance-box {
+            width: 100%;
+            background: rgba(138, 43, 226, 0.15);
+            border-left: 3.5px solid var(--accent-gold);
+            padding: 10px 14px;
+            border-radius: 6px 14px 14px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: center;
+        }
+
+        .guidance-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .guidance-status {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        /* Mesa das 9 Cartas em 3 Colunas (3x3 Grid) */
+        .gypsy-table-stage {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 4px 0 10px;
+            perspective: 1000px;
+        }
+
+        /* Carta Individual */
+        .gypsy-card-wrap {
+            position: relative;
+            height: 142px;
+            border-radius: 12px;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+        }
+
+        .gypsy-card-wrap:hover:not(.chosen):not(.disabled) {
+            transform: translateY(-5px) scale(1.03);
+        }
+
+        .gypsy-card-wrap.chosen {
+            transform: rotateY(180deg);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .gypsy-card-wrap.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+        }
+
+        /* VERSO DA CARTA: CIGANO E CIGANA EM BEIJO SENSUAL (ARTE VETORIAL ILUSTRADA) */
+        .card-face-back {
+            background: linear-gradient(135deg, #1b0728 0%, #2f0d42 50%, #150520 100%);
+            border: 2px solid var(--accent-gold);
+            padding: 4px;
+        }
+
+        .gypsy-art-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* FRENTE DA CARTA REVELADA */
+        .card-face-front {
+            background: linear-gradient(145deg, #190a30 0%, #0c0418 100%);
+            border: 2px solid var(--accent-gold);
+            transform: rotateY(180deg);
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .card-order-tag {
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: #000;
+            background: var(--accent-gold);
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-symbol {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            margin: 2px 0;
+        }
+
+        .card-info-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .card-number-label {
+            font-size: 0.65rem;
+            color: var(--accent-gold);
+            font-weight: 800;
+        }
+
+        .card-name-title {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        /* PAINEL COMPLETO DE RESULTADOS E SÍNTESE EM 200 PALAVRAS */
+        .results-container {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 3 CARDS DETALHADOS DAS CARTAS */
+        .cards-breakdown-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .single-card-result {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .result-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding-bottom: 6px;
+        }
+
+        .result-card-pos {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+        }
+
+        .result-card-name {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .result-card-text {
+            font-size: 0.84rem;
+            color: #e0d5f3;
+            line-height: 1.45;
+        }
+
+        /* GRANDE CAIXA DE CONEXÃO E SÍNTESE DE 200 PALAVRAS */
+        .holistic-synthesis-box {
+            background: linear-gradient(145deg, #24103f 0%, #120622 100%);
+            border: 2px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 25px rgba(255, 215, 0, 0.25);
+        }
+
+        .synthesis-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            border-bottom: 1px dashed rgba(255, 215, 0, 0.35);
+            padding-bottom: 8px;
+        }
+
+        .synthesis-content {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: #f5edff;
+            text-align: justify;
+        }
+
+        .synthesis-footer-badge {
+            align-self: flex-end;
+            font-size: 0.7rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Dezenas da Sorte Viva Sorte */
+        .lucky-pair-box {
+            background: #0d061c;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .lucky-pair-nums {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Botões de Ação */
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-bet-partner {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            border: none;
+            padding: 13px 18px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-bet-partner:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-reset-table {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 11px 16px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-reset-table:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+            color: var(--gold-bright);
+        }
+
+        /* Affiliate Card */
+        .affiliate-card {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(35, 15, 55, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .affiliate-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .affiliate-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .nav-back-link {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-back-link:hover {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner Viva Sorte -->
+    <div class="top-banner">
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <span>🍀</span>
+            <span>Aposte suas dezenas nos sorteios oficiais</span>
+        </div>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte R$ 0,99 👉</a>
+    </div>
+
+    <main class="altar-wrapper">
+        
+        <!-- Header -->
+        <header class="header-bar">
+            <div class="logo-box">
+                <h1 class="game-title">🎴 BARALHO <span style="font-size: 0.9rem; color: var(--accent-gold);">CIGANO</span></h1>
+                <span class="game-tag">Tiragem Interativa & Síntese Trina</span>
+            </div>
+            <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+        </header>
+
+        <!-- Orientação ao Consulente -->
+        <section class="oracle-guidance-box" id="guidanceBox">
+            <div class="guidance-title" id="guidanceTitle">🔮 Escolha 3 cartas na mesa com sua intuição</div>
+            <div class="guidance-status" id="guidanceStatus">Toque na 1ª carta para revelar: <strong>O Momento Atual</strong> (0 de 3 escolhidas)</div>
+        </section>
+
+        <!-- Mesa de 9 Cartas (3 Colunas x 3 Linhas) -->
+        <section class="gypsy-table-stage" id="cardsTable">
+            <!-- As 9 cartas são geradas dinamicamente via JS com a estampa sensual dos amantes ciganos -->
+        </section>
+
+        <!-- Painel Completo de Resultados e Síntese -->
+        <section class="results-container" id="resultsContainer">
+            
+            <!-- Resultados Individuais das 3 Cartas Escolhidas -->
+            <div class="cards-breakdown-list" id="cardsBreakdownList"></div>
+
+            <!-- Síntese Geral das Conexões em 200 Palavras -->
+            <div class="holistic-synthesis-box">
+                <div class="synthesis-header">
+                    <span>✨ LEITURA DAS CONEXÕES DA TRÍADE CIGANA</span>
+                </div>
+                <div class="synthesis-content" id="synthesisText">
+                    <!-- O resumo das conexões de aproximadamente 200 palavras será gerado aqui -->
+                </div>
+                <div class="synthesis-footer-badge">Sintonia das 3 Cartas Integrada</div>
+            </div>
+
+            <!-- Dezenas da Sorte -->
+            <div class="lucky-pair-box">
+                <div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Dezenas Sagradas da Sua Tríade:</div>
+                    <div style="font-size: 0.68rem; color: var(--gold-bright);">Soma numerológica dos arcanos ciganos</div>
+                </div>
+                <div class="lucky-pair-nums" id="luckyNumbersText">-- - -- - --</div>
+            </div>
+
+            <!-- Ações -->
+            <div class="action-group">
+                <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-bet-partner">
+                    Apostar estas Dezenas no Viva Sorte (R$ 0,99) 🍀
+                </a>
+                <button type="button" class="btn-reset-table" onclick="initDeck()">
+                    🔄 Embaralhar as 9 Cartas & Fazer Nova Tiragem
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Affiliate Viva Sorte Footer Card -->
+        <section class="affiliate-card">
+            <div class="affiliate-title">Concorra a Carro 0Km, Casas e PIX todo domingo!</div>
+            <div class="affiliate-desc">Títulos de capitalização oficiais autorizados a partir de apenas R$ 0,99 no Viva Sorte.</div>
+        </section>
+
+        <a href="../index.html" class="nav-back-link">
+            ← Voltar ao Portal de Jogos Esotéricos
+        </a>
+
+    </main>
+
+    <script>
+        // BANCO DOS ARCANOS DO BARALHO CIGANO TRADICIONAL LENORMAND
+        const LENORMAND_DECK = [
+            {
+                num: "01",
+                name: "O Cavaleiro",
+                icon: "🏇",
+                theme: "Movimento & Notícias Rápidas",
+                present: "O Cavaleiro no seu presente aponta que energias estagnadas começaram a se mover velozmente. Mensagens esperadas, propostas comerciais ou novidades financeiras chegam trazendo dinamismo e fôlego renovado.",
+                opportunity: "A oportunidade reside em agir sem hesitação; monte no cavalo da coragem e não deixe propostas vantajosas esfriarem nas mãos alheias.",
+                outcome: "Desfecho marcado por rapidez nas resoluções, entrega de resultados positivos e a vitória de quem teve a audácia de dar o primeiro galope."
+            },
+            {
+                num: "02",
+                name: "O Trevo",
+                icon: "🍀",
+                theme: "Sorte Inesperada & Superação",
+                present: "O Trevo sinaliza uma onda de alívio e sorte repentina. Pequenos incidentes ou preocupações que pareciam complexos se dissipam como névoa diante do sol.",
+                opportunity: "Aproveite as sincronicidades do dia a dia e confie nos pequenos sinais. O universo envia pistas claras para seus ganhos.",
+                outcome: "A sorte se manifesta de forma leve e acolhedora, abrindo caminhos para ganhos inesperados e celebrações no lar."
+            },
+            {
+                num: "03",
+                name: "O Navio",
+                icon: "⛵",
+                theme: "Expansão & Novos Horizontes",
+                present: "O Navio traz ventos de expansão e viagens prósperas. Sua mente está pronta para navegar em mares mais profundos e lucrativos do que o porto seguro onde você estava.",
+                opportunity: "Oportunidade de firmar parcerias com pessoas de fora ou explorar novos mercados e conhecimentos.",
+                outcome: "Colheita abundante no longo prazo, estabilidade conquistada através da ousadia de sonhar grande e cruzar novos mares."
+            },
+            {
+                num: "04",
+                name: "A Casa",
+                icon: "🏡",
+                theme: "Estrutura & Patrimônio Sólido",
+                present: "A Casa ancora sua jornada na estabilidade, na segurança familiar e nas bases sólidas. Seus recursos encontram proteção sob um teto abençoado.",
+                opportunity: "Invista no fortalecimento do seu patrimônio ou em melhorias no ambiente doméstico; sua casa é seu ímã de abundância.",
+                outcome: "Conquista de tranquilidade material, consolidação de bens e paz profunda para usufruir com aqueles que você ama."
+            },
+            {
+                num: "09",
+                name: "O Buquê",
+                icon: "💐",
+                theme: "Reconhecimento & Gratidão",
+                present: "O Buquê perfuma seu momento atual com presentes, gentilezas e reconhecimento sincero pelo seu talento e integridade de caráter.",
+                opportunity: "Aceite os elogios e as honrarias com o coração aberto; o merecimento é a chave que abre os cofres da prosperidade.",
+                outcome: "Celebração pública de conquistas, harmonia relacional e uma sensação indescritível de plenitude e recompensa divina."
+            },
+            {
+                num: "14",
+                name: "A Raposa",
+                icon: "🦊",
+                theme: "Estratégia & Cautela Sagrada",
+                present: "A Raposa pede sagacidade, silêncio e olhar atento. Nem todos ao seu redor merecem conhecer seus planos mais preciosos de enriquecimento.",
+                opportunity: "Planeje seus movimentos com inteligência estratégica; a astúcia nos negócios vale mais do que a força bruta.",
+                outcome: "Proteção contra armadilhas e a conquista dos seus objetivos graças à sua capacidade de contornar obstáculos com discrição."
+            },
+            {
+                num: "16",
+                name: "A Estrela",
+                icon: "⭐",
+                theme: "Brilho Pessoal & Proteção Divina",
+                present: "A Estrela ilumina seu destino com esperança lúcida e proteção astral superior. Seu brilho natural está em evidência absoluta.",
+                opportunity: "Confie cegamente na sua intuição e faça apostas ou tome decisões guiado pela fé; sua bússola cósmica está alinhada.",
+                outcome: "Sucesso triunfante, realização de desejos antigos e uma aura magnética que atrai prosperidade espontânea."
+            },
+            {
+                num: "24",
+                name: "O Coração",
+                icon: "💖",
+                theme: "Paixão & Alinhamento Emocional",
+                present: "O Coração pulsa trazendo paixão e verdade para seus empreendimentos. Quando você ama o que constrói, a riqueza material é consequência natural.",
+                opportunity: "Conecte-se com pessoas pelo coração; a empatia abrirá portas comerciais e pessoais que o dinheiro sozinho não compra.",
+                outcome: "Felicidade genuína, relacionamentos harmoniosos e a união definitiva entre realização financeira e paz na alma."
+            },
+            {
+                num: "25",
+                name: "O Anel",
+                icon: "💍",
+                theme: "Alianças & Pactos de Sucesso",
+                present: "O Anel simboliza uniões valiosas, contratos fechados e fidelidade recíproca. Uma associação importante ganha contornos definitivos.",
+                opportunity: "Formalize acordos e honre seus compromissos com precisão; sociedades prósperas elevarão seus rendimentos.",
+                outcome: "Aliança indestrutível de prosperidade, segurança contratual e benefícios compartilhados em alto nível."
+            },
+            {
+                num: "31",
+                name: "O Sol",
+                icon: "☀️",
+                theme: "Vitória Total & Prosperidade Suprema",
+                present: "O Sol é a luz máxima do Baralho Cigano! Ilumina qualquer escuridão, queima receios e anuncia a chegada triunfante do sucesso.",
+                opportunity: "Ouse brilhar sem modéstia; coloque seus talentos no centro do palco e receba a abundância que lhe pertence por direito.",
+                outcome: "Vitória absoluta, calor humano, saúde transbordante e multiplicação expressiva dos seus ganhos materiais."
+            },
+            {
+                num: "33",
+                name: "A Chave",
+                icon: "🔑",
+                theme: "Solução Definitiva & Destino Aberto",
+                present: "A Chave revela que você já tem o poder de abrir a porta que parecia intransponível. A resposta que você procurava está em suas mãos.",
+                opportunity: "Tome a decisão que você vinha adiando; destranque os caminhos com determinação consciente.",
+                outcome: "Acesso a novos níveis de prosperidade, liberdade financeira e soluções definitivas para pendências materiais."
+            },
+            {
+                num: "34",
+                name: "Os Peixes",
+                icon: "🐟",
+                theme: "Dinheiro Farto & Multiplicação",
+                present: "Os Peixes nadam no rio da abundância infinita. Simbolizam fluxo monetário acelerado, vendas em alta e multiplicação de moedas.",
+                opportunity: "Movimente suas finanças, invista com sabedoria e participe de sorteios; a correnteza do ouro corre ao seu favor.",
+                outcome: "Fartura palpável no bolso, lucro líquido generoso e recursos de sobra para desfrutar da beleza da vida."
+            }
+        ];
+
+        // ARTE VETORIAL COMPACTA E INTENSA DO VERSO: O BEIJO SENSUAL DOS AMANTES CIGANOS
+        const GYPSY_KISS_SVG = `
+            <svg class="gypsy-art-svg" viewBox="0 0 100 145" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#2a0845" />
+                        <stop offset="50%" stop-color="#4d0f62" />
+                        <stop offset="100%" stop-color="#19042b" />
+                    </linearGradient>
+                    <linearGradient id="goldGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffe679" />
+                        <stop offset="100%" stop-color="#c99700" />
+                    </linearGradient>
+                </defs>
+                <rect width="100" height="145" rx="8" fill="url(#skyGrad)" stroke="#ffd700" stroke-width="1.8"/>
+                <rect x="4" y="4" width="92" height="137" rx="6" fill="none" stroke="#ffd700" stroke-width="0.8" stroke-dasharray="2,2"/>
+                
+                <!-- Lua Dourada & Estrelas Místicas -->
+                <path d="M 50,14 A 12,12 0 1,0 60,34 A 9,9 0 0,1 50,14 Z" fill="#ffe066" opacity="0.9"/>
+                <circle cx="20" cy="18" r="1.2" fill="#fff" opacity="0.8"/>
+                <circle cx="80" cy="20" r="1.5" fill="#fff" opacity="0.8"/>
+                <circle cx="28" cy="38" r="0.9" fill="#ffe066" opacity="0.7"/>
+                <circle cx="72" cy="36" r="1" fill="#ffe066" opacity="0.7"/>
+
+                <!-- Silhuetas Românticas do Cigano e da Cigana em Beijo Sensual -->
+                <!-- Cigano (Esquerda): Cabelos com Bandana e Brinco de Argola -->
+                <path d="M 32,48 Q 42,42 46,55 Q 49,60 50,65 Q 46,67 44,72 Q 40,82 32,88 Q 24,84 22,70 Q 22,56 32,48 Z" fill="#140220" />
+                <path d="M 30,50 Q 38,44 44,52" stroke="#d4af37" stroke-width="2.5" fill="none" /> <!-- Lenço Cigano -->
+                <circle cx="33" cy="65" r="2.8" stroke="#ffd700" stroke-width="1.2" fill="none" /> <!-- Argola Cigano -->
+
+                <!-- Cigana (Direita): Cabelos Longos Ondulados, Rosa no Cabelo e Argola -->
+                <path d="M 68,48 Q 58,42 54,55 Q 51,60 50,65 Q 54,67 56,72 Q 60,85 70,88 Q 78,82 78,65 Q 78,54 68,48 Z" fill="#180426" />
+                <circle cx="67" cy="65" r="3.2" stroke="#ffd700" stroke-width="1.2" fill="none" /> <!-- Argola Cigana -->
+                <path d="M 72,50 Q 75,46 78,52 Q 74,56 72,50 Z" fill="#e60039" /> <!-- Rosa Rubra no cabelo -->
+
+                <!-- Os Lábios se Tocando (Beijo Central Apaixonado) -->
+                <path d="M 48,64 Q 50,63 52,64 Q 50,66 48,64 Z" fill="#e60039" />
+
+                <!-- Rosa Rubra Sensual na Base & Arabescos Ciganos Dourados -->
+                <path d="M 50,116 C 44,110 40,116 46,124 C 48,126 50,130 50,130 C 50,130 52,126 54,124 C 60,116 56,110 50,116 Z" fill="#d90429" />
+                <circle cx="50" cy="118" r="4.5" fill="#a00020" />
+                <path d="M 50,102 Q 44,108 50,114 Q 56,108 50,102 Z" fill="#ff4d6d" opacity="0.8"/>
+                <!-- Raminhos de Ouro -->
+                <path d="M 32,125 Q 42,122 47,126" stroke="#ffd700" stroke-width="1.2" fill="none"/>
+                <path d="M 68,125 Q 58,122 53,126" stroke="#ffd700" stroke-width="1.2" fill="none"/>
+                <circle cx="50" cy="98" r="1.5" fill="#ffd700"/>
+            </svg>
+        `;
+
+        let soundEnabled = true;
+        let tableCards = [];
+        let chosenIndices = [];
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function playCardFlipSound() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const bufferSize = ctx.sampleRate * 0.14;
+                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+                }
+
+                const noise = ctx.createBufferSource();
+                noise.buffer = noiseBuffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(2100, now);
+                filter.Q.setValueAtTime(2.2, now);
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.6, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start(now);
+            } catch (e) {}
+        }
+
+        function playVictoryChime() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const t = ctx.currentTime + (idx * 0.08);
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, t);
+                    g.gain.setValueAtTime(0.25, t);
+                    g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.6);
+                });
+            } catch (e) {}
+        }
+
+        // INICIALIZA A MESA COM 9 CARTAS EMBARALHADAS
+        function initDeck() {
+            chosenIndices = [];
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.getElementById('guidanceTitle').innerText = "🔮 Escolha 3 cartas na mesa com sua intuição";
+            document.getElementById('guidanceStatus').innerHTML = "Toque na 1ª carta para revelar: <strong>O Momento Atual</strong> (0 de 3 escolhidas)";
+
+            // Sorteia 9 cartas únicas do baralho completo
+            const shuffled = [...LENORMAND_DECK].sort(() => 0.5 - Math.random());
+            tableCards = shuffled.slice(0, 9);
+
+            const tableEl = document.getElementById('cardsTable');
+            tableEl.innerHTML = '';
+
+            for (let i = 0; i < 9; i++) {
+                const cardWrap = document.createElement('div');
+                cardWrap.className = 'gypsy-card-wrap';
+                cardWrap.id = `cardSlot-${i}`;
+                cardWrap.onclick = () => selectCard(i);
+
+                // Verso
+                const backFace = document.createElement('div');
+                backFace.className = 'card-face card-face-back';
+                backFace.innerHTML = GYPSY_KISS_SVG;
+
+                // Frente
+                const frontFace = document.createElement('div');
+                frontFace.className = 'card-face card-face-front';
+                frontFace.id = `frontFace-${i}`;
+
+                cardWrap.appendChild(backFace);
+                cardWrap.appendChild(frontFace);
+                tableEl.appendChild(cardWrap);
+            }
+        }
+
+        // O CONSULENTE TOCA NA CARTA QUE ESCOLHER
+        function selectCard(index) {
+            if (chosenIndices.includes(index) || chosenIndices.length >= 3) return;
+
+            playCardFlipSound();
+            chosenIndices.push(index);
+            const cardData = tableCards[index];
+            const pickOrder = chosenIndices.length; // 1, 2 ou 3
+
+            let posTitle = "";
+            if (pickOrder === 1) posTitle = "1ª: Momento Atual";
+            else if (pickOrder === 2) posTitle = "2ª: Oportunidade Oculta";
+            else if (pickOrder === 3) posTitle = "3ª: Desfecho & Destino";
+
+            // Preenche a frente da carta clicada
+            const frontFace = document.getElementById(`frontFace-${index}`);
+            frontFace.innerHTML = `
+                <span class="card-order-tag">${posTitle}</span>
+                <div class="card-symbol">${cardData.icon}</div>
+                <div class="card-info-bottom">
+                    <span class="card-number-label">Arcano ${cardData.num}</span>
+                    <span class="card-name-title">${cardData.name}</span>
+                </div>
+            `;
+
+            // Anima virando a carta
+            const cardWrap = document.getElementById(`cardSlot-${index}`);
+            cardWrap.classList.add('chosen');
+
+            // Atualiza status do consulente
+            if (chosenIndices.length === 1) {
+                document.getElementById('guidanceStatus').innerHTML = "Toque na 2ª carta para revelar: <strong>A Oportunidade Oculta</strong> (1 de 3 escolhidas)";
+            } else if (chosenIndices.length === 2) {
+                document.getElementById('guidanceStatus').innerHTML = "Toque na 3ª carta para revelar: <strong>O Desfecho & Conselho de Prosperidade</strong> (2 de 3 escolhidas)";
+            } else if (chosenIndices.length === 3) {
+                document.getElementById('guidanceTitle').innerText = "✨ Tríade Sagrada Revelada com Sucesso!";
+                document.getElementById('guidanceStatus').innerText = "Confira abaixo a interpretação detalhada e a síntese completa das conexões.";
+
+                // Desativa as 6 cartas restantes para focar nas 3 escolhidas
+                for (let i = 0; i < 9; i++) {
+                    if (!chosenIndices.includes(i)) {
+                        document.getElementById(`cardSlot-${i}`).classList.add('disabled');
+                    }
+                }
+
+                // Revela painel completo
+                setTimeout(finalizeReading, 700);
+            }
+        }
+
+        // MONTA O RESULTADO INDIVIDUAL E A SÍNTESE EM 200 PALAVRAS
+        function finalizeReading() {
+            playVictoryChime();
+
+            const c1 = tableCards[chosenIndices[0]];
+            const c2 = tableCards[chosenIndices[1]];
+            const c3 = tableCards[chosenIndices[2]];
+
+            // 1. Monta os 3 blocos individuais
+            const breakdownEl = document.getElementById('cardsBreakdownList');
+            breakdownEl.innerHTML = `
+                <div class="single-card-result">
+                    <div class="result-card-header">
+                        <span class="result-card-pos">1ª Carta • O Momento Atual</span>
+                        <span class="result-card-name">${c1.icon} ${c1.name} (Nº ${c1.num})</span>
+                    </div>
+                    <div class="result-card-text">${c1.present}</div>
+                </div>
+
+                <div class="single-card-result">
+                    <div class="result-card-header">
+                        <span class="result-card-pos">2ª Carta • A Oportunidade Oculta</span>
+                        <span class="result-card-name">${c2.icon} ${c2.name} (Nº ${c2.num})</span>
+                    </div>
+                    <div class="result-card-text">${c2.opportunity}</div>
+                </div>
+
+                <div class="single-card-result">
+                    <div class="result-card-header">
+                        <span class="result-card-pos">3ª Carta • Desfecho & Conselho de Prosperidade</span>
+                        <span class="result-card-name">${c3.icon} ${c3.name} (Nº ${c3.num})</span>
+                    </div>
+                    <div class="result-card-text">${c3.outcome}</div>
+                </div>
+            `;
+
+            // 2. GERAÇÃO DA SÍNTESE INTEGRADA DAS CONEXÕES EM ~200 PALAVRAS
+            const synthesisNarrative = generateHolisticSynthesis(c1, c2, c3);
+            document.getElementById('synthesisText').innerHTML = synthesisNarrative;
+
+            // 3. Dezenas da Sorte
+            document.getElementById('luckyNumbersText').innerText = `${c1.num} - ${c2.num} - ${c3.num}`;
+
+            // Exibe e rola suavemente para os resultados
+            const resultsContainer = document.getElementById('resultsContainer');
+            resultsContainer.style.display = 'flex';
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ENGENHARIA DA LEITURA DAS CONEXÕES EM 200 PALAVRAS
+        function generateHolisticSynthesis(c1, c2, c3) {
+            return `
+                Ao contemplar a tapeçaria energética tecida pela sua intuição nesta tiragem, revela-se um movimento harmônico e poderoso entre passado recente, ação presente e destino próspero. A abertura da sua tríade através de <strong>${c1.name} (Arcano ${c1.num})</strong> sinaliza que sua jornada atual está profundamente ancorada na necessidade de ${c1.theme.toLowerCase()}. Esta primeira lâmina demonstra que os alicerces já foram plantados e que sua alma não aceita mais a estagnação; há uma forte predisposição para o crescimento material e o alinhamento pessoal.<br><br>
+                Em seguida, a ponte que conecta suas intenções à realização concreta manifesta-se através de <strong>${c2.name} (Arcano ${c2.num})</strong>, revelando a oportunidade oculta que você deve abraçar. Este arcano intermediário atua como a chave de ouro que destrava os nós do caminho, ensinando que seu avanço financeiro depende diretamente de integrar a energia de ${c2.theme.toLowerCase()} nas suas escolhas diárias. É neste ponto que a sabedoria cigana adverte: não tema mudar rotas ou aprofundar alianças honestas, pois as forças invisíveis conspiram para coroar quem age com prudência e discernimento.<br><br>
+                Por fim, todo esse fluxo deságua triunfalmente no desfecho selado por <strong>${c3.name} (Arcano ${c3.num})</strong>, prometendo colheita farta de ${c3.theme.toLowerCase()}. A união destas três cartas evidencia que aquilo que começou como um anseio sincero está prestes a se consolidar como vitória material tangível. Confie na sua intuição, honre suas dezenas astrais e caminhe com a certeza inabalável de que as portas da abundância estão escancaradas para a sua vida.
+            `.trim();
+        }
+
+        // Inicia a mesa ao carregar a página
+        window.addEventListener('DOMContentLoaded', initDeck);
+    </script>
+</body>
+</html>

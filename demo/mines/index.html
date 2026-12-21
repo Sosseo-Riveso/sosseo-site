@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Mines Premium - Jogo Recreativo Grátis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0612;
+            --card-bg: #140e24;
+            --panel-bg: #1c1432;
+            --primary: #8a2be2;
+            --primary-light: #a855f7;
+            --accent-gold: #ffd700;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --tile-bg: #22183d;
+            --tile-hover: #2e2152;
+            --text-main: #ffffff;
+            --text-muted: #9f95b5;
+            --border-glow: rgba(138, 43, 226, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.25) 0%, transparent 60%),
+                radial-gradient(circle at 10% 100%, rgba(0, 255, 136, 0.08) 0%, transparent 40%);
+            overflow-x: hidden;
+        }
+
+        /* Top Notification Bar */
+        .top-banner {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(138, 43, 226, 0.2));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .top-banner span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Game Container */
+        .game-wrapper {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(138, 43, 226, 0.2);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Header / Wallet */
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 40%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-tag {
+            font-size: 0.65rem;
+            color: var(--accent-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .balance-badge {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            padding: 6px 14px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .balance-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .balance-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Sound Control */
+        .sound-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .sound-btn:hover {
+            color: #fff;
+        }
+
+        /* Multiplier Status Bar */
+        .status-tracker {
+            background: var(--panel-bg);
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .tracker-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tracker-lbl {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .tracker-val {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .tracker-val.highlight {
+            color: var(--accent-green);
+            font-size: 1.15rem;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+
+        /* The 5x5 Mines Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            background: #0f091c;
+            padding: 10px;
+            border-radius: 18px;
+            border: 1px solid rgba(138, 43, 226, 0.25);
+            aspect-ratio: 1 / 1;
+        }
+
+        .tile {
+            background: var(--tile-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tile:hover:not(.disabled):not(.revealed) {
+            background: var(--tile-hover);
+            transform: translateY(-2px);
+            border-color: var(--primary-light);
+        }
+
+        .tile:active:not(.disabled):not(.revealed) {
+            transform: translateY(1px);
+        }
+
+        .tile.disabled {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .tile.gem {
+            background: radial-gradient(circle, #0e3d2a 0%, #082418 100%) !important;
+            border: 1.5px solid var(--accent-green) !important;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4), inset 0 0 10px rgba(0, 255, 136, 0.3);
+            animation: popGem 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .tile.bomb {
+            background: radial-gradient(circle, #4d0d1f 0%, #29040e 100%) !important;
+            border: 1.5px solid var(--accent-red) !important;
+            box-shadow: 0 0 25px rgba(255, 51, 102, 0.6), inset 0 0 12px rgba(255, 51, 102, 0.4);
+            animation: explodeBomb 0.4s ease forwards;
+        }
+
+        .tile.revealed-unpicked {
+            opacity: 0.35;
+            background: #17102b;
+            cursor: default;
+        }
+
+        .tile-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+            display: none;
+        }
+
+        .tile.gem .tile-icon, .tile.bomb .tile-icon, .tile.revealed-unpicked .tile-icon {
+            display: block;
+        }
+
+        @keyframes popGem {
+            0% { transform: scale(0.4) rotate(-15deg); opacity: 0; }
+            70% { transform: scale(1.15) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes explodeBomb {
+            0% { transform: scale(0.6); }
+            50% { transform: scale(1.25); filter: brightness(1.5); }
+            100% { transform: scale(1); }
+        }
+
+        /* Controls Panel */
+        .controls-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--panel-bg);
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .controls-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .control-group label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .select-input, .number-input {
+            background: #0f091c;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            outline: none;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+
+        .select-input:focus, .number-input:focus {
+            border-color: var(--primary-light);
+        }
+
+        .quick-bet-btns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 4px;
+        }
+
+        .btn-quick {
+            background: #140d28;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-muted);
+            border-radius: 6px;
+            padding: 4px 0;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-quick:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary-light);
+        }
+
+        /* Action Buttons */
+        .btn-main {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, var(--primary) 0%, #6815b8 100%);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(138, 43, 226, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.7);
+        }
+
+        .btn-cashout {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #00b359 100%);
+            color: #002b13;
+            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.5), inset 0 1px 0 rgba(255,255,255,0.5);
+            animation: pulseCashout 1.2s infinite;
+        }
+
+        @keyframes pulseCashout {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(0, 255, 136, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 0 30px rgba(0, 255, 136, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(0, 255, 136, 0.4); }
+        }
+
+        /* Affiliate Footer Card */
+        .affiliate-card {
+            margin-top: 14px;
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(30, 20, 50, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .affiliate-badge {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .affiliate-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .affiliate-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        .btn-affiliate-cta {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6a800 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-affiliate-cta:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 4, 15, 0.88);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-gold);
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9), 0 0 35px rgba(255, 215, 0, 0.25);
+            animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 3.2rem;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .modal-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .modal-stat {
+            background: #0d081a;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 8px 16px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .stat-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-lbl {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .stat-num {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--accent-green);
+        }
+
+        .btn-modal-close {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .btn-modal-close:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Faixa Superior de Parceria -->
+    <div class="top-banner">
+        <span>🍀 Teste sua sorte sem gastar nada!</span>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte Oficial</a>
+    </div>
+
+    <!-- Container Principal do Jogo -->
+    <div class="game-wrapper">
+        
+        <!-- Cabeçalho e Saldo Virtual -->
+        <div class="header-bar">
+            <div class="logo-box">
+                <div class="game-title">
+                    💎 MINES <span style="font-size: 0.9rem; color: var(--accent-gold);">PREMIUM</span>
+                </div>
+                <div class="game-tag">100% Gratuito & Recreativo</div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+                <div class="balance-badge">
+                    <span class="balance-label">Fichas Grátis</span>
+                    <span class="balance-val" id="balanceDisplay">💰 1.000</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel de Multiplicador e Status -->
+        <div class="status-tracker">
+            <div class="tracker-item">
+                <span class="tracker-lbl">Multiplicador Atual</span>
+                <span class="tracker-val highlight" id="currentMultDisplay">1.00x</span>
+            </div>
+            <div class="tracker-item" style="text-align: center;">
+                <span class="tracker-lbl">Diamantes Restantes</span>
+                <span class="tracker-val" id="gemsLeftDisplay">22</span>
+            </div>
+            <div class="tracker-item" style="text-align: right;">
+                <span class="tracker-lbl">Prêmio Virtual</span>
+                <span class="tracker-val highlight" id="currentWinDisplay">0</span>
+            </div>
+        </div>
+
+        <!-- Tabuleiro 5x5 -->
+        <div class="grid-container" id="grid">
+            <!-- 25 células geradas via JavaScript -->
+        </div>
+
+        <!-- Painel de Controle de Apostas Virtuais -->
+        <div class="controls-box" id="controlsBox">
+            <div class="controls-row">
+                <div class="control-group">
+                    <label for="betAmount">Fichas na Rodada</label>
+                    <input type="number" id="betAmount" class="number-input" value="50" min="10" step="10">
+                    <div class="quick-bet-btns">
+                        <button class="btn-quick" onclick="setQuickBet(25)">25</button>
+                        <button class="btn-quick" onclick="setQuickBet(50)">50</button>
+                        <button class="btn-quick" onclick="setQuickBet(100)">100</button>
+                        <button class="btn-quick" onclick="setQuickBet('max')">MAX</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="mineCount">Quantidade de Minas</label>
+                    <select id="mineCount" class="select-input">
+                        <option value="1">1 Mina (Fácil)</option>
+                        <option value="3" selected>3 Minas (Padrão)</option>
+                        <option value="5">5 Minas (Médio)</option>
+                        <option value="10">10 Minas (Difícil)</option>
+                        <option value="15">15 Minas (Extremo)</option>
+                        <option value="20">20 Minas (Insano)</option>
+                    </select>
+                    <div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 4px;">
+                        Mais minas = Maior multiplicador
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão Principal de Ação -->
+            <button class="btn-main btn-start" id="actionBtn" onclick="handleActionButton()">
+                Começar Rodada 🚀
+            </button>
+        </div>
+
+        <!-- Cartão Nativo do Viva Sorte (Funil de Afiliado) -->
+        <div class="affiliate-card">
+            <div class="affiliate-badge">🍀 Parceria Especial Viva Sorte</div>
+            <div class="affiliate-title">Quer testar sua sorte em prêmios de verdade?</div>
+            <div class="affiliate-sub">Concorra a carros, motos e PIX todo domingo com títulos a partir de apenas R$ 0,99!</div>
+            <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-affiliate-cta">
+                Garantir Meu Título por R$ 0,99 👉
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Modal de Vitória com CTA Viva Sorte -->
+    <div class="modal-overlay" id="winModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <div class="modal-title">LUCRO SENSACIONAL!</div>
+            <div class="modal-desc">Você mostrou que tem faro de sorte e multiplicou suas fichas virtuais!</div>
+            
+            <div class="modal-stat">
+                <div class="stat-col">
+                    <span class="stat-lbl">Multiplicador</span>
+                    <span class="stat-num" id="modalMult">0.00x</span>
+                </div>
+                <div class="stat-col">
+                    <span class="stat-lbl">Ganho Virtual</span>
+                    <span class="stat-num" id="modalWin">+0 Moedas</span>
+                </div>
+            </div>
+
+            <p style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 600;">
+                🔥 Se fosse no Viva Sorte, esse palpite certeiro poderia valer um Carro Zero ou PIX na sua conta!
+            </p>
+
+            <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-affiliate-cta" style="width: 100%; justify-content: center;">
+                Apostar na Sorte Real (R$ 0,99) 🍀
+            </a>
+
+            <button class="btn-modal-close" onclick="closeModal('winModal')">Voltar ao Jogo Grátis</button>
+        </div>
+    </div>
+
+    <!-- Modal de Recarga Gratuita quando Zerar -->
+    <div class="modal-overlay" id="refillModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎁</div>
+            <div class="modal-title">Fichas Esgotadas?</div>
+            <div class="modal-desc">Sem problemas! Aqui a diversão é 100% gratuita. Recarregue seu saldo agora mesmo.</div>
+            
+            <button class="btn-main btn-start" onclick="refillBalance()" style="font-size: 0.95rem;">
+                Recarregar +1.000 Fichas Grátis 🔄
+            </button>
+
+            <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-affiliate-cta" style="width: 100%; justify-content: center; margin-top: 4px;">
+                Conhecer o Viva Sorte Oficial 🍀
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURAÇÕES DO JOGO
+        const VIVASORTE_AFFILIATE_URL = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+        const TOTAL_TILES = 25;
+        
+        let virtualBalance = 1000;
+        let isGameActive = false;
+        let currentBet = 50;
+        let totalMines = 3;
+        let minePositions = new Set();
+        let pickedTilesCount = 0;
+        let currentMultiplier = 1.0;
+        let soundEnabled = true;
+
+        // WEB AUDIO API - SINTETIZADOR EMBUTIDO (Zero arquivos externos para não falhar!)
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                if (type === 'click') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(450, now);
+                    osc.frequency.exponentialRampToValueAtTime(700, now + 0.05);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.05);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } 
+                else if (type === 'gem') {
+                    const freqs = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    const step = Math.min(pickedTilesCount - 1, 3);
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freqs[step] || 880, now);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.36);
+                } 
+                else if (type === 'bomb') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140, now);
+                    osc.frequency.exponentialRampToValueAtTime(30, now + 0.4);
+                    gain.gain.setValueAtTime(0.5, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.4);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.42);
+                } 
+                else if (type === 'cashout') {
+                    [0, 0.08, 0.16, 0.24].forEach((delay, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(600 + (idx * 150), now + delay);
+                        gain.gain.setValueAtTime(0.25, now + delay);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + delay + 0.15);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + delay);
+                        osc.stop(now + delay + 0.16);
+                    });
+                }
+            } catch (e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // INICIALIZAÇÃO DO TABULEIRO
+        function initGrid() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            for (let i = 0; i < TOTAL_TILES; i++) {
+                const tile = document.createElement('div');
+                tile.className = 'tile disabled';
+                tile.dataset.index = i;
+                tile.innerHTML = `<span class="tile-icon"></span>`;
+                tile.addEventListener('click', () => onTileClick(i));
+                grid.appendChild(tile);
+            }
+        }
+
+        // MATEMÁTICA REAL DAS PROBABILIDADES DO MINES (RTP de 97%)
+        function calculateMultiplier(mines, diamondsPicked) {
+            if (diamondsPicked === 0) return 1.0;
+            let mult = 0.97;
+            const diamonds = TOTAL_TILES - mines;
+            for (let i = 0; i < diamondsPicked; i++) {
+                mult *= (TOTAL_TILES - i) / (diamonds - i);
+            }
+            return Math.max(1.01, parseFloat(mult.toFixed(2)));
+        }
+
+        // CONTROLE DE APOSTAS RÁPIDAS
+        function setQuickBet(val) {
+            if (isGameActive) return;
+            const input = document.getElementById('betAmount');
+            if (val === 'max') {
+                input.value = virtualBalance;
+            } else {
+                input.value = Math.min(val, virtualBalance);
+            }
+            playSound('click');
+        }
+
+        // BOTÃO PRINCIPAL (INICIAR OU SACAR)
+        function handleActionButton() {
+            if (!isGameActive) {
+                startGame();
+            } else {
+                cashout();
+            }
+        }
+
+        // INÍCIO DE UMA RODADA
+        function startGame() {
+            const betInput = document.getElementById('betAmount');
+            currentBet = parseInt(betInput.value) || 10;
+            totalMines = parseInt(document.getElementById('mineCount').value);
+
+            if (currentBet > virtualBalance) {
+                alert("Saldo virtual insuficiente! Ajuste o valor ou recarregue.");
+                return;
+            }
+
+            if (currentBet < 10) {
+                alert("O valor mínimo é 10 fichas!");
+                return;
+            }
+
+            // Deduz o saldo virtual
+            virtualBalance -= currentBet;
+            updateBalance();
+
+            // Sorteia as minas aleatoriamente
+            minePositions.clear();
+            while (minePositions.size < totalMines) {
+                const randomPos = Math.floor(Math.random() * TOTAL_TILES);
+                minePositions.add(randomPos);
+            }
+
+            // Prepara estado
+            isGameActive = true;
+            pickedTilesCount = 0;
+            currentMultiplier = 1.0;
+
+            // Bloqueia campos de configuração
+            document.getElementById('betAmount').disabled = true;
+            document.getElementById('mineCount').disabled = true;
+
+            // Atualiza Botão para Modo de Espera / Retirada
+            const actionBtn = document.getElementById('actionBtn');
+            actionBtn.className = 'btn-main btn-cashout';
+            actionBtn.innerHTML = `Escolha uma peça 👆`;
+            actionBtn.disabled = true;
+
+            // Habilita as células do tabuleiro
+            const tiles = document.querySelectorAll('.tile');
+            tiles.forEach(tile => {
+                tile.className = 'tile';
+                tile.innerHTML = `<span class="tile-icon"></span>`;
+            });
+
+            updateTracker();
+            playSound('click');
+        }
+
+        // CLIQUE EM UMA CÉLULA
+        function onTileClick(index) {
+            if (!isGameActive) return;
+
+            const tile = document.querySelector(`.tile[data-index="${index}"]`);
+            if (tile.classList.contains('revealed') || tile.classList.contains('gem') || tile.classList.contains('bomb')) {
+                return;
+            }
+
+            // BATEU NA MINA!
+            if (minePositions.has(index)) {
+                handleGameOver(index);
+                return;
+            }
+
+            // ACHOU DIAMANTE!
+            pickedTilesCount++;
+            tile.classList.add('gem', 'revealed');
+            tile.querySelector('.tile-icon').innerText = '💎';
+            playSound('gem');
+
+            currentMultiplier = calculateMultiplier(totalMines, pickedTilesCount);
+            updateTracker();
+
+            // Atualiza Botão de Sacar
+            const actionBtn = document.getElementById('actionBtn');
+            const potentialWin = Math.floor(currentBet * currentMultiplier);
+            actionBtn.disabled = false;
+            actionBtn.innerHTML = `Sacar ${potentialWin} Fichas (${currentMultiplier}x) 💰`;
+
+            // Se achou todos os diamantes disponíveis
+            if (pickedTilesCount === (TOTAL_TILES - totalMines)) {
+                cashout();
+            }
+        }
+
+        // SAQUE / CASHOUT COM SUCESSO
+        function cashout() {
+            if (!isGameActive || pickedTilesCount === 0) return;
+
+            const winAmount = Math.floor(currentBet * currentMultiplier);
+            virtualBalance += winAmount;
+            updateBalance();
+            playSound('cashout');
+
+            revealRemaining(true);
+            endGame();
+
+            // Abre Modal de Sucesso se o multiplicador for bom (ou a cada saque)
+            document.getElementById('modalMult').innerText = `${currentMultiplier}x`;
+            document.getElementById('modalWin').innerText = `+${winAmount} Fichas`;
+            openModal('winModal');
+        }
+
+        // EXPLOSÃO DE MINA (GAME OVER)
+        function handleGameOver(explodedIndex) {
+            playSound('bomb');
+            const explodedTile = document.querySelector(`.tile[data-index="${explodedIndex}"]`);
+            explodedTile.classList.add('bomb', 'revealed');
+            explodedTile.querySelector('.tile-icon').innerText = '💣';
+
+            revealRemaining(false);
+            endGame();
+
+            // Verifica se o saldo zerou para oferecer recarga
+            if (virtualBalance <= 0) {
+                setTimeout(() => {
+                    openModal('refillModal');
+                }, 1200);
+            }
+        }
+
+        // REVELA O RESTO DO CAMPO AO FIM DA RODADA
+        function revealRemaining(won) {
+            const tiles = document.querySelectorAll('.tile');
+            tiles.forEach(tile => {
+                const idx = parseInt(tile.dataset.index);
+                if (!tile.classList.contains('revealed')) {
+                    tile.classList.add('revealed-unpicked');
+                    if (minePositions.has(idx)) {
+                        tile.querySelector('.tile-icon').innerText = '💣';
+                    } else {
+                        tile.querySelector('.tile-icon').innerText = '💎';
+                    }
+                }
+            });
+        }
+
+        // FINALIZA RODADA
+        function endGame() {
+            isGameActive = false;
+            document.getElementById('betAmount').disabled = false;
+            document.getElementById('mineCount').disabled = false;
+
+            const actionBtn = document.getElementById('actionBtn');
+            actionBtn.disabled = false;
+            actionBtn.className = 'btn-main btn-start';
+            actionBtn.innerHTML = `Jogar Novamente 🚀`;
+        }
+
+        // ATUALIZAÇÕES VISUAIS
+        function updateBalance() {
+            document.getElementById('balanceDisplay').innerText = `💰 ${virtualBalance.toLocaleString('pt-BR')}`;
+        }
+
+        function updateTracker() {
+            const potentialWin = Math.floor(currentBet * currentMultiplier);
+            document.getElementById('currentMultDisplay').innerText = `${currentMultiplier.toFixed(2)}x`;
+            document.getElementById('gemsLeftDisplay').innerText = (TOTAL_TILES - totalMines) - pickedTilesCount;
+            document.getElementById('currentWinDisplay').innerText = potentialWin.toLocaleString('pt-BR');
+        }
+
+        // RECARGA DE FICHAS GRATUITAS
+        function refillBalance() {
+            virtualBalance = 1000;
+            updateBalance();
+            closeModal('refillModal');
+            playSound('cashout');
+        }
+
+        // MODAIS
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // INICIALIZA AO CARREGAR
+        window.addEventListener('DOMContentLoaded', () => {
+            initGrid();
+            updateBalance();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Bola de Cristal Cósmica - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090414;
+            --card-bg: #140a26;
+            --panel-bg: #1c0e35;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #aba0bf;
+            --border-glow: rgba(255, 215, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        h1, h2, h3, h4, .mystic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14px 10px 30px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.3) 0%, transparent 65%),
+                radial-gradient(circle at 85% 90%, rgba(255, 215, 0, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 70%, rgba(0, 255, 136, 0.06) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Banner Viva Sorte */
+        .top-banner {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.12), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 9px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Altar Principal */
+        .altar-wrapper {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(155deg, #190c33 0%, #0d061c 100%);
+            border-radius: 26px;
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(138, 43, 226, 0.2);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 35%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-tag {
+            font-size: 0.68rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+        }
+
+        /* Orientação */
+        .oracle-guidance {
+            width: 100%;
+            background: rgba(138, 43, 226, 0.12);
+            border-left: 3px solid var(--accent-gold);
+            padding: 8px 12px;
+            border-radius: 6px 12px 12px 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        /* Botão Principal de Canalização no Topo */
+        .btn-consult-crystal {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6a800 100%);
+            color: #000;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 16px;
+            font-size: 0.98rem;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-consult-crystal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Palco da Bola de Cristal 3D */
+        .crystal-stage {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            margin: 4px 0;
+        }
+
+        .crystal-base {
+            position: absolute;
+            bottom: 12px;
+            width: 140px;
+            height: 38px;
+            background: linear-gradient(180deg, #443016 0%, #1a1205 100%);
+            border-radius: 50%;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9), 0 0 15px rgba(255, 215, 0, 0.3);
+            z-index: 1;
+        }
+
+        .crystal-pedestal-claws {
+            position: absolute;
+            bottom: 30px;
+            width: 120px;
+            height: 22px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .claw {
+            width: 14px;
+            height: 22px;
+            background: linear-gradient(180deg, var(--accent-gold) 0%, #8c6500 100%);
+            border-radius: 6px 6px 0 0;
+        }
+
+        /* Esfera de Cristal */
+        .crystal-orb {
+            position: relative;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8) 0%, rgba(186, 104, 255, 0.4) 25%, rgba(68, 14, 128, 0.6) 55%, rgba(13, 3, 28, 0.95) 85%);
+            box-shadow: 
+                inset -10px -10px 35px rgba(0, 0, 0, 0.9),
+                inset 10px 10px 25px rgba(255, 255, 255, 0.5),
+                0 0 40px rgba(138, 43, 226, 0.5),
+                0 0 70px rgba(255, 215, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 3;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .crystal-orb.charging {
+            animation: orbCharge 1.5s ease-in-out infinite alternate;
+            box-shadow: 
+                inset 0 0 45px rgba(255, 255, 255, 0.8),
+                0 0 60px rgba(138, 43, 226, 0.9),
+                0 0 90px rgba(0, 255, 136, 0.5);
+        }
+
+        @keyframes orbCharge {
+            0% { transform: scale(0.98); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* Névoa e Plasma Interno */
+        .orb-smoke {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.7) 0%, rgba(0, 255, 136, 0.3) 40%, transparent 70%);
+            filter: blur(12px);
+            animation: rotateSmoke 8s linear infinite;
+        }
+
+        @keyframes rotateSmoke {
+            0% { transform: rotate(0deg) scale(0.9); }
+            50% { transform: rotate(180deg) scale(1.15); }
+            100% { transform: rotate(360deg) scale(0.9); }
+        }
+
+        .orb-glare {
+            position: absolute;
+            top: 18px;
+            left: 28px;
+            width: 45px;
+            height: 25px;
+            background: radial-gradient(ellipse, rgba(255, 255, 255, 0.85) 0%, transparent 80%);
+            border-radius: 50%;
+            transform: rotate(-35deg);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Texto / Resposta no Centro da Esfera */
+        .orb-verdict-overlay {
+            position: absolute;
+            width: 85%;
+            text-align: center;
+            z-index: 6;
+            color: #fff;
+            padding: 10px;
+            opacity: 0;
+            transform: scale(0.4);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .orb-verdict-overlay.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .orb-icon {
+            font-size: 2.2rem;
+            margin-bottom: 2px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        }
+
+        .orb-main-word {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.9), 0 2px 4px rgba(0,0,0,0.8);
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+        }
+
+        /* Painel Detalhado do Oráculo */
+        .verdict-detail-card {
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1.5px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 16px;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .verdict-title {
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .verdict-advice {
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: #e3d9f3;
+        }
+
+        .lucky-vibe-box {
+            background: #0d061c;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .vibe-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .vibe-number {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-bet-partner {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-bet-partner:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-again {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-muted);
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-again:hover {
+            color: #fff;
+            border-color: var(--accent-gold);
+        }
+
+        /* Affiliate Card */
+        .affiliate-card {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(35, 15, 55, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .affiliate-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .affiliate-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .nav-back-link {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-back-link:hover {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner Viva Sorte -->
+    <div class="top-banner">
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <span>🍀</span>
+            <span>Aposte suas dezenas nos sorteios oficiais</span>
+        </div>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte R$ 0,99 👉</a>
+    </div>
+
+    <!-- Altar Principal -->
+    <main class="altar-wrapper">
+        
+        <!-- Header -->
+        <header class="header-bar">
+            <div class="logo-box">
+                <h1 class="game-title">🔮 BOLA DE <span style="font-size: 0.9rem; color: var(--accent-gold);">CRISTAL</span></h1>
+                <span class="game-tag">Oráculo Cósmico de Respostas Rápidas</span>
+            </div>
+            <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+        </header>
+
+        <!-- Orientação -->
+        <section class="oracle-guidance">
+            Feche os olhos por alguns segundos, mentalize sua dúvida e toque na esfera para canalizar a resposta do cosmos!
+        </section>
+
+        <!-- Botão Superior -->
+        <button class="btn-consult-crystal" id="consultBtn" onclick="consultOrb()">
+            Consultar o Universo ✨
+        </button>
+
+        <!-- Palco 3D da Esfera -->
+        <section class="crystal-stage" onclick="consultOrb()">
+            <!-- Pedestal & Garras de Ouro -->
+            <div class="crystal-base"></div>
+            <div class="crystal-pedestal-claws">
+                <div class="claw"></div>
+                <div class="claw"></div>
+                <div class="claw"></div>
+            </div>
+
+            <!-- Esfera -->
+            <div class="crystal-orb" id="crystalOrb">
+                <div class="orb-smoke" id="orbSmoke"></div>
+                <div class="orb-glare"></div>
+                
+                <div class="orb-verdict-overlay" id="orbOverlay">
+                    <div class="orb-icon" id="verdictIcon">🌟</div>
+                    <div class="orb-main-word" id="verdictWord">SIM!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Painel Detalhado da Revelação -->
+        <section class="verdict-detail-card" id="verdictDetail">
+            <div class="verdict-title">
+                <span id="detailBadge">🌟 RESPOSTA DO UNIVERSO</span>
+            </div>
+
+            <div class="verdict-advice" id="detailAdvice">
+                Os caminhos estão totalmente livres e alinhados para você. Aja com convicção e não deixe que a dúvida alheia diminua a sua certeza interior.
+            </div>
+
+            <div class="lucky-vibe-box">
+                <div class="vibe-label">Dezena Vibracional do Momento:</div>
+                <div class="vibe-number" id="detailNumber">77</div>
+            </div>
+
+            <div class="action-group">
+                <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-bet-partner">
+                    Apostar no Viva Sorte com Esta Dezena (R$ 0,99) 🍀
+                </a>
+                <button type="button" class="btn-again" onclick="resetOrb()">
+                    🔄 Fazer Outra Pergunta ao Oráculo
+                </button>
+            </div>
+        </section>
+
+        <!-- Affiliate Viva Sorte Footer Card -->
+        <section class="affiliate-card">
+            <div class="affiliate-title">Concorra a Carro 0Km, Casas e PIX todo domingo!</div>
+            <div class="affiliate-desc">Títulos de capitalização oficiais autorizados a partir de apenas R$ 0,99 no Viva Sorte.</div>
+        </section>
+
+        <a href="../index.html" class="nav-back-link">
+            ← Voltar ao Portal de Jogos Esotéricos
+        </a>
+
+    </main>
+
+    <script>
+        const ANSWERS = [
+            {
+                word: "SIM, COM CERTEZA!",
+                icon: "🌟",
+                type: "positive",
+                advice: "A energia cósmica flui com total força ao seu favor. A hora de dar o passo decisivo é agora. Acredite no que você construiu.",
+                numberRange: [7, 14, 21, 33, 49, 77]
+            },
+            {
+                word: "CAMINHOS ABERTOS!",
+                icon: "✨",
+                type: "positive",
+                advice: "As portas que estavam trancadas começam a se abrir com extrema facilidade. Prepare-se para receber boas notícias.",
+                numberRange: [11, 22, 35, 48, 55, 88]
+            },
+            {
+                word: "SIM, MAS COM CALMA!",
+                icon: "🌿",
+                type: "caution",
+                advice: "O desfecho será favorável, contudo não queime etapas. Planeje os detalhes e não compartilhe seus planos com qualquer pessoa.",
+                numberRange: [4, 18, 27, 36, 45, 59]
+            },
+            {
+                word: "AGUARDE O MOMENTO!",
+                icon: "⏳",
+                type: "neutral",
+                advice: "Forças invisíveis ainda estão arrumando o cenário nos bastidores. A pressa pode atrapalhar o que o destino tem de melhor para você.",
+                numberRange: [9, 13, 29, 38, 44, 52]
+            },
+            {
+                word: "SIGA SUA INTUIÇÃO!",
+                icon: "👁️",
+                type: "positive",
+                advice: "A primeira resposta que ecoou em seu peito é a correta. Não busque tantas opiniões externas; confie no seu próprio sentir.",
+                numberRange: [3, 17, 25, 39, 50, 60]
+            },
+            {
+                word: "MUDE A ESTRATÉGIA!",
+                icon: "🔄",
+                type: "caution",
+                advice: "A meta é boa, mas o caminho atual precisa de ajustes. Olhe a situação por um novo ângulo e você verá a solução perfeita.",
+                numberRange: [8, 16, 24, 32, 40, 56]
+            }
+        ];
+
+        let soundEnabled = true;
+        let isConsulting = false;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function playOrbChargingSound() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                // Oscilador cósmico subindo de tom
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(880, now + 1.8);
+
+                gain.gain.setValueAtTime(0.01, now);
+                gain.gain.linearRampToValueAtTime(0.25, now + 1.2);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 2.0);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 2.1);
+            } catch (e) {}
+        }
+
+        function playRevealChime() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                notes.forEach((freq, idx) => {
+                    const t = now + (idx * 0.07);
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, t);
+                    g.gain.setValueAtTime(0.2, t);
+                    g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.65);
+                });
+            } catch (e) {}
+        }
+
+        function consultOrb() {
+            if (isConsulting) return;
+            isConsulting = true;
+
+            const orb = document.getElementById('crystalOrb');
+            const overlay = document.getElementById('orbOverlay');
+            const consultBtn = document.getElementById('consultBtn');
+
+            overlay.classList.remove('revealed');
+            document.getElementById('verdictDetail').style.display = 'none';
+
+            orb.classList.add('charging');
+            consultBtn.innerText = "Canalizando energias cósmicas... 🔮";
+            consultBtn.disabled = true;
+            playOrbChargingSound();
+
+            setTimeout(() => {
+                orb.classList.remove('charging');
+                const picked = ANSWERS[Math.floor(Math.random() * ANSWERS.length)];
+                const luckyNum = picked.numberRange[Math.floor(Math.random() * picked.numberRange.length)];
+
+                document.getElementById('verdictIcon').innerText = picked.icon;
+                document.getElementById('verdictWord').innerText = picked.word;
+                overlay.classList.add('revealed');
+
+                document.getElementById('detailBadge').innerText = `${picked.icon} ${picked.word}`;
+                document.getElementById('detailAdvice').innerText = picked.advice;
+                document.getElementById('detailNumber').innerText = luckyNum < 10 ? '0' + luckyNum : '' + luckyNum;
+                document.getElementById('verdictDetail').style.display = 'flex';
+
+                playRevealChime();
+                consultBtn.innerText = "Resposta Revelada! ✨";
+                consultBtn.disabled = false;
+                isConsulting = false;
+            }, 1800);
+        }
+
+        function resetOrb() {
+            document.getElementById('orbOverlay').classList.remove('revealed');
+            document.getElementById('verdictDetail').style.display = 'none';
+            document.getElementById('consultBtn').innerText = "Consultar o Universo ✨";
+        }
+    </script>
+</body>
+</html>

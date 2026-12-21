@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Slot Machine 777 - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0612;
+            --card-bg: #140e24;
+            --panel-bg: #1c1432;
+            --primary: #8a2be2;
+            --primary-light: #a855f7;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --text-main: #ffffff;
+            --text-muted: #9f95b5;
+            --border-glow: rgba(138, 43, 226, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 90% 100%, rgba(255, 215, 0, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(0, 255, 136, 0.08) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top Partner Banner */
+        .top-banner {
+            width: 100%;
+            max-width: 490px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Machine Chassis Wrapper */
+        .game-wrapper {
+            width: 100%;
+            max-width: 490px;
+            background: linear-gradient(145deg, #1c1133 0%, #110922 100%);
+            border-radius: 28px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(255, 215, 0, 0.25), inset 0 2px 4px rgba(255,255,255,0.2);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 35%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-tag {
+            font-size: 0.65rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .sound-btn:hover {
+            color: #fff;
+        }
+
+        /* Paytable Ticker Top */
+        .paytable-ticker {
+            width: 100%;
+            background: #0d061a;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+        }
+
+        .pay-item {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        /* Machine Body with Lever Support */
+        .slot-body-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        /* REELS HOUSING (A caixa dos 3 rolos) */
+        .reels-box {
+            flex: 1;
+            background: #090412;
+            border: 4px solid #2a1b4d;
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.9), 0 0 15px rgba(138, 43, 226, 0.4);
+            border-radius: 20px;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Linha Vermelha de Pagamento Central */
+        .payline-marker {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 51, 102, 0.8) 15%, rgba(255, 51, 102, 0.8) 85%, transparent 100%);
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.9);
+            transform: translateY(-50%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* ROLO INDIVIDUAL (REEL) */
+        .reel-window {
+            height: 160px;
+            background: linear-gradient(180deg, #120921 0%, #1c0e35 50%, #120921 100%);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 10px 15px rgba(0,0,0,0.8), inset 0 -10px 15px rgba(0,0,0,0.8);
+        }
+
+        .reel-strip {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            top: 0;
+            left: 0;
+            transition: transform 0.1s linear;
+        }
+
+        .reel-symbol {
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.4rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+            width: 100%;
+        }
+
+        .symbol-name {
+            font-size: 0.65rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-top: -6px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+        }
+
+        /* A ALAVANCA MECÂNICA 3D (THE LEVER!) */
+        .lever-assembly {
+            width: 50px;
+            height: 170px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            margin-left: 4px;
+        }
+
+        .lever-socket {
+            position: absolute;
+            bottom: 30px;
+            width: 32px;
+            height: 36px;
+            background: radial-gradient(circle at 40% 40%, #ffe680, #b8860b, #614602);
+            border-radius: 8px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+            z-index: 5;
+        }
+
+        .lever-rod {
+            position: absolute;
+            bottom: 45px;
+            width: 10px;
+            height: 100px;
+            background: linear-gradient(90deg, #ccc 0%, #fff 50%, #888 100%);
+            border-radius: 5px;
+            transform-origin: bottom center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 4;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .lever-knob {
+            position: absolute;
+            top: -24px;
+            left: -13px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ff6b8b 0%, #cc0033 50%, #66001a 100%);
+            border: 2px solid #fff;
+            box-shadow: 0 0 12px rgba(255, 51, 102, 0.8), 0 4px 10px rgba(0,0,0,0.6);
+        }
+
+        /* Animação de Puxada da Alavanca */
+        .lever-assembly.pulled .lever-rod {
+            transform: rotateX(60deg) scaleY(0.45);
+        }
+
+        /* Placar e Carteira Virtual */
+        .scoreboard {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            background: var(--panel-bg);
+            padding: 8px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+        }
+
+        .score-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .score-lbl {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .score-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .score-val.gold {
+            color: var(--accent-gold);
+        }
+
+        .score-val.green {
+            color: var(--accent-green);
+        }
+
+        /* Controles de Aposta */
+        .bet-controls-bar {
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .bet-btn-group {
+            display: flex;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .btn-bet-step {
+            flex: 1;
+            background: #11091e;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: var(--text-muted);
+            padding: 8px 0;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-bet-step.active, .btn-bet-step:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--accent-gold);
+        }
+
+        /* Botão Girar Principal */
+        .btn-spin-action {
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            border: none;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #000;
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--accent-gold) 50%, #d49b00 100%);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4), inset 0 1px 0 #fff;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            animation: pulseBtn 1.8s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
+            50% { transform: scale(1.02); box-shadow: 0 0 30px rgba(255, 215, 0, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
+        }
+
+        .btn-spin-action:disabled {
+            background: #2b223d;
+            color: #6d5d85;
+            box-shadow: none;
+            cursor: not-allowed;
+            animation: none;
+            transform: none;
+        }
+
+        /* Affiliate Card */
+        .affiliate-card {
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(30, 20, 50, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 100%;
+        }
+
+        .affiliate-badge {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+        }
+
+        .affiliate-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .affiliate-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn-affiliate-cta {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6a800 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .btn-affiliate-cta:hover {
+            transform: scale(1.04);
+        }
+
+        /* Modal de Vitória */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 4, 15, 0.9);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lead-modal {
+            background: var(--card-bg);
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9), 0 0 35px rgba(255, 215, 0, 0.3);
+            animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .prize-highlight {
+            background: #110a21;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 10px 16px;
+            width: 100%;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+
+        .form-group {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #0d081a;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .btn-submit-lead {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-green) 0%, #00b359 100%);
+            color: #002b13;
+            font-size: 0.95rem;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+            margin-top: 6px;
+        }
+
+        .redirecting-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .loader {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(255, 215, 0, 0.2);
+            border-bottom-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <span>🍀 Caça-Níquel Recreativo Grátis!</span>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte Oficial</a>
+    </div>
+
+    <div class="game-wrapper">
+        
+        <!-- Header -->
+        <div class="header-bar">
+            <div class="logo-box">
+                <div class="game-title">
+                    🎰 SLOTS 777 <span style="font-size: 0.85rem; color: var(--accent-gold);">PREMIUM</span>
+                </div>
+                <div class="game-tag">100% Gratuito & Recreativo</div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+            </div>
+        </div>
+
+        <!-- Tabela de Prêmios Rápida -->
+        <div class="paytable-ticker">
+            <div class="pay-item">7️⃣7️⃣7️⃣ <span>50x</span></div>
+            <div class="pay-item">💎💎💎 <span>30x</span></div>
+            <div class="pay-item">🚗🚗🚗 <span>20x</span></div>
+            <div class="pay-item">🍀🍀🍀 <span>10x</span></div>
+        </div>
+
+        <!-- Placar e Saldo Virtual -->
+        <div class="scoreboard">
+            <div class="score-col">
+                <span class="score-lbl">Saldo Grátis</span>
+                <span class="score-val gold" id="balanceDisplay">💰 1.000</span>
+            </div>
+            <div class="score-col">
+                <span class="score-lbl">Aposta</span>
+                <span class="score-val" id="betDisplay">50</span>
+            </div>
+            <div class="score-col">
+                <span class="score-lbl">Último Prêmio</span>
+                <span class="score-val green" id="lastWinDisplay">0</span>
+            </div>
+        </div>
+
+        <!-- CORPO DA MÁQUINA COM OS 3 ROLOS E A ALAVANCA MECÂNICA -->
+        <div class="slot-body-container">
+            
+            <div class="reels-box">
+                <div class="payline-marker"></div>
+
+                <!-- Rolo 1 -->
+                <div class="reel-window" id="reelWindow-0">
+                    <div class="reel-strip" id="reelStrip-0"></div>
+                </div>
+
+                <!-- Rolo 2 -->
+                <div class="reel-window" id="reelWindow-1">
+                    <div class="reel-strip" id="reelStrip-1"></div>
+                </div>
+
+                <!-- Rolo 3 -->
+                <div class="reel-window" id="reelWindow-2">
+                    <div class="reel-strip" id="reelStrip-2"></div>
+                </div>
+            </div>
+
+            <!-- A ALAVANCA LATERAL CLÁSSICA -->
+            <div class="lever-assembly" id="lever" onclick="pullLever()" title="Puxe a alavanca para girar!">
+                <div class="lever-rod" id="leverRod">
+                    <div class="lever-knob"></div>
+                </div>
+                <div class="lever-socket"></div>
+            </div>
+
+        </div>
+
+        <!-- Controles de Aposta -->
+        <div class="bet-controls-bar">
+            <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700;">APOSTA:</span>
+            <div class="bet-btn-group">
+                <button class="btn-bet-step" onclick="setBet(20)">20</button>
+                <button class="btn-bet-step active" id="bet-50" onclick="setBet(50)">50</button>
+                <button class="btn-bet-step" onclick="setBet(100)">100</button>
+                <button class="btn-bet-step" onclick="setBet(250)">250</button>
+            </div>
+        </div>
+
+        <!-- Botão Girar Principal -->
+        <button class="btn-spin-action" id="spinBtn" onclick="spinSlots()">
+            Puxar Alavanca / Girar 🎰
+        </button>
+
+        <!-- Affiliate Card -->
+        <div class="affiliate-card">
+            <div class="affiliate-badge">🍀 Parceria Viva Sorte Oficial</div>
+            <div class="affiliate-title">Quer testar sua sorte em prêmios de verdade?</div>
+            <div class="affiliate-sub">Concorra a carros, motos e PIX todo domingo por apenas R$ 0,99!</div>
+            <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-affiliate-cta">
+                Garantir Meu Título por R$ 0,99 👉
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Modal de Vitória com CTA Viva Sorte -->
+    <div class="modal-overlay" id="winModal">
+        <div class="lead-modal">
+            <div id="formStep" style="width: 100%;">
+                <div style="font-size: 3.2rem;">🎰</div>
+                <div style="font-size: 1.45rem; font-weight: 900; color: var(--accent-gold);" id="winModalTitle">JACKPOT SENSACIONAL!</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin: 6px 0;" id="winModalDesc">
+                    Você alinhou 3 símbolos idênticos na linha de pagamento!
+                </div>
+                
+                <div class="prize-highlight" id="winModalAmount">
+                    +0 MOEDAS VIRTUAIS
+                </div>
+
+                <p style="font-size: 0.78rem; color: var(--accent-gold); margin: 10px 0 6px 0; font-weight: 600;">
+                    🔥 Se fosse no Viva Sorte, esse alinhamento perfeito poderia valer um Carro Zero ou R$ 50.000 no seu PIX!
+                </p>
+
+                <form id="leadForm" onsubmit="handleLeadSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" class="form-input" placeholder="Ex: João da Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Seu Melhor E-mail</label>
+                        <input type="email" id="email" class="form-input" placeholder="Ex: joao@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">WhatsApp (com DDD)</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="Ex: (11) 99999-9999" required>
+                    </div>
+                    <button type="submit" class="btn-submit-lead">Concorrer na Premiação Real (R$ 0,99) 🍀</button>
+                </form>
+            </div>
+
+            <div id="redirectStep" class="redirecting-box" style="width: 100%;">
+                <div style="font-size: 3rem;">🚀</div>
+                <div style="font-size: 1.3rem; font-weight: 900; color: var(--accent-gold);">Liberando Acesso VIP...</div>
+                <div class="loader"></div>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Redirecionando para o Viva Sorte...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const VIVASORTE_URL = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+
+        // OS SÍMBOLOS DA SLOT MACHINE
+        const SYMBOLS = [
+            { id: 'seven', icon: '7️⃣', name: 'SETE 777', mult: 50 },
+            { id: 'diamond', icon: '💎', name: 'DIAMANTE', mult: 30 },
+            { id: 'car', icon: '🚗', name: 'CARRO 0KM', mult: 20 },
+            { id: 'clover', icon: '🍀', name: 'TREVO', mult: 10 },
+            { id: 'money', icon: '💰', name: 'PIX OURO', mult: 8 },
+            { id: 'coin', icon: '🪙', name: 'MOEDA', mult: 5 },
+            { id: 'bell', icon: '🔔', name: 'SINO', mult: 3 }
+        ];
+
+        let virtualBalance = 1000;
+        let currentBet = 50;
+        let isSpinning = false;
+        let soundEnabled = true;
+
+        // WEB AUDIO API SYNTHESIZER
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                if (type === 'lever') {
+                    // Som mecânico de trava e mola da alavanca
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(70, now + 0.15);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.16);
+                }
+                else if (type === 'reel_stop') {
+                    // Som de trava de cada rolo (Clunk!)
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(140, now);
+                    osc.frequency.exponentialRampToValueAtTime(40, now + 0.08);
+                    gain.gain.setValueAtTime(0.4, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                }
+                else if (type === 'win') {
+                    // Fanfarra triunfal com chuva de moedas
+                    [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + (idx * 0.08));
+                        gain.gain.setValueAtTime(0.3, now + (idx * 0.08));
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.08) + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + (idx * 0.08));
+                        osc.stop(now + (idx * 0.08) + 0.36);
+                    });
+                }
+                else if (type === 'spin_tick') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.03);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.035);
+                }
+            } catch(e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // MONTAGEM DOS ROLOS
+        function initReels() {
+            for (let r = 0; r < 3; r++) {
+                const strip = document.getElementById(`reelStrip-${r}`);
+                strip.innerHTML = '';
+                // Cria uma sequência repetida de símbolos para permitir rolagem fluida
+                const extended = [...SYMBOLS, ...SYMBOLS, ...SYMBOLS, ...SYMBOLS];
+                extended.forEach(sym => {
+                    const el = document.createElement('div');
+                    el.className = 'reel-symbol';
+                    el.innerHTML = `${sym.icon}<span class="symbol-name">${sym.name}</span>`;
+                    strip.appendChild(el);
+                });
+            }
+        }
+
+        function setBet(amount) {
+            if (isSpinning) return;
+            currentBet = amount;
+            document.getElementById('betDisplay').innerText = currentBet;
+            document.querySelectorAll('.btn-bet-step').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            playSound('spin_tick');
+        }
+
+        // PUXAR A ALAVANCA
+        function pullLever() {
+            if (isSpinning) return;
+            const lever = document.getElementById('lever');
+            lever.classList.add('pulled');
+            playSound('lever');
+
+            setTimeout(() => {
+                lever.classList.remove('pulled');
+                spinSlots();
+            }, 300);
+        }
+
+        // GIRAR A ROLETA (SLOTS)
+        function spinSlots() {
+            if (isSpinning) return;
+
+            if (virtualBalance < currentBet) {
+                alert("Saldo insuficiente! Recarregamos +1.000 fichas para você!");
+                virtualBalance = 1000;
+                updateBalance();
+                return;
+            }
+
+            isSpinning = true;
+            virtualBalance -= currentBet;
+            updateBalance();
+
+            document.getElementById('spinBtn').disabled = true;
+            document.getElementById('spinBtn').innerText = "Girando os Rolos... 🎰";
+
+            // Sorteio dos 3 símbolos que vão parar no centro
+            // Ajustamos a probabilidade para vitória emocionante (Jackpot 777 ou Diamante)
+            const isBigWinChance = Math.random() < 0.35; // 35% de chance de alinhar trinca
+            let targetIndexes = [];
+
+            if (isBigWinChance) {
+                // Sorteia o mesmo símbolo nos 3 rolos!
+                const chosen = Math.floor(Math.random() * 4); // 777, Diamante, Carro ou Trevo
+                targetIndexes = [chosen, chosen, chosen];
+            } else {
+                targetIndexes = [
+                    Math.floor(Math.random() * SYMBOLS.length),
+                    Math.floor(Math.random() * SYMBOLS.length),
+                    Math.floor(Math.random() * SYMBOLS.length)
+                ];
+            }
+
+            // Animação dos 3 rolos com paradas escalonadas (suspense clássico)
+            const symbolHeight = 160;
+            const baseOffset = SYMBOLS.length * symbolHeight;
+
+            let tickTimer = setInterval(() => {
+                playSound('spin_tick');
+            }, 85);
+
+            for (let r = 0; r < 3; r++) {
+                const strip = document.getElementById(`reelStrip-${r}`);
+                const finalPos = -(baseOffset + (targetIndexes[r] * symbolHeight));
+                const delay = 1800 + (r * 700); // Rolo 1 para aos 1.8s, Rolo 2 aos 2.5s, Rolo 3 aos 3.2s
+
+                strip.style.transition = `transform ${delay / 1000}s cubic-bezier(0.12, 0.8, 0.33, 1)`;
+                strip.style.transform = `translateY(${finalPos}px)`;
+
+                setTimeout(() => {
+                    playSound('reel_stop');
+                }, delay);
+            }
+
+            // Ao terminar o último rolo
+            const totalDuration = 1800 + (2 * 700) + 200;
+            setTimeout(() => {
+                clearInterval(tickTimer);
+                checkResult(targetIndexes);
+            }, totalDuration);
+        }
+
+        // VERIFICAÇÃO DO RESULTADO E MULTIPLICADORES
+        function checkResult(targets) {
+            isSpinning = false;
+            document.getElementById('spinBtn').disabled = false;
+            document.getElementById('spinBtn').innerText = "Puxar Alavanca / Girar 🎰";
+
+            const s1 = SYMBOLS[targets[0]];
+            const s2 = SYMBOLS[targets[1]];
+            const s3 = SYMBOLS[targets[2]];
+
+            // Trinca Perfeita (3 iguais)
+            if (s1.id === s2.id && s2.id === s3.id) {
+                const winAmount = currentBet * s1.mult;
+                virtualBalance += winAmount;
+                updateBalance();
+                document.getElementById('lastWinDisplay').innerText = `+${winAmount}`;
+
+                playSound('win');
+                triggerConfetti();
+
+                document.getElementById('winModalTitle').innerText = `TRINCA DE ${s1.name}!`;
+                document.getElementById('winModalDesc').innerHTML = `Você alinhou <strong>${s1.icon} ${s1.icon} ${s1.icon}</strong> na linha de pagamento!`;
+                document.getElementById('winModalAmount').innerText = `+${winAmount.toLocaleString('pt-BR')} FICHAS (${s1.mult}x)`;
+
+                setTimeout(() => {
+                    document.getElementById('leadModal').classList.add('active');
+                }, 600);
+            }
+            // Dupla (2 primeiros iguais - Prêmio Menor)
+            else if (s1.id === s2.id) {
+                const winAmount = Math.floor(currentBet * 1.5);
+                virtualBalance += winAmount;
+                updateBalance();
+                document.getElementById('lastWinDisplay').innerText = `+${winAmount}`;
+                playSound('win');
+            }
+            else {
+                document.getElementById('lastWinDisplay').innerText = '0';
+            }
+        }
+
+        function updateBalance() {
+            document.getElementById('balanceDisplay').innerText = `💰 ${virtualBalance.toLocaleString('pt-BR')}`;
+        }
+
+        // FORMULÁRIO DE LEAD
+        function handleLeadSubmit(e) {
+            e.preventDefault();
+            const leadData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                game: 'slots_777_premium',
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('lead_slot_777', JSON.stringify(leadData));
+
+            document.getElementById('formStep').style.display = 'none';
+            document.getElementById('redirectStep').style.display = 'flex';
+
+            setTimeout(() => {
+                window.location.href = VIVASORTE_URL;
+            }, 2500);
+        }
+
+        // CONFETTI
+        function triggerConfetti() {
+            const c = document.getElementById('confettiCanvas');
+            const cctx = c.getContext('2d');
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd700', '#8a2be2', '#00ff88', '#ff3366', '#ffffff'];
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: c.width / 2,
+                    y: c.height / 2,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.7) * 18,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360
+                });
+            }
+
+            function renderConfetti() {
+                cctx.clearRect(0, 0, c.width, c.height);
+                let alive = false;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35;
+                    p.alpha -= 0.008;
+
+                    if (p.alpha > 0) {
+                        alive = true;
+                        cctx.save();
+                        cctx.globalAlpha = p.alpha;
+                        cctx.fillStyle = p.color;
+                        cctx.translate(p.x, p.y);
+                        cctx.rotate((p.rotation * Math.PI) / 180);
+                        cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                        cctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(renderConfetti);
+                } else {
+                    cctx.clearRect(0, 0, c.width, c.height);
+                }
+            }
+            requestAnimationFrame(renderConfetti);
+        }
+
+        // INICIALIZAÇÃO
+        window.addEventListener('DOMContentLoaded', () => {
+            initReels();
+            updateBalance();
+        });
+    </script>
+</body>
+</html>

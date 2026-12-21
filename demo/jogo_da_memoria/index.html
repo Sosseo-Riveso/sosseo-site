@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Jogo da Memória VIP - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0612;
+            --card-bg: #140e24;
+            --panel-bg: #1c1432;
+            --primary: #8a2be2;
+            --primary-light: #a855f7;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --text-main: #ffffff;
+            --text-muted: #9f95b5;
+            --border-glow: rgba(138, 43, 226, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.28) 0%, transparent 60%),
+                radial-gradient(circle at 90% 100%, rgba(255, 215, 0, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(0, 255, 136, 0.08) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top Partner Banner */
+        .top-banner {
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Game Wrapper */
+        .game-wrapper {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(138, 43, 226, 0.25);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 35%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-tag {
+            font-size: 0.65rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .sound-btn:hover {
+            color: #fff;
+        }
+
+        /* Placar Bar */
+        .scoreboard {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            background: var(--panel-bg);
+            padding: 8px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+        }
+
+        .score-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .score-lbl {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .score-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .score-val.highlight {
+            color: var(--accent-gold);
+        }
+
+        .score-val.timer {
+            color: var(--accent-green);
+        }
+
+        /* Grade 4x4 de Cartas */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            perspective: 1000px;
+            -webkit-perspective: 1000px;
+        }
+
+        /* Cartas 3D */
+        .card {
+            background-color: transparent;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 14px;
+        }
+
+        .card.flipped .card-inner,
+        .card.matched .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card.matched .card-back {
+            border-color: var(--accent-green) !important;
+            background: radial-gradient(circle at 30% 30%, #0e3d26 0%, #072114 100%) !important;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.6) !important;
+        }
+
+        .card.shake .card-inner {
+            animation: shakeCard 0.4s ease;
+        }
+
+        @keyframes shakeCard {
+            0%, 100% { transform: rotateY(180deg) translateX(0); }
+            25% { transform: rotateY(180deg) translateX(-6px); }
+            75% { transform: rotateY(180deg) translateX(6px); }
+        }
+
+        .card-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+            transition: opacity 0.25s ease;
+        }
+
+        /* Verso da Carta (Antes de virar: Brasão Metálico VIP) */
+        .card-front {
+            background: radial-gradient(circle at 30% 30%, #2a184a 0%, #150b28 70%, #0a0414 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.4);
+            transform: rotateY(0deg) translateZ(1px);
+            z-index: 2;
+            opacity: 1;
+        }
+
+        .card-front::after {
+            content: '';
+            position: absolute;
+            width: 76%;
+            height: 76%;
+            border: 1px dashed rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .card-front-icon {
+            font-size: 1.7rem;
+            filter: drop-shadow(0 2px 5px rgba(255, 215, 0, 0.5));
+            transition: transform 0.2s;
+        }
+
+        .card:hover .card-front-icon {
+            transform: scale(1.15);
+        }
+
+        /* Frente da Carta (Revelada: Ícone Grande e Colorido) */
+        .card-back {
+            background: radial-gradient(circle at 30% 30%, #2f1b54 0%, #160c2b 100%);
+            transform: rotateY(180deg) translateZ(1px);
+            border: 2px solid var(--primary-light);
+            font-size: 2.3rem;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        /* Ao virar, garante a exibição imediata e infalível da frente */
+        .card.flipped .card-front,
+        .card.matched .card-front {
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card.flipped .card-back,
+        .card.matched .card-back {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        /* Botão Reset / Novo Jogo */
+        .btn-action-bar {
+            width: 100%;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-main {
+            flex: 1;
+            padding: 12px;
+            border-radius: 14px;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, var(--primary) 0%, #6815b8 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(138, 43, 226, 0.6);
+        }
+
+        /* Affiliate Card */
+        .affiliate-card {
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(30, 20, 50, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 100%;
+        }
+
+        .affiliate-badge {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+        }
+
+        .affiliate-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .affiliate-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn-affiliate-cta {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6a800 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .btn-affiliate-cta:hover {
+            transform: scale(1.04);
+        }
+
+        /* Modal de Vitória */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 4, 15, 0.9);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lead-modal {
+            background: var(--card-bg);
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9), 0 0 35px rgba(255, 215, 0, 0.3);
+            animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .prize-highlight {
+            background: #110a21;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 10px 16px;
+            width: 100%;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+
+        .form-group {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #0d081a;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .btn-submit-lead {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-green) 0%, #00b359 100%);
+            color: #002b13;
+            font-size: 0.95rem;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+            margin-top: 6px;
+        }
+
+        .redirecting-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .loader {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(255, 215, 0, 0.2);
+            border-bottom-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <span>🍀 Desafio da Memória Premiada!</span>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte Oficial</a>
+    </div>
+
+    <div class="game-wrapper">
+        
+        <!-- Header -->
+        <div class="header-bar">
+            <div class="logo-box">
+                <div class="game-title">
+                    🧠 MEMÓRIA <span style="font-size: 0.85rem; color: var(--accent-gold);">VIP</span>
+                </div>
+                <div class="game-tag">100% Gratuito & Recreativo</div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+            </div>
+        </div>
+
+        <!-- Placar e Cronômetro -->
+        <div class="scoreboard">
+            <div class="score-col">
+                <span class="score-lbl">Pares</span>
+                <span class="score-val highlight" id="matchesDisplay">0/8</span>
+            </div>
+            <div class="score-col">
+                <span class="score-lbl">Tentativas</span>
+                <span class="score-val" id="movesDisplay">0</span>
+            </div>
+            <div class="score-col">
+                <span class="score-lbl">Tempo</span>
+                <span class="score-val timer" id="timerDisplay">00:00</span>
+            </div>
+        </div>
+
+        <!-- Tabuleiro 4x4 -->
+        <div class="grid-container" id="grid">
+            <!-- 16 cartas geradas dinamicamente -->
+        </div>
+
+        <!-- Barra de Ação -->
+        <div class="btn-action-bar">
+            <button class="btn-main btn-restart" onclick="resetGame()">
+                Embaralhar & Reiniciar 🎲
+            </button>
+        </div>
+
+        <!-- Affiliate Card -->
+        <div class="affiliate-card">
+            <div class="affiliate-badge">🍀 Parceria Viva Sorte Oficial</div>
+            <div class="affiliate-title">Concorra a carros, motos e PIX todo domingo!</div>
+            <div class="affiliate-sub">Títulos de capitalização oficiais a partir de apenas R$ 0,99.</div>
+            <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-affiliate-cta">
+                Garantir Meu Título por R$ 0,99 👉
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Modal de Vitória -->
+    <div class="modal-overlay" id="leadModal">
+        <div class="lead-modal">
+            <div id="formStep" style="width: 100%;">
+                <div style="font-size: 3rem;">🏆</div>
+                <div style="font-size: 1.45rem; font-weight: 900; color: var(--accent-gold);">MEMÓRIA DE CAMPEÃO!</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin: 6px 0;" id="victoryStats">
+                    Você encontrou todos os 8 pares em 0 tentativas!
+                </div>
+                
+                <div class="prize-highlight">
+                    ⭐ BÔNUS VIP LIBERADO!
+                </div>
+
+                <p style="font-size: 0.78rem; color: var(--accent-gold); margin: 10px 0 6px 0; font-weight: 600;">
+                    Cadastre-se para validar sua pontuação e concorrer aos prêmios reais da semana:
+                </p>
+
+                <form id="leadForm" onsubmit="handleLeadSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" class="form-input" placeholder="Ex: João da Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Seu Melhor E-mail</label>
+                        <input type="email" id="email" class="form-input" placeholder="Ex: joao@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">WhatsApp (com DDD)</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="Ex: (11) 99999-9999" required>
+                    </div>
+                    <button type="submit" class="btn-submit-lead">Resgatar Bônus & Concorrer 🚀</button>
+                </form>
+            </div>
+
+            <div id="redirectStep" class="redirecting-box" style="width: 100%;">
+                <div style="font-size: 3rem;">🚀</div>
+                <div style="font-size: 1.3rem; font-weight: 900; color: var(--accent-gold);">Liberando Acesso VIP...</div>
+                <div class="loader"></div>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Redirecionando para o Viva Sorte...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const VIVASORTE_URL = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+
+        // ÍCONES DE ALTO IMPACTO (8 PARES = 16 CARTAS)
+        const ICONS = ['💎', '🚗', '💰', '🍀', '🏍️', '👑', '🪙', '⭐'];
+        let cardsData = [...ICONS, ...ICONS];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let lockBoard = false;
+        let soundEnabled = true;
+
+        // CRONÔMETRO
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let timerStarted = false;
+
+        // WEB AUDIO API SYNTHESIZER
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                if (type === 'flip') {
+                    // Som suave e satisfatório de virar carta
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(640, now + 0.06);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                }
+                else if (type === 'match') {
+                    // Acorde cristalino de sucesso (C6 - E6 - G6)
+                    [1046.50, 1318.51, 1567.98].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + (i * 0.06));
+                        gain.gain.setValueAtTime(0.25, now + (i * 0.06));
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.06) + 0.3);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + (i * 0.06));
+                        osc.stop(now + (i * 0.06) + 0.32);
+                    });
+                }
+                else if (type === 'fail') {
+                    // Som sutil de erro
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.15);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.16);
+                }
+                else if (type === 'win') {
+                    // Fanfarra triunfal
+                    [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + (idx * 0.09));
+                        gain.gain.setValueAtTime(0.3, now + (idx * 0.09));
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.09) + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + (idx * 0.09));
+                        osc.stop(now + (idx * 0.09) + 0.36);
+                    });
+                }
+            } catch(e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // CRONÔMETRO
+        function startTimer() {
+            if (timerStarted) return;
+            timerStarted = true;
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+                const secs = (timerSeconds % 60).toString().padStart(2, '0');
+                document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerStarted = false;
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timerSeconds = 0;
+            document.getElementById('timerDisplay').innerText = '00:00';
+        }
+
+        // MONTAGEM DO TABULEIRO
+        function shuffle(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        function createBoard() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            shuffle(cardsData);
+
+            cardsData.forEach((icon, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.icon = icon;
+                card.dataset.index = index;
+
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-face card-front">
+                            <span class="card-front-icon">👑</span>
+                        </div>
+                        <div class="card-face card-back">${icon}</div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => flipCard(card));
+                grid.appendChild(card);
+            });
+        }
+
+        // VIRAR CARTA
+        function flipCard(card) {
+            if (lockBoard) return;
+            if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+            startTimer();
+            playSound('flip');
+
+            card.classList.add('flipped');
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('movesDisplay').innerText = moves;
+                checkMatch();
+            }
+        }
+
+        // VERIFICAÇÃO DE PAR
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const isMatch = card1.dataset.icon === card2.dataset.icon;
+
+            if (isMatch) {
+                playSound('match');
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+
+                matchedPairs++;
+                document.getElementById('matchesDisplay').innerText = `${matchedPairs}/8`;
+
+                resetFlipped();
+
+                if (matchedPairs === 8) {
+                    stopTimer();
+                    setTimeout(() => {
+                        handleVictory();
+                    }, 500);
+                }
+            } else {
+                lockBoard = true;
+                playSound('fail');
+
+                card1.classList.add('shake');
+                card2.classList.add('shake');
+
+                setTimeout(() => {
+                    card1.classList.remove('flipped', 'shake');
+                    card2.classList.remove('flipped', 'shake');
+                    resetFlipped();
+                }, 900);
+            }
+        }
+
+        function resetFlipped() {
+            flippedCards = [];
+            lockBoard = false;
+        }
+
+        function resetGame() {
+            stopTimer();
+            resetTimer();
+            matchedPairs = 0;
+            moves = 0;
+            document.getElementById('movesDisplay').innerText = '0';
+            document.getElementById('matchesDisplay').innerText = '0/8';
+            flippedCards = [];
+            lockBoard = false;
+            createBoard();
+        }
+
+        // VITÓRIA
+        function handleVictory() {
+            playSound('win');
+            triggerConfetti();
+
+            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+
+            document.getElementById('victoryStats').innerHTML = `
+                Você encontrou todos os 8 pares em <strong>${moves} tentativas</strong> e tempo de <strong>${mins}:${secs}</strong>!
+            `;
+
+            document.getElementById('leadModal').classList.add('active');
+        }
+
+        // FORMULÁRIO DE LEAD
+        function handleLeadSubmit(e) {
+            e.preventDefault();
+            const leadData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                moves: moves,
+                time: timerSeconds,
+                game: 'jogo_da_memoria_vip',
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('lead_memoria_vip', JSON.stringify(leadData));
+
+            document.getElementById('formStep').style.display = 'none';
+            document.getElementById('redirectStep').style.display = 'flex';
+
+            setTimeout(() => {
+                window.location.href = VIVASORTE_URL;
+            }, 2500);
+        }
+
+        // CONFETTI
+        function triggerConfetti() {
+            const c = document.getElementById('confettiCanvas');
+            const cctx = c.getContext('2d');
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd700', '#8a2be2', '#00ff88', '#ff3366', '#ffffff'];
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: c.width / 2,
+                    y: c.height / 2,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.7) * 18,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360
+                });
+            }
+
+            function renderConfetti() {
+                cctx.clearRect(0, 0, c.width, c.height);
+                let alive = false;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35;
+                    p.alpha -= 0.008;
+
+                    if (p.alpha > 0) {
+                        alive = true;
+                        cctx.save();
+                        cctx.globalAlpha = p.alpha;
+                        cctx.fillStyle = p.color;
+                        cctx.translate(p.x, p.y);
+                        cctx.rotate((p.rotation * Math.PI) / 180);
+                        cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                        cctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(renderConfetti);
+                } else {
+                    cctx.clearRect(0, 0, c.width, c.height);
+                }
+            }
+            requestAnimationFrame(renderConfetti);
+        }
+
+        // INICIALIZAÇÃO
+        window.addEventListener('DOMContentLoaded', () => {
+            createBoard();
+        });
+    </script>
+</body>
+</html>

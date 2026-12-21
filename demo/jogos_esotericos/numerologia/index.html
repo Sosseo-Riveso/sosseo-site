@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Numerologia Pitagórica & Mapa Pessoal - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090414;
+            --card-bg: #140a26;
+            --panel-bg: #1c0e35;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #aba0bf;
+            --border-glow: rgba(255, 215, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .mystic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14px 10px 30px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.3) 0%, transparent 65%),
+                radial-gradient(circle at 85% 90%, rgba(255, 215, 0, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 70%, rgba(0, 255, 136, 0.06) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top Partner Banner */
+        .top-banner {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.12), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 9px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Altar Principal */
+        .altar-wrapper {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(155deg, #190c33 0%, #0d061c 100%);
+            border-radius: 26px;
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(138, 43, 226, 0.2);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.38rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff 30%, var(--gold-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-tag {
+            font-size: 0.68rem;
+            color: var(--accent-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 2px;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover {
+            color: #fff;
+            border-color: var(--accent-gold);
+        }
+
+        /* Formulário de Consulta */
+        .calc-form-container {
+            width: 100%;
+            background: rgba(13, 6, 26, 0.75);
+            border: 1px solid rgba(138, 43, 226, 0.35);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-desc {
+            font-size: 0.84rem;
+            color: #e6e0f3;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .form-desc strong {
+            color: var(--gold-bright);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .text-input {
+            width: 100%;
+            background: #100820;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .text-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .date-inputs-row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .date-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .date-sublabel {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .date-field {
+            font-size: 1.05rem !important;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .btn-calculate {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--accent-gold) 50%, #d49b00 100%);
+            color: #000;
+            border: none;
+            border-radius: 16px;
+            padding: 13px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-calculate:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Loading State */
+        .loading-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 30px 10px;
+            text-align: center;
+        }
+
+        .spinner {
+            width: 46px;
+            height: 46px;
+            border: 4px solid rgba(255, 215, 0, 0.2);
+            border-top: 4px solid var(--accent-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* PAINEL DE RESULTADOS (MAPA NUMEROLÓGICO) */
+        .results-panel {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            gap: 14px;
+            animation: fadeIn 0.45s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .person-header {
+            background: rgba(13, 6, 26, 0.85);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .person-name {
+            font-size: 1.25rem;
+            color: var(--gold-bright);
+            margin-bottom: 3px;
+        }
+
+        .person-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Card de Cada Número */
+        .number-card {
+            background: rgba(13, 6, 26, 0.75);
+            border: 1px solid rgba(138, 43, 226, 0.35);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color 0.2s;
+        }
+
+        .number-card:hover {
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .card-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .num-badge-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .num-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffea79, #ffd700, #b8860b);
+            color: #000;
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            border: 2px solid #fff;
+            flex-shrink: 0;
+        }
+
+        .num-title-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .num-type-badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge-destiny { color: var(--accent-green); }
+        .badge-expression { color: var(--primary-glow); }
+        .badge-soul { color: #ff66aa; }
+        .badge-persona { color: #55bbff; }
+        .badge-year { color: var(--accent-gold); }
+
+        .num-archetype {
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .num-desc {
+            font-size: 0.85rem;
+            color: #f1edfc;
+            line-height: 1.58;
+            text-align: justify;
+        }
+
+        /* SÍNTESE DO MAPA INTEGRADO */
+        .synthesis-card {
+            background: linear-gradient(145deg, rgba(30, 16, 56, 0.95) 0%, rgba(16, 7, 34, 0.98) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.45);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 215, 0, 0.25);
+        }
+
+        .synthesis-header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .synthesis-tag {
+            font-size: 0.72rem;
+            color: var(--gold-bright);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .synthesis-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .synthesis-body {
+            font-size: 0.86rem;
+            color: #f4f0fd;
+            line-height: 1.62;
+            text-align: justify;
+        }
+
+        .synthesis-body p {
+            margin-bottom: 9px;
+        }
+        .synthesis-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* NÚMEROS PESSOAIS DE SORTE */
+        .lucky-numbers-box {
+            background: #090312;
+            border: 1px solid rgba(0, 255, 136, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lucky-lbl {
+            font-size: 0.76rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-align: center;
+        }
+
+        .lucky-balls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .lucky-ball-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .lucky-ball {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffea79, #ffd700, #b8860b);
+            color: #000;
+            font-weight: 900;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+            border: 2px solid #fff;
+        }
+
+        .lucky-ball-tag {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Conexão com Prosperidade Viva Sorte */
+        .oracle-vivasorte-card {
+            background: linear-gradient(135deg, rgba(22, 11, 42, 0.95), rgba(36, 16, 58, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 14px;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .oracle-cta-text {
+            font-size: 0.84rem;
+            color: #f1ecfa;
+            line-height: 1.45;
+        }
+
+        .oracle-cta-text strong {
+            color: var(--gold-bright);
+        }
+
+        .btn-oracle-cta {
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--accent-gold) 50%, #d49b00 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 25px;
+            font-size: 0.84rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-oracle-cta:hover {
+            transform: scale(1.04);
+        }
+
+        .btn-reset-map {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.25);
+            color: var(--text-muted);
+            padding: 9px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            align-self: center;
+            transition: color 0.2s, border-color 0.2s;
+            margin-top: 4px;
+        }
+
+        .btn-reset-map:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <span>🔢 Mapa Numerológico Pessoal & Autoconhecimento</span>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Área Viva Sorte</a>
+    </div>
+
+    <div class="altar-wrapper">
+        
+        <!-- Header -->
+        <div class="header-bar">
+            <div class="logo-box">
+                <div class="game-title">
+                    🔢 MAPA <span style="font-size: 0.9rem; color: var(--accent-gold);">NUMEROLÓGICO</span>
+                </div>
+                <div class="game-tag">Sabedoria Pitagórica • Rede Premium TV</div>
+            </div>
+
+            <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+        </div>
+
+        <!-- FORMULÁRIO DE ENTRADA -->
+        <div class="calc-form-container" id="formContainer">
+            <p class="form-desc">
+                Digite seu <strong>Nome Completo de Nascimento</strong> (como na certidão) e sua <strong>Data de Aniversário</strong> para calcular os códigos vibracionais da sua existência:
+            </p>
+
+            <form onsubmit="handleCalculate(event)">
+                <!-- Nome Completo -->
+                <div class="input-group">
+                    <label for="fullName">📜 Nome Completo de Nascimento</label>
+                    <input type="text" id="fullName" class="text-input" placeholder="Ex: Maria Cristina de Oliveira" required autocomplete="name">
+                </div>
+
+                <!-- Data de Nascimento -->
+                <div class="input-group" style="margin-top: 10px;">
+                    <label>🎂 Data de Nascimento</label>
+                    <div class="date-inputs-row">
+                        <div class="date-col">
+                            <label for="birthDay" class="date-sublabel">Dia (DD)</label>
+                            <input type="text" id="birthDay" class="text-input text-center date-field" placeholder="Ex: 15" maxlength="2" inputmode="numeric" required oninput="handleDateInput(this, 'birthMonth', 2)">
+                        </div>
+                        <div class="date-col">
+                            <label for="birthMonth" class="date-sublabel">Mês (MM)</label>
+                            <input type="text" id="birthMonth" class="text-input text-center date-field" placeholder="Ex: 08" maxlength="2" inputmode="numeric" required oninput="handleDateInput(this, 'birthYear', 2)">
+                        </div>
+                        <div class="date-col" style="flex: 1.4;">
+                            <label for="birthYear" class="date-sublabel">Ano (AAAA)</label>
+                            <input type="text" id="birthYear" class="text-input text-center date-field" placeholder="Ex: 1985 ou 2030" maxlength="4" inputmode="numeric" required oninput="this.value = this.value.replace(/\D/g, '')">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-calculate" style="width: 100%; margin-top: 16px;">
+                    Calcular Meu Mapa Numerológico 🔮
+                </button>
+            </form>
+        </div>
+
+        <!-- INDICADOR DE CÁLCULO (ANIMADO) -->
+        <div class="loading-box" id="loadingBox">
+            <div class="spinner"></div>
+            <p style="font-size: 0.9rem; color: var(--gold-bright); font-weight: 700;">
+                Calculando frequências pitagóricas...
+            </p>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">
+                Analisando caminhos de vida, número de expressão e alma.
+            </p>
+        </div>
+
+        <!-- RESULTADOS DO MAPA NUMEROLÓGICO -->
+        <div class="results-panel" id="resultsPanel">
+            
+            <!-- Cabeçalho do Consultado -->
+            <div class="person-header">
+                <h3 class="person-name mystic-font" id="resPersonName">Nome do Consulente</h3>
+                <div class="person-meta" id="resPersonMeta">Nascido em 00/00/0000</div>
+            </div>
+
+            <!-- CARDS DOS 5 PILARES NUMEROLÓGICOS -->
+            
+            <!-- 1. Número de Destino / Caminho de Vida -->
+            <div class="number-card">
+                <div class="card-header-row">
+                    <div class="num-badge-box">
+                        <div class="num-circle" id="badgeDestiny">7</div>
+                        <div class="num-title-box">
+                            <span class="num-type-badge badge-destiny">🌟 Número de Destino (Caminho de Vida)</span>
+                            <span class="num-archetype" id="titleDestiny">O Místico Filósofo</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="num-desc" id="descDestiny"></p>
+            </div>
+
+            <!-- 2. Número de Expressão -->
+            <div class="number-card">
+                <div class="card-header-row">
+                    <div class="num-badge-box">
+                        <div class="num-circle" id="badgeExpression">3</div>
+                        <div class="num-title-box">
+                            <span class="num-type-badge badge-expression">💎 Número de Expressão (Talentos & Vocação)</span>
+                            <span class="num-archetype" id="titleExpression">O Comunicador Criativo</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="num-desc" id="descExpression"></p>
+            </div>
+
+            <!-- 3. Número da Alma (Motivação Interior) -->
+            <div class="number-card">
+                <div class="card-header-row">
+                    <div class="num-badge-box">
+                        <div class="num-circle" id="badgeSoul">9</div>
+                        <div class="num-title-box">
+                            <span class="num-type-badge badge-soul">💖 Número da Alma (Anseio do Coração)</span>
+                            <span class="num-archetype" id="titleSoul">O Humanitário Compassivo</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="num-desc" id="descSoul"></p>
+            </div>
+
+            <!-- 4. Número da Personalidade (Imagem Social) -->
+            <div class="number-card">
+                <div class="card-header-row">
+                    <div class="num-badge-box">
+                        <div class="num-circle" id="badgePersona">4</div>
+                        <div class="num-title-box">
+                            <span class="num-type-badge badge-persona">🎭 Número da Personalidade (Impressão Externa)</span>
+                            <span class="num-archetype" id="titlePersona">O Construtor Sólido</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="num-desc" id="descPersona"></p>
+            </div>
+
+            <!-- 5. Ano Pessoal 2026 -->
+            <div class="number-card">
+                <div class="card-header-row">
+                    <div class="num-badge-box">
+                        <div class="num-circle" id="badgeYear">1</div>
+                        <div class="num-title-box">
+                            <span class="num-type-badge badge-year">📅 Ano Pessoal (Ciclo Vibracional 2026)</span>
+                            <span class="num-archetype" id="titleYear">Ano 1: O Início de uma Nova Jornada</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="num-desc" id="descYear"></p>
+            </div>
+
+            <!-- SÍNTESE INTEGRADA DO MAPA (~180-200 palavras) -->
+            <div class="synthesis-card">
+                <div class="synthesis-header">
+                    <span class="synthesis-tag">✨ Alquimia Vibracional</span>
+                    <h4 class="synthesis-title">Síntese Integrada do Seu Mapa</h4>
+                </div>
+                <div class="synthesis-body" id="synthesisText"></div>
+            </div>
+
+            <!-- SEUS NÚMEROS ASTRAIS DA SORTE -->
+            <div class="lucky-numbers-box">
+                <span class="lucky-lbl">✨ Suas Dezenas Pessoais de Sincronicidade & Sorte:</span>
+                <div class="lucky-balls" id="luckyBallsContainer"></div>
+            </div>
+
+            <!-- CONEXÃO DE PROSPERIDADE VIVA SORTE -->
+            <div class="oracle-vivasorte-card">
+                <p class="oracle-cta-text">
+                    🍀 <strong>Ative a Prosperidade dos Seus Códigos Numéricos:</strong> Na numerologia sagrada, conhecer seus números mestres abre os canais para a abundância fluir. Que tal aproveitar essas dezenas astrais para concorrer a carros, motos e PIX no <strong>Viva Sorte Oficial por apenas R$ 0,99</strong>?
+                </p>
+                <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-oracle-cta">
+                    Testar Meus Códigos no Viva Sorte 👉
+                </a>
+            </div>
+
+            <button class="btn-reset-map" onclick="resetForm()">Calcular Outro Nome / Data 🔄</button>
+        </div>
+
+    </div>
+
+    <a href="../index.html" style="margin-top: 18px; color: var(--text-muted); text-decoration: none; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--text-muted)'">
+        ← Voltar à Central de Jogos
+    </a>
+
+    <script>
+        const VIVASORTE_URL = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+
+        // TABELA PITAGÓRICA TRADICIONAL (A=1, B=2 ... Z=8)
+        const PYTHAGOREAN_TABLE = {
+            'A': 1, 'J': 1, 'S': 1,
+            'B': 2, 'K': 2, 'T': 2,
+            'C': 3, 'L': 3, 'U': 3,
+            'D': 4, 'M': 4, 'V': 4,
+            'E': 5, 'N': 5, 'W': 5,
+            'F': 6, 'O': 6, 'X': 6,
+            'G': 7, 'P': 7, 'Y': 7,
+            'H': 8, 'Q': 8, 'Z': 8,
+            'I': 9, 'R': 9
+        };
+
+        const VOWELS = ['A', 'E', 'I', 'O', 'U'];
+
+        // BASE DE DADOS DOS SIGNIFICADOS DOS NÚMEROS (1 a 9, 11, 22)
+        const NUMBERS_DATA = {
+            1: {
+                archetype: "O Líder Pioneiro & A Força da Iniciativa",
+                destiny: "Seu Caminho de Vida é regido pela independência, originalidade e coragem para abrir trilhas onde ninguém antes ousou pisar. Sua missão é aprender a confiar em sua própria autoridade interna, liderando sua vida com autonomia sem depender da aprovação alheia. Você veio ao mundo para ser pioneiro, inspirando os outros pela sua bravura e determinação inabalável.",
+                expression: "Você se expressa no mundo com assertividade, rapidez de raciocínio e grande capacidade empreendedora. Suas ideias são frescas e inventivas, possuindo um magnetismo natural para assumir a linha de frente em projetos, negócios e decisões desafiadoras.",
+                soul: "O anseio secreto do seu coração é a liberdade absoluta para criar e viver de acordo com suas próprias regras. Você busca ser reconhecido por sua singularidade e detesta sentir-se subordinado ou cerceado em sua expressão mais genuína.",
+                persona: "Os outros enxergam você como alguém dinâmico, decidido, focado e à frente do seu tempo. Sua presença transmite segurança imediata, despertando respeito e admiração por onde passa.",
+                personalYear: "Você está vivendo um Ano Pessoal 1, que marca o início de um novo ciclo de 9 anos. É hora de plantar novas metas, iniciar cursos, novos negócios e renovar completamente sua vida. Tenha coragem para recomeçar."
+            },
+            2: {
+                archetype: "O Conciliador Sábio & A Força da Harmonia",
+                destiny: "Seu Caminho de Vida é o da diplomacia, da sensibilidade refinada e da construção de pontes entre as pessoas. Sua missão espiritual é ensinar a arte da coexistência pacífica, mediando conflitos e demonstrando que a verdadeira força repousa na empatia, na escuta atenta e na capacidade de cooperar com generosidade.",
+                expression: "Você manifesta seus talentos através da sensibilidade artística, da psicologia e da habilidade de trabalhar em equipe com maestria. Seu olhar capta nuances invisíveis para a maioria, tornando você um conselheiro nato e um pacificador indispensável.",
+                soul: "Sua alma anseia profundamente por acolhimento sincero, afeto leal e relações estáveis. Nada preenche tanto o seu coração quanto a sensação de pertencimento, a ternura compartilhada e a certeza de viver em um ambiente pacificado.",
+                persona: "As pessoas percebem em você uma aura acolhedora, gentil, paciente e profundamente leal. Você transmite a confiança de alguém com quem sempre se pode desabafar sem medo de ser julgado.",
+                personalYear: "Seu Ano Pessoal 2 pede paciência ativa, cooperação e cultivo das sementes plantadas anteriormente. Evite decisões precipitadas; é um período de gestação, aprimoramento de parcerias e cuidado com os detalhes."
+            },
+            3: {
+                archetype: "O Comunicador Criativo & O Entusiasmo da Vida",
+                destiny: "Seu Caminho de Vida vibra na frequência da autoexpressão, da alegria contagiante e da imaginação fértil. Sua missão cósmica é iluminar o mundo através da palavra, da arte e do otimismo, lembrando a humanidade de que a vida é uma celebração que merece ser vivida com entusiasmo, leveza e cores vivas.",
+                expression: "Você se expressa com facilidade verbal, carisma magnético e talento natural para as artes, oratória e comunicação social. Sua mente é versátil e inventiva, encontrando saídas criativas e inspiradoras até nos cenários mais complexos.",
+                soul: "Seu coração busca desesperadamente ser ouvido, compreendido e valorizado por sua imaginação. Você precisa de palcos onde possa compartilhar seus sentimentos com verdade, cercado de beleza, risadas e intercâmbio de ideias enriquecedoras.",
+                persona: "Você é visto como alguém jovial, divertido, simpático e de excelente companhia. Sua presença ilumina qualquer ambiente e contagia as pessoas ao seu redor com uma energia calorosa e festiva.",
+                personalYear: "Seu Ano Pessoal 3 é uma fase de grande expansão social, criatividade e visibilidade. É momento de se comunicar, divulgar seus projetos, fazer novas amizades e celebrar os primeiros frutos do seu esforço."
+            },
+            4: {
+                archetype: "O Construtor Sólido & A Mestria da Disciplina",
+                destiny: "Seu Caminho de Vida está alicerçado na perseverança, no trabalho metódico e na criação de bases duradouras. Sua missão é transformar sonhos abstratos em realidades concretas, edificando estruturas seguras para sua família e comunidade com ética impecável, honestidade e paciência férrea.",
+                expression: "Você expressa sua competência através da organização prática, do olhar atento aos detalhes técnicos e da confiabilidade absoluta. Quando você assume uma responsabilidade, todos sabem que ela será cumprida com perfeição e pontualidade.",
+                soul: "Sua motivação mais íntima é a segurança, a estabilidade e a ordem. Sua alma se pacifica quando seus alicerces materiais e afetivos estão sólidos, permitindo que você durma em paz com o sentimento de dever cumprido.",
+                persona: "A impressão que você causa no mundo é a de alguém sóbrio, firme, pontual e inegociável em seus princípios morais. Você é o porto seguro em quem todos confiam nos momentos de turbulência.",
+                personalYear: "Seu Ano Pessoal 4 exige foco prático, organização financeira e muito trabalho dedicado. É hora de organizar documentos, investir no seu patrimônio e construir alicerces inabaláveis para o futuro."
+            },
+            5: {
+                archetype: "O Explorador Livre & O Agente da Transformação",
+                destiny: "Seu Caminho de Vida é uma constante viagem de descoberta, versatilidade e renovação. Sua missão é romper dogmas limitantes, abraçar a impermanência e ensinar que a verdadeira segurança reside na capacidade de se adaptar com inteligência a qualquer mudança que o universo apresente.",
+                expression: "Você se expressa com dinamismo relâmpago, curiosidade insaciável e magnetismo progressista. É capaz de assimilar novidades tecnológicas e culturais com facilidade incomparável, adaptando-se a diferentes ambientes com charme e desenvoltura.",
+                soul: "O maior anseio da sua alma é a liberdade para voar, viajar, experimentar novos sabores, culturas e visões de mundo. A rotina rígida asfixia o seu espírito; você precisa de espaço para reinventar seus caminhos constantemente.",
+                persona: "As pessoas o enxergam como alguém aventureiro, atraente, espontâneo e imprevisível. Sua mente aberta e sem preconceitos atrai pessoas de todos os estilos que buscam inspiração para sair da mesmice.",
+                personalYear: "Seu Ano Pessoal 5 traz o vento revigorante das mudanças inesperadas. Viagens, surpresas, novas oportunidades profissionais e reviravoltas positivas estão em pauta. Seja flexível e surfe as ondas da vida."
+            },
+            6: {
+                archetype: "O Guardião Afetuoso & A Harmonia do Amor",
+                destiny: "Seu Caminho de Vida é guiado pela devoção ao bem-estar coletivo, ao equilíbrio familiar e à beleza do amor compartilhado. Sua missão é acolher os corações desamparados, cuidar da saúde e harmonia do seu lar e inspirar a justiça social através da compaixão e da responsabilidade comunitária.",
+                expression: "Você expressa seus dons através do zelo impecável, do senso estético apurado e da capacidade de criar ambientes acolhedores e reconfortantes. Tem talento para a cura, a culinária, a decoração, o ensino e a mediação pacífica.",
+                soul: "Sua alma anseia por construir um ninho de amor, onde todos se sintam seguros, protegidos e respeitados. Você se realiza profundamente quando consegue aliviar a dor de quem ama e restaurar a paz em suas relações.",
+                persona: "Você projeta a imagem de uma figura calorosa, protetora, refinada e confiável. As pessoas sentem vontade de se aproximar de você pela sensação imediata de aconchego e ternura que você emana.",
+                personalYear: "Seu Ano Pessoal 6 volta seus holofotes para o lar, a família e os laços afetivos. É um ano ideal para reformas residenciais, fortalecimento de casamentos, cura de feridas familiares e reconciliações."
+            },
+            7: {
+                archetype: "O Místico Filósofo & O Investigador da Verdade",
+                destiny: "Seu Caminho de Vida é a nobre busca da sabedoria espiritual e do discernimento refinado. Sua missão é mergulhar além das aparências materiais, desvendando as leis ocultas da mente e do cosmos para elevar a consciência e compartilhar um entendimento que transcende o óbvio.",
+                expression: "Você manifesta seu potencial através da pesquisa aprofundada, do intelecto analítico e de uma intuição quase premonitória. Sua mente é feita para decifrar mistérios, teorias complexas e segredos da psique humana.",
+                soul: "O que a sua alma mais busca é a solitude sagrada para contemplar, estudar e meditar. Você necessita de momentos de silêncio para recarregar sua mente, longe das frivolidades e do ruído do mundo exterior.",
+                persona: "Você é visto como alguém elegante, misterioso, seletivo e detentor de uma sabedoria singular. Sua postura reservada transmite profundidade, despertando grande respeito e admiração intelectual.",
+                personalYear: "Seu Ano Pessoal 7 convida à pausa consciente, introspecção e aprimoramento interior. É um ciclo ideal para estudos, retiros, práticas espirituais e autoconhecimento profundo. Ouça a sua intuição."
+            },
+            8: {
+                archetype: "O Realizador Próspero & A Maestria da Abundância",
+                destiny: "Seu Caminho de Vida está sintonizado com o poder da manifestação material, a justiça equilibrada e a liderança de grande escala. Sua missão é administrar a riqueza e os recursos materiais com retidão ética, demonstrando que a espiritualidade e a abundância financeira podem e devem caminhar juntas.",
+                expression: "Você se expressa com visão estratégica incomparável, tino administrativo e facilidade para gerenciar equipes e negócios grandiosos. Sabe reconhecer oportunidades lucrativas e conduzir projetos com firmeza e autoridade moral.",
+                soul: "Sua alma almeja a independência financeira absoluta e o poder de realizar mudanças duradouras no mundo material. Você quer ver o fruto do seu trabalho gerando empregos, segurança e prosperidade concreta para as próximas gerações.",
+                persona: "As pessoas o enxergam como uma figura de liderança nata, influente, focada e bem-sucedida. Sua imponência e pragmatismo inspiram confiança instantânea em negociações e decisões estratégicas.",
+                personalYear: "Seu Ano Pessoal 8 é o grande ano da colheita material e do progresso profissional. Assuntos financeiros, contratos importantes e avanço de carreira ganham força monumental. Aja com justiça e integridade."
+            },
+            9: {
+                archetype: "O Humanitário Compassivo & A Sabedoria Universal",
+                destiny: "Seu Caminho de Vida é o da compaixão cósmica, da generosidade desinteressada e do amor que abraça toda a humanidade. Sua missão é inspirar a tolerância, curar preconceitos e ensinar a sabedoria do desapego, preparando as almas para fecharem ciclos antigos com dignidade e gratidão.",
+                expression: "Você expressa sua luz através do carisma universal, da empatia profunda e da capacidade de mobilizar consciências em prol de causas nobres. Tem talento nato para a oratória inspiradora, o aconselhamento e a filantropia.",
+                soul: "O maior anseio do seu coração é viver em um mundo mais justo, fraterno e amoroso. Sua alma sofre com a dor do próximo e encontra sua maior alegria quando consegue transformar lágrimas em sorrisos de esperança.",
+                persona: "Você é percebido como alguém magnânimo, sábio, generoso e de coração infinito. Sua presença evoca respeito reverente, como a de um mestre que compreende todas as fraquezas humanas sem jamais julgar.",
+                personalYear: "Seu Ano Pessoal 9 marca a conclusão de um grande ciclo. É o momento de desapegar de hábitos desgastados, perdoar mágoas do passado e finalizar pendências para abrir espaço para o novo ciclo de 9 anos."
+            },
+            11: {
+                archetype: "O Mensageiro Cósmico & A Intuição Iluminada (Mestre 11)",
+                destiny: "Como Número Mestre 11, você carrega uma missão espiritual de alta voltagem vibracional. Você é um farol de intuição e iluminação, destinado a inspirar a transformação da consciência humana através de sua sensibilidade premonitória e de sua visão espiritual transcendente.",
+                expression: "Sua expressão é magnética, visionária e profundamente intuitiva. Você canaliza ideias avançadas que tocam as fibras mais sutis da alma humana, atuando como uma ponte viva entre o plano terreno e as verdades divinas.",
+                soul: "Sua alma anseia por guiar outros em direção à luz, vivendo com integridade cósmica e servindo a um propósito que vá muito além da sobrevivência material comum.",
+                persona: "Visto como uma pessoa inspiradora, etérea e visionária, cuja presença serena transmite uma sabedoria que parece vir de outras dimensões.",
+                personalYear: "Ano Mestre 11: Um período de despertar espiritual vertiginoso, intuições claríssimas e iluminação de propósitos vitais. Confie em sua voz interior."
+            },
+            22: {
+                archetype: "O Grande Arquiteto & O Construtor do Futuro (Mestre 22)",
+                destiny: "Como Número Mestre 22, você possui a raríssima capacidade de unir o idealismo espiritual mais elevado ao pragmatismo material mais eficiente. Sua missão é idealizar e concretizar projetos monumentais que beneficiem milhares de pessoas.",
+                expression: "Você manifesta seu poder através da criação de sistemas inovadores, empreendimentos de grande impacto social e estruturas sólidas que resistem ao teste do tempo.",
+                soul: "Sua alma queima pelo desejo de deixar um legado duradouro de progresso, harmonia e prosperidade tangível para toda a humanidade.",
+                persona: "Percebido como alguém genial, realizador em escala cósmica, dotado de uma autoridade serena e de uma visão de futuro sem precedentes.",
+                personalYear: "Ano Mestre 22: Época propícia para transformar seus sonhos mais audaciosos em planos concretos, erguendo as bases de realizações extraordinárias."
+            }
+        };
+
+        // NAVEGAÇÃO SUAVE ENTRE OS CAMPOS DE DATA
+        function handleDateInput(el, nextId, maxLen) {
+            el.value = el.value.replace(/\D/g, '');
+            if (el.value.length >= maxLen && nextId) {
+                const next = document.getElementById(nextId);
+                if (next) next.focus();
+            }
+        }
+
+        // REDUÇÃO NUMEROLÓGICA PITAGÓRICA (COM RECONHECIMENTO DE MESTRES 11 E 22)
+        function reduceNumber(num, preserveMasters = true) {
+            let n = num;
+            while (n > 9) {
+                if (preserveMasters && (n === 11 || n === 22)) {
+                    return n;
+                }
+                n = String(n).split('').reduce((acc, digit) => acc + parseInt(digit, 10), 0);
+            }
+            return n;
+        }
+
+        // LIMPEZA E CÁLCULO DAS LETRAS DO NOME
+        function calculateNameNumbers(name) {
+            const clean = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+            let totalExpression = 0;
+            let totalSoul = 0;
+            let totalPersona = 0;
+
+            for (let char of clean) {
+                if (PYTHAGOREAN_TABLE[char]) {
+                    const val = PYTHAGOREAN_TABLE[char];
+                    totalExpression += val;
+
+                    if (VOWELS.includes(char)) {
+                        totalSoul += val;
+                    } else {
+                        totalPersona += val;
+                    }
+                }
+            }
+
+            return {
+                expression: reduceNumber(totalExpression, true),
+                soul: reduceNumber(totalSoul, true),
+                persona: reduceNumber(totalPersona, false)
+            };
+        }
+
+        // CÁLCULO DA DATA DE NASCIMENTO (DESTINO & ANO PESSOAL)
+        function calculateDateNumbers(day, month, year) {
+            // Destino (Caminho de Vida)
+            const sumDay = reduceNumber(day, false);
+            const sumMonth = reduceNumber(month, false);
+            const sumYear = reduceNumber(year, false);
+            const destiny = reduceNumber(sumDay + sumMonth + sumYear, true);
+
+            // Ano Pessoal para o ano corrente (2026)
+            const currentYear = 2026;
+            const sumCurYear = reduceNumber(currentYear, false);
+            const personalYear = reduceNumber(sumDay + sumMonth + sumCurYear, false);
+
+            return {
+                destiny: destiny,
+                personalYear: personalYear
+            };
+        }
+
+        // GERAÇÃO DA SÍNTESE DO MAPA INTEGRADO (~180 PALAVRAS)
+        function generateIntegratedSynthesis(name, destiny, expression, soul, persona, personalYear) {
+            const dData = NUMBERS_DATA[destiny] || NUMBERS_DATA[1];
+            const eData = NUMBERS_DATA[expression] || NUMBERS_DATA[1];
+            const sData = NUMBERS_DATA[soul] || NUMBERS_DATA[1];
+
+            const p1 = `O Mapa Numerológico de <strong>${name}</strong> revela uma harmonia vibracional de profunda singularidade. Seu Caminho de Vida número <strong>${destiny}</strong> convoca sua alma a viver sob a frequência de <em>${dData.archetype}</em>, apontando que sua evolução máxima nesta existência exige fidelidade inegociável à sua missão interior e maturidade para superar qualquer medo de assumir seu próprio brilho.`;
+
+            const p2 = `Essa vocação fundamental dialoga perfeitamente com sua Expressão <strong>${expression}</strong> e a motivação da sua Alma <strong>${soul}</strong>. Enquanto seus dons naturais o impulsionam a atuar no mundo como <em>${eData.archetype}</em>, seus sentimentos mais sagrados buscam o aconchego de <em>${sData.archetype}</em>. Quando você alinha o que seu coração almeja com as atitudes que expressa diariamente, as portas da abundância se escancaram com naturalidade e leveza.`;
+
+            const p3 = `No atual ciclo de 2026, seu Ano Pessoal <strong>${personalYear}</strong> atua como um catalisador decisivo. Este período convida você a ancorar suas decisões com clareza, aproveitando a força dos seus números sagrados para manifestar prosperidade material, paz de espírito e realizações sólidas que permanecerão como bênçãos em sua caminhada.`;
+
+            return `<p>${p1}</p><p>${p2}</p><p>${p3}</p>`;
+        }
+
+        // WEB AUDIO API
+        let audioCtx = null;
+        let soundEnabled = true;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                if (type === 'calc') {
+                    // Efeito sonoro de frequência matemática ascendente
+                    [330, 440, 554, 659, 880].forEach((f, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(f, now + (i * 0.08));
+                        gain.gain.setValueAtTime(0.12, now + (i * 0.08));
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.08) + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + (i * 0.08));
+                        osc.stop(now + (i * 0.08) + 0.38);
+                    });
+                } else if (type === 'fanfare') {
+                    // Acorde de celebração pitagórica
+                    [528, 660, 792, 1056].forEach((f, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(f, now + (i * 0.05));
+                        gain.gain.setValueAtTime(0.15, now + (i * 0.05));
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.05) + 1.2);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + (i * 0.05));
+                        osc.stop(now + (i * 0.05) + 1.25);
+                    });
+                }
+            } catch(e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // MANIPULAÇÃO DO FORMULÁRIO E EXIBIÇÃO
+        function handleCalculate(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const dayStr = document.getElementById('birthDay').value.trim();
+            const monthStr = document.getElementById('birthMonth').value.trim();
+            const yearStr = document.getElementById('birthYear').value.trim();
+
+            const day = parseInt(dayStr, 10);
+            const month = parseInt(monthStr, 10);
+            const year = parseInt(yearStr, 10);
+
+            if (!name || isNaN(day) || isNaN(month) || isNaN(year)) {
+                alert("Por favor, preencha o Nome Completo e o Dia, Mês e Ano de nascimento.");
+                return;
+            }
+
+            if (day < 1 || day > 31) {
+                alert("Por favor, digite um dia válido (entre 01 e 31).");
+                document.getElementById('birthDay').focus();
+                return;
+            }
+
+            if (month < 1 || month > 12) {
+                alert("Por favor, digite um mês válido (entre 01 e 12).");
+                document.getElementById('birthMonth').focus();
+                return;
+            }
+
+            if (year < 1000 || year > 2999) {
+                alert("Por favor, digite um ano válido com 4 dígitos (ex: 1985 ou 2030).");
+                document.getElementById('birthYear').focus();
+                return;
+            }
+
+            // Transição para estado de carregamento
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('resultsPanel').style.display = 'none';
+            document.getElementById('loadingBox').style.display = 'flex';
+
+            playSound('calc');
+
+            setTimeout(() => {
+                renderResults(name, day, month, year);
+            }, 1200);
+        }
+
+        function renderResults(name, day, month, year) {
+            const nameNums = calculateNameNumbers(name);
+            const dateNums = calculateDateNumbers(day, month, year);
+
+            const destiny = dateNums.destiny;
+            const expression = nameNums.expression;
+            const soul = nameNums.soul;
+            const persona = nameNums.persona;
+            const personalYear = dateNums.personalYear;
+
+            // Dados dos números
+            const dData = NUMBERS_DATA[destiny] || NUMBERS_DATA[1];
+            const eData = NUMBERS_DATA[expression] || NUMBERS_DATA[1];
+            const sData = NUMBERS_DATA[soul] || NUMBERS_DATA[1];
+            const pData = NUMBERS_DATA[persona] || NUMBERS_DATA[1];
+            const yData = NUMBERS_DATA[personalYear] || NUMBERS_DATA[1];
+
+            // Preenche cabeçalho
+            document.getElementById('resPersonName').innerText = name;
+            document.getElementById('resPersonMeta').innerText = `Nascido em ${String(day).padStart(2,'0')}/${String(month).padStart(2,'0')}/${year} • Vibrações Pitagóricas`;
+
+            // Card 1: Destino
+            document.getElementById('badgeDestiny').innerText = destiny;
+            document.getElementById('titleDestiny').innerText = dData.archetype;
+            document.getElementById('descDestiny').innerText = dData.destiny;
+
+            // Card 2: Expressão
+            document.getElementById('badgeExpression').innerText = expression;
+            document.getElementById('titleExpression').innerText = eData.archetype;
+            document.getElementById('descExpression').innerText = eData.expression;
+
+            // Card 3: Alma
+            document.getElementById('badgeSoul').innerText = soul;
+            document.getElementById('titleSoul').innerText = sData.archetype;
+            document.getElementById('descSoul').innerText = sData.soul;
+
+            // Card 4: Personalidade
+            document.getElementById('badgePersona').innerText = persona;
+            document.getElementById('titlePersona').innerText = pData.archetype;
+            document.getElementById('descPersona').innerText = pData.persona;
+
+            // Card 5: Ano Pessoal
+            document.getElementById('badgeYear').innerText = personalYear;
+            document.getElementById('titleYear').innerText = `Ano ${personalYear}: ${yData.archetype.split('&')[0]}`;
+            document.getElementById('descYear').innerText = yData.personalYear;
+
+            // Síntese Integrada
+            document.getElementById('synthesisText').innerHTML = generateIntegratedSynthesis(name, destiny, expression, soul, persona, personalYear);
+
+            // Dezenas da Sorte Pessoal
+            const ballsContainer = document.getElementById('luckyBallsContainer');
+            ballsContainer.innerHTML = '';
+
+            const luckyList = [
+                { num: day, label: "Dia" },
+                { num: destiny, label: "Destino" },
+                { num: expression, label: "Expressão" },
+                { num: soul, label: "Alma" },
+                { num: personalYear, label: "Ano 26" }
+            ];
+
+            luckyList.forEach(item => {
+                const wrap = document.createElement('div');
+                wrap.className = 'lucky-ball-item';
+                wrap.innerHTML = `
+                    <div class="lucky-ball">${String(item.num).padStart(2, '0')}</div>
+                    <span class="lucky-ball-tag">${item.label}</span>
+                `;
+                ballsContainer.appendChild(wrap);
+            });
+
+            // Exibição do painel
+            document.getElementById('loadingBox').style.display = 'none';
+            document.getElementById('resultsPanel').style.display = 'flex';
+
+            playSound('fanfare');
+            triggerConfetti();
+
+            // Rola suavemente até os resultados
+            document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('resultsPanel').style.display = 'none';
+            document.getElementById('formContainer').style.display = 'flex';
+            document.getElementById('fullName').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // CONFETTI CELEBRATIVO
+        function triggerConfetti() {
+            const c = document.getElementById('confettiCanvas');
+            const cctx = c.getContext('2d');
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd700', '#ffea79', '#b266ff', '#00ff88', '#ffffff'];
+
+            for (let i = 0; i < 90; i++) {
+                particles.push({
+                    x: c.width / 2,
+                    y: c.height / 2,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 0.7) * 14,
+                    size: Math.random() * 5 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360
+                });
+            }
+
+            function render() {
+                cctx.clearRect(0, 0, c.width, c.height);
+                let alive = false;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.24;
+                    p.alpha -= 0.009;
+
+                    if (p.alpha > 0) {
+                        alive = true;
+                        cctx.save();
+                        cctx.globalAlpha = p.alpha;
+                        cctx.fillStyle = p.color;
+                        cctx.translate(p.x, p.y);
+                        cctx.rotate((p.rotation * Math.PI) / 180);
+                        cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                        cctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(render);
+                } else {
+                    cctx.clearRect(0, 0, c.width, c.height);
+                }
+            }
+            requestAnimationFrame(render);
+        }
+
+        // INICIALIZAÇÃO
+        window.addEventListener('DOMContentLoaded', () => {
+            const nameInput = document.getElementById('fullName');
+            if (nameInput) nameInput.focus();
+        });
+    </script>
+</body>
+</html>

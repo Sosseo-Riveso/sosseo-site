@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Biscoito da Sorte Místico - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090414;
+            --card-bg: #140a26;
+            --panel-bg: #1c0e35;
+            --primary: #8a2be2;
+            --primary-glow: #b266ff;
+            --accent-gold: #ffd700;
+            --gold-bright: #ffea79;
+            --accent-green: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #aba0bf;
+            --border-glow: rgba(255, 215, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        h1, h2, h3, h4, .mystic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 14px 10px 30px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.3) 0%, transparent 65%),
+                radial-gradient(circle at 85% 90%, rgba(255, 215, 0, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 70%, rgba(0, 255, 136, 0.06) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas de Partículas / Confetes */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Banner Superior Viva Sorte */
+        .top-banner {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.12), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 9px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Altar Principal */
+        .altar-wrapper {
+            width: 100%;
+            max-width: 530px;
+            background: linear-gradient(155deg, #190c33 0%, #0d061c 100%);
+            border-radius: 26px;
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(138, 43, 226, 0.2);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 35%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-tag {
+            font-size: 0.68rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            transition: all 0.2s;
+        }
+
+        .sound-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+        }
+
+        /* Caixa de Instrução Mística */
+        .oracle-guidance {
+            width: 100%;
+            background: rgba(138, 43, 226, 0.12);
+            border-left: 3px solid var(--accent-gold);
+            padding: 8px 12px;
+            border-radius: 6px 12px 12px 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        /* Palco do Biscoito 3D */
+        .cookie-stage {
+            width: 100%;
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .cookie-aura {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, rgba(138, 43, 226, 0.15) 50%, transparent 70%);
+            animation: pulseAura 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseAura {
+            0%, 100% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Biscoito SVG 3D interativo */
+        .cookie-wrapper {
+            position: relative;
+            width: 200px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cookie-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .cookie-wrapper.cracking {
+            animation: shakeCookie 0.4s ease-in-out;
+        }
+
+        @keyframes shakeCookie {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-5deg) scale(1.04); }
+            40% { transform: rotate(6deg) scale(1.06); }
+            60% { transform: rotate(-4deg); }
+            80% { transform: rotate(3deg); }
+        }
+
+        .cookie-half-left, .cookie-half-right {
+            position: absolute;
+            width: 110px;
+            height: 150px;
+            transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.8s;
+        }
+
+        .cookie-half-left {
+            left: 0;
+            transform-origin: left center;
+        }
+
+        .cookie-half-right {
+            right: 0;
+            transform-origin: right center;
+        }
+
+        .cookie-opened .cookie-half-left {
+            transform: translateX(-48px) rotate(-22deg);
+            opacity: 0.85;
+        }
+
+        .cookie-opened .cookie-half-right {
+            transform: translateX(48px) rotate(22deg);
+            opacity: 0.85;
+        }
+
+        /* Pergaminho da Revelação */
+        .fortune-paper {
+            position: absolute;
+            width: 280px;
+            background: linear-gradient(135deg, #fffdf0 0%, #faeec4 100%);
+            color: #1f1203;
+            border-radius: 8px;
+            padding: 14px 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(255, 215, 0, 0.6);
+            border: 1px solid #d4af37;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.2) translateY(20px);
+            pointer-events: none;
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+
+        .cookie-opened .fortune-paper {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .fortune-quote {
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #4a2900;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .fortune-lucky-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #8c5b00;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+        }
+
+        .lucky-numbers-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .lucky-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #8a2be2;
+            color: #fff;
+            font-weight: 900;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .fortune-meta-row {
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #553300;
+            border-top: 1px dashed #d4af37;
+            padding-top: 6px;
+        }
+
+        /* Botão de Quebrar / Revelar */
+        .btn-action-cookie {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6a800 100%);
+            color: #000;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-action-cookie:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-action-cookie:active {
+            transform: translateY(1px);
+        }
+
+        /* Painel de Resultados Completo */
+        .result-details-panel {
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 16px;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            font-size: 0.88rem;
+            color: var(--accent-gold);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .action-buttons-group {
+            display: flex;
+            gap: 8px;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .btn-share-zap {
+            background: #25d366;
+            color: #fff;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .btn-share-zap:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-bet-partner {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-bet-partner:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-reset-cookie {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-muted);
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-reset-cookie:hover {
+            color: #fff;
+            border-color: var(--accent-gold);
+        }
+
+        /* Affiliate Footer Card */
+        .affiliate-card {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(35, 15, 55, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .affiliate-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .affiliate-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .nav-back-link {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-back-link:hover {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Top Partner Banner -->
+    <div class="top-banner">
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <span>🍀</span>
+            <span>Canal Oficial de Sorteios Viva Sorte</span>
+        </div>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Títulos R$ 0,99 👉</a>
+    </div>
+
+    <!-- Altar Principal -->
+    <main class="altar-wrapper">
+        
+        <!-- Header -->
+        <header class="header-bar">
+            <div class="logo-box">
+                <h1 class="game-title">🥠 BISCOITO <span style="font-size: 0.9rem; color: var(--accent-gold);">DA SORTE</span></h1>
+                <span class="game-tag">Mensagem Cósmica & Números Diários</span>
+            </div>
+            <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+        </header>
+
+        <!-- Orientação -->
+        <section class="oracle-guidance">
+            Respire fundo, mentalize seu maior desejo ou objetivo do dia e toque no biscoito sagrado para parti-lo!
+        </section>
+
+        <!-- Botão de Ação no Topo para Fácil Acesso Mobile -->
+        <button class="btn-action-cookie" id="breakBtn" onclick="crackCookie()">
+            Partir Biscoito da Sorte ✨
+        </button>
+
+        <!-- Palco do Biscoito 3D Interativo -->
+        <section class="cookie-stage" onclick="crackCookie()">
+            <div class="cookie-aura"></div>
+
+            <div class="cookie-wrapper" id="cookieWrapper">
+                <!-- Metade Esquerda do Biscoito (SVG Dourado Crocante) -->
+                <svg class="cookie-half-left" viewBox="0 0 120 160">
+                    <defs>
+                        <linearGradient id="cookieGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffdf73" />
+                            <stop offset="45%" stop-color="#e29b14" />
+                            <stop offset="85%" stop-color="#9e5700" />
+                            <stop offset="100%" stop-color="#693400" />
+                        </linearGradient>
+                        <filter id="shadowLeft" x="-20%" y="-20%" width="150%" height="150%">
+                            <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/>
+                        </filter>
+                    </defs>
+                    <path d="M110,20 C85,15 35,35 15,75 C0,105 15,140 55,145 C85,150 105,125 110,80 Z" 
+                          fill="url(#cookieGradLeft)" filter="url(#shadowLeft)" stroke="#ffea85" stroke-width="1.5"/>
+                    <!-- Rachaduras crocantes -->
+                    <path d="M60,45 Q75,70 105,80" stroke="#7a3e00" stroke-width="2" fill="none" opacity="0.6"/>
+                    <path d="M40,95 Q70,105 105,85" stroke="#7a3e00" stroke-width="1.5" fill="none" opacity="0.5"/>
+                    <circle cx="45" cy="65" r="2.5" fill="#522700" opacity="0.4"/>
+                    <circle cx="70" cy="115" r="2" fill="#522700" opacity="0.4"/>
+                </svg>
+
+                <!-- Metade Direita do Biscoito -->
+                <svg class="cookie-half-right" viewBox="0 0 120 160">
+                    <defs>
+                        <linearGradient id="cookieGradRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffe68a" />
+                            <stop offset="45%" stop-color="#e29b14" />
+                            <stop offset="85%" stop-color="#9e5700" />
+                            <stop offset="100%" stop-color="#693400" />
+                        </linearGradient>
+                        <filter id="shadowRight" x="-20%" y="-20%" width="150%" height="150%">
+                            <feDropShadow dx="-2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/>
+                        </filter>
+                    </defs>
+                    <path d="M10,20 C35,15 85,35 105,75 C120,105 105,140 65,145 C35,150 15,125 10,80 Z" 
+                          fill="url(#cookieGradRight)" filter="url(#shadowRight)" stroke="#ffea85" stroke-width="1.5"/>
+                    <!-- Rachaduras crocantes -->
+                    <path d="M60,45 Q45,70 15,80" stroke="#7a3e00" stroke-width="2" fill="none" opacity="0.6"/>
+                    <path d="M80,95 Q50,105 15,85" stroke="#7a3e00" stroke-width="1.5" fill="none" opacity="0.5"/>
+                    <circle cx="75" cy="65" r="2.5" fill="#522700" opacity="0.4"/>
+                    <circle cx="50" cy="115" r="2" fill="#522700" opacity="0.4"/>
+                </svg>
+
+                <!-- Papel com a Mensagem Misteriosa -->
+                <div class="fortune-paper" id="fortunePaper">
+                    <div class="fortune-quote" id="quoteText">"A paciência e o foco transformarão seus planos em grandes conquistas."</div>
+                    <div class="fortune-lucky-label">Suas Dezenas da Sorte:</div>
+                    <div class="lucky-numbers-row" id="luckyNumbersRow">
+                        <span class="lucky-num">07</span>
+                        <span class="lucky-num">14</span>
+                        <span class="lucky-num">28</span>
+                        <span class="lucky-num">33</span>
+                        <span class="lucky-num">42</span>
+                        <span class="lucky-num">59</span>
+                    </div>
+                    <div class="fortune-meta-row">
+                        <span>Cor: <strong id="luckyColor">Dourado Solar</strong></span>
+                        <span>Amuleto: <strong id="luckyAmulet">Trevo de 4 Folhas</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Painel Detalhado com Ações & Compartilhamento -->
+        <section class="result-details-panel" id="resultDetails">
+            <div class="result-header">
+                <span>✨ REVELAÇÃO DO UNIVERSO</span>
+                <span style="color: var(--accent-green); font-size: 0.75rem;">100% Sintonizado</span>
+            </div>
+
+            <div class="action-buttons-group">
+                <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-bet-partner">
+                    Apostar Dezenas no Viva Sorte (R$ 0,99) 🍀
+                </a>
+                
+                <a href="#" id="zapShareLink" target="_blank" class="btn-share-zap">
+                    Compartilhar Mensagem no WhatsApp 📲
+                </a>
+
+                <button type="button" class="btn-reset-cookie" onclick="resetCookie()">
+                    🔄 Tirar Outra Mensagem do Dia
+                </button>
+            </div>
+        </section>
+
+        <!-- Affiliate Viva Sorte Footer Card -->
+        <section class="affiliate-card">
+            <div class="affiliate-title">Concorra a Carro 0Km, Casas e PIX todo domingo!</div>
+            <div class="affiliate-desc">Coloque suas dezenas em ação com os títulos autorizados Viva Sorte a partir de R$ 0,99.</div>
+        </section>
+
+        <a href="../index.html" class="nav-back-link">
+            ← Voltar ao Portal de Jogos Esotéricos
+        </a>
+
+    </main>
+
+    <script>
+        // CONFIGURAÇÕES & DADOS DO ORÁCULO
+        const VIVASORTE_URL = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+
+        const FORTUNES = [
+            "A abundância não é algo que adquirimos, mas uma sintonia que permitimos entrar.",
+            "Um novo ciclo de prosperidade começa quando você confia no seu próprio valor.",
+            "Uma oportunidade financeira disfarçada de desafio se revelará nos próximos dias.",
+            "Grandes vitórias exigem passos decididos. O momento de agir com fé é hoje.",
+            "Sua intuição é sua bússola mais precisa. Escute a voz suave que habita em seu peito.",
+            "A generosidade que você plantou no passado está pronta para ser colhida em dobro.",
+            "Uma notícia inesperada trará um sorriso largo e alívio para seu coração esta semana.",
+            "Não tenha medo de mudar a rota; rios que contornam pedras chegam aos maiores oceanos.",
+            "A prosperidade acompanha quem tem clareza e gratidão por cada pequena vitória.",
+            "Sua determinação silenciosa atrairá o reconhecimento de pessoas influentes.",
+            "As portas que estavam trancadas começam a se abrir com extrema facilidade.",
+            "Confie: o universo organiza os detalhes enquanto você dorme em paz.",
+            "Uma surpresa positiva ligada a dinheiro e negócios chegará antes do previsto.",
+            "Quem agradece antes de receber acelera a manifestação de seus maiores milagres.",
+            "Sua energia atrai exatamente aquilo que você emana. Vibração alta atrai sorte pura!"
+        ];
+
+        const COLORS = [
+            "Dourado Solar", "Verde Esmeralda", "Azul Safira", "Violeta Real", "Branco Pérola", 
+            "Rubi Carmesim", "Laranja Citrino", "Turquesa Prosperidade"
+        ];
+
+        const AMULETS = [
+            "Trevo de 4 Folhas", "Pirita Dourada", "Olho Grego", "Moeda Chinesa", 
+            "Ferradura da Sorte", "Elefante da Riqueza", "Chave Dourada"
+        ];
+
+        let soundEnabled = true;
+        let isOpened = false;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundToggle');
+            btn.innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // SÍNTESE DO SOM REALISTA DE CROCÂNCIA DO BISCOITO (SNAP / CRUNCH)
+        function playCrunchSound() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                // 1. Ruído de quebra crocante (Noise Buffer)
+                const bufferSize = ctx.sampleRate * 0.18;
+                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+                }
+
+                const whiteNoise = ctx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(2400, now);
+                filter.Q.setValueAtTime(3.0, now);
+
+                const gainNode = ctx.createGain();
+                gainNode.gain.setValueAtTime(0.85, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+
+                whiteNoise.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                whiteNoise.start(now);
+
+                // 2. Estalo seco em frequência grave-média
+                const snapOsc = ctx.createOscillator();
+                const snapGain = ctx.createGain();
+                snapOsc.type = 'triangle';
+                snapOsc.frequency.setValueAtTime(450, now);
+                snapOsc.frequency.exponentialRampToValueAtTime(80, now + 0.08);
+
+                snapGain.gain.setValueAtTime(0.7, now);
+                snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+                snapOsc.connect(snapGain);
+                snapGain.connect(ctx.destination);
+                snapOsc.start(now);
+                snapOsc.stop(now + 0.1);
+
+                // 3. Sino angelical suave revelando a mensagem
+                setTimeout(() => {
+                    playChimeFanfare();
+                }, 350);
+
+            } catch (e) {
+                console.warn("Audio error:", e);
+            }
+        }
+
+        function playChimeFanfare() {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const now = ctx.currentTime + (idx * 0.08);
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.55);
+                });
+            } catch (e) {}
+        }
+
+        // CONFETES & PARTÍCULAS DOURADAS
+        function triggerConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd700', '#ffea79', '#8a2be2', '#00ff88', '#ffffff'];
+
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 80,
+                    y: canvas.height * 0.45,
+                    size: Math.random() * 6 + 3,
+                    speedX: (Math.random() - 0.5) * 12,
+                    speedY: (Math.random() - 1.2) * 12,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    gravity: 0.28,
+                    opacity: 1
+                });
+            }
+
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+                particles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    p.speedY += p.gravity;
+                    p.rotation += p.rotationSpeed;
+                    p.opacity -= 0.012;
+
+                    if (p.opacity > 0) {
+                        alive = true;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = Math.max(0, p.opacity);
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.5);
+                        ctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(render);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            requestAnimationFrame(render);
+        }
+
+        // MECÂNICA DE QUEBRAR O BISCOITO
+        function crackCookie() {
+            if (isOpened) return;
+            isOpened = true;
+
+            const cookieWrapper = document.getElementById('cookieWrapper');
+            const breakBtn = document.getElementById('breakBtn');
+
+            // Tremedeira antes do estalo
+            cookieWrapper.classList.add('cracking');
+            playCrunchSound();
+
+            setTimeout(() => {
+                cookieWrapper.classList.remove('cracking');
+                cookieWrapper.classList.add('cookie-opened');
+                triggerConfetti();
+
+                // Gera conteúdo aleatório
+                generateFortune();
+
+                // Exibe painel detalhado
+                document.getElementById('resultDetails').style.display = 'flex';
+                breakBtn.innerText = "Biscoito Aberto com Sucesso! 🥠";
+                breakBtn.disabled = true;
+                breakBtn.style.opacity = "0.7";
+            }, 300);
+        }
+
+        function generateFortune() {
+            // Frase
+            const quote = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+            document.getElementById('quoteText').innerText = `"${quote}"`;
+
+            // 6 Dezenas únicas de 01 a 60
+            const numbers = new Set();
+            while (numbers.size < 6) {
+                const n = Math.floor(Math.random() * 60) + 1;
+                numbers.add(n < 10 ? '0' + n : '' + n);
+            }
+            const sortedNums = Array.from(numbers).sort((a, b) => parseInt(a) - parseInt(b));
+
+            const numsContainer = document.getElementById('luckyNumbersRow');
+            numsContainer.innerHTML = '';
+            sortedNums.forEach(num => {
+                const span = document.createElement('span');
+                span.className = 'lucky-num';
+                span.innerText = num;
+                numsContainer.appendChild(span);
+            });
+
+            // Cor e Amuleto
+            const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+            const amulet = AMULETS[Math.floor(Math.random() * AMULETS.length)];
+            document.getElementById('luckyColor').innerText = color;
+            document.getElementById('luckyAmulet').innerText = amulet;
+
+            // Link WhatsApp
+            const shareText = encodeURIComponent(
+                `🥠 *Meu Biscoito da Sorte de Hoje:*\n"${quote}"\n\n🍀 *Meus Números da Sorte:* ${sortedNums.join(', ')}\n🎨 *Cor:* ${color} | 🧿 *Amuleto:* ${amulet}\n\nAbra o seu também na Rede Premium TV:`
+            );
+            document.getElementById('zapShareLink').href = `https://api.whatsapp.com/send?text=${shareText}`;
+        }
+
+        function resetCookie() {
+            isOpened = false;
+            const cookieWrapper = document.getElementById('cookieWrapper');
+            const breakBtn = document.getElementById('breakBtn');
+
+            cookieWrapper.classList.remove('cookie-opened');
+            document.getElementById('resultDetails').style.display = 'none';
+
+            breakBtn.innerText = "Partir Biscoito da Sorte ✨";
+            breakBtn.disabled = false;
+            breakBtn.style.opacity = "1";
+        }
+    </script>
+</body>
+</html>

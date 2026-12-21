@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Quebra-Cabeça da Sorte - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0612;
+            --card-bg: #140e24;
+            --panel-bg: #1c1432;
+            --primary: #8a2be2;
+            --primary-light: #a855f7;
+            --accent-gold: #ffd700;
+            --accent-green: #00ff88;
+            --accent-red: #ff3366;
+            --text-main: #ffffff;
+            --text-muted: #9f95b5;
+            --border-glow: rgba(138, 43, 226, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.28) 0%, transparent 60%),
+                radial-gradient(circle at 90% 100%, rgba(255, 215, 0, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(0, 255, 136, 0.08) 0%, transparent 40%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top Partner Banner */
+        .top-banner {
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(138, 43, 226, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Game Wrapper */
+        .game-wrapper {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(138, 43, 226, 0.25);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Bar */
+        .header-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 35%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-tag {
+            font-size: 0.65rem;
+            color: var(--accent-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .sound-btn:hover {
+            color: #fff;
+        }
+
+        /* Theme Selector Bar */
+        .theme-selector-box {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .theme-lbl {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .theme-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+        }
+
+        .btn-theme {
+            background: #11091e;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: var(--text-muted);
+            padding: 7px 4px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn-theme.active {
+            background: linear-gradient(135deg, var(--primary) 0%, #6815b8 100%);
+            color: #fff;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Placar Bar */
+        .scoreboard {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            background: var(--panel-bg);
+            padding: 8px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+        }
+
+        .score-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .score-lbl {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .score-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .score-val.highlight {
+            color: var(--accent-gold);
+        }
+
+        .score-val.timer {
+            color: var(--accent-green);
+        }
+
+        /* Board Area */
+        .board-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 4px auto;
+            border-radius: 18px;
+            background: #0d061a;
+            border: 2px solid rgba(138, 43, 226, 0.5);
+            padding: 6px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7), inset 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        .board {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 5px;
+        }
+
+        .tile {
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: 4px 6px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 10px rgba(0,0,0,0.5);
+            transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+            background-repeat: no-repeat;
+            background-size: 308px 308px; /* 320px - 12px padding */
+        }
+
+        .tile:hover:not(.empty) {
+            transform: scale(1.02);
+            filter: brightness(1.15);
+            box-shadow: 0 0 12px var(--accent-gold);
+            z-index: 5;
+        }
+
+        .tile.empty {
+            background: rgba(13, 6, 26, 0.3) !important;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.7);
+            border: 1px dashed rgba(138, 43, 226, 0.3);
+            cursor: default;
+        }
+
+        .tile-num {
+            background: rgba(10, 5, 20, 0.75);
+            padding: 1px 6px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: var(--accent-gold);
+        }
+
+        /* Preview Miniatura da Imagem Meta */
+        .preview-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+        }
+
+        .preview-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            border: 1.5px solid var(--accent-gold);
+            background-size: cover;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Buttons */
+        .btn-action-bar {
+            width: 100%;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-main {
+            flex: 1;
+            padding: 12px;
+            border-radius: 14px;
+            border: none;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-shuffle {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-shuffle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Affiliate Card */
+        .affiliate-card {
+            background: linear-gradient(135deg, rgba(20, 14, 36, 0.95), rgba(30, 20, 50, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 100%;
+        }
+
+        .affiliate-badge {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--accent-gold);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+        }
+
+        .affiliate-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .affiliate-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn-affiliate-cta {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6a800 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .btn-affiliate-cta:hover {
+            transform: scale(1.04);
+        }
+
+        /* Modal de Vitória */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 4, 15, 0.9);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lead-modal {
+            background: var(--card-bg);
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9), 0 0 35px rgba(255, 215, 0, 0.3);
+            animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .prize-highlight {
+            background: #110a21;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 10px 16px;
+            width: 100%;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+
+        .form-group {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #0d081a;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .btn-submit-lead {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-green) 0%, #00b359 100%);
+            color: #002b13;
+            font-size: 0.95rem;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+            margin-top: 6px;
+        }
+
+        .redirecting-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .loader {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(255, 215, 0, 0.2);
+            border-bottom-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <span>🍀 Desafio do Quebra-Cabeça Premiado!</span>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte Oficial</a>
+    </div>
+
+    <div class="game-wrapper">
+        
+        <!-- Header -->
+        <div class="header-bar">
+            <div class="logo-box">
+                <div class="game-title">
+                    🧩 QUEBRA-CABEÇA <span style="font-size: 0.85rem; color: var(--accent-gold);">PREMIUM</span>
+                </div>
+                <div class="game-tag">100% Gratuito & Recreativo</div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="sound-btn" id="soundToggle" title="Ativar/Desativar Som" onclick="toggleSound()">🔊</button>
+            </div>
+        </div>
+
+        <!-- Seletor de Imagens/Desenhos Famosos -->
+        <div class="theme-selector-box">
+            <div class="theme-lbl">Escolha o Tema do Desenho:</div>
+            <div class="theme-btns">
+                <button class="btn-theme active" id="themeBtn-car" onclick="selectTheme('car')">🚗 Carro 0Km</button>
+                <button class="btn-theme" id="themeBtn-diamond" onclick="selectTheme('diamond')">💎 Diamante</button>
+                <button class="btn-theme" id="themeBtn-clover" onclick="selectTheme('clover')">🍀 Trevo Real</button>
+            </div>
+        </div>
+
+        <!-- Placar e Cronômetro -->
+        <div class="scoreboard">
+            <div class="score-col">
+                <span class="score-lbl">Movimentos</span>
+                <span class="score-val highlight" id="movesDisplay">0</span>
+            </div>
+            <div class="score-col">
+                <span class="score-lbl">Tempo</span>
+                <span class="score-val timer" id="timerDisplay">00:00</span>
+            </div>
+            <div class="score-col">
+                <span class="score-lbl">Alvo</span>
+                <span class="score-val" style="color: var(--accent-gold);">3x3 Completo</span>
+            </div>
+        </div>
+
+        <!-- Miniatura Meta -->
+        <div class="preview-box">
+            <span>Objetivo: Monte a imagem ao lado 👉</span>
+            <div class="preview-thumb" id="previewThumb"></div>
+        </div>
+
+        <!-- Tabuleiro do Quebra-Cabeça -->
+        <div class="board-container">
+            <div class="board" id="board">
+                <!-- 9 peças geradas dinamicamente -->
+            </div>
+        </div>
+
+        <!-- Barra de Ação -->
+        <div class="btn-action-bar">
+            <button class="btn-main btn-shuffle" onclick="shuffleTiles()">
+                Embaralhar Peças 🎲
+            </button>
+        </div>
+
+        <!-- Affiliate Card -->
+        <div class="affiliate-card">
+            <div class="affiliate-badge">🍀 Parceria Viva Sorte Oficial</div>
+            <div class="affiliate-title">Quer concorrer ao Carro 0Km no domingo?</div>
+            <div class="affiliate-sub">Títulos de capitalização oficiais a partir de apenas R$ 0,99.</div>
+            <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-affiliate-cta">
+                Garantir Meu Título por R$ 0,99 👉
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Modal de Vitória -->
+    <div class="modal-overlay" id="leadModal">
+        <div class="lead-modal">
+            <div id="formStep" style="width: 100%;">
+                <div style="font-size: 3rem;">🏆</div>
+                <div style="font-size: 1.45rem; font-weight: 900; color: var(--accent-gold);">QUEBRA-CABEÇA MONTADO!</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin: 6px 0;" id="victoryStats">
+                    Você completou o desafio em 0 movimentos!
+                </div>
+                
+                <div class="prize-highlight">
+                    ⭐ BÔNUS VIP LIBERADO!
+                </div>
+
+                <p style="font-size: 0.78rem; color: var(--accent-gold); margin: 10px 0 6px 0; font-weight: 600;">
+                    Cadastre-se para validar sua montagem e concorrer aos prêmios reais da semana:
+                </p>
+
+                <form id="leadForm" onsubmit="handleLeadSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" class="form-input" placeholder="Ex: João da Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Seu Melhor E-mail</label>
+                        <input type="email" id="email" class="form-input" placeholder="Ex: joao@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">WhatsApp (com DDD)</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="Ex: (11) 99999-9999" required>
+                    </div>
+                    <button type="submit" class="btn-submit-lead">Resgatar Bônus & Concorrer 🚀</button>
+                </form>
+            </div>
+
+            <div id="redirectStep" class="redirecting-box" style="width: 100%;">
+                <div style="font-size: 3rem;">🚀</div>
+                <div style="font-size: 1.3rem; font-weight: 900; color: var(--accent-gold);">Liberando Acesso VIP...</div>
+                <div class="loader"></div>
+                <p style="font-size: 0.75rem; color: var(--text-muted);">Redirecionando para o Viva Sorte...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const VIVASORTE_URL = "https://www.vivasorte.com.br/?ref=redepremiumtv";
+
+        // DESENHOS VETORIAIS SVG DE ALTO IMPACTO (Auto-suficientes, zero falhas de imagem)
+        const THEMES = {
+            car: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%231a0b36"/><stop offset="100%" stop-color="%23090414"/></linearGradient><linearGradient id="carGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="%23ffe566"/><stop offset="50%" stop-color="%23ffb700"/><stop offset="100%" stop-color="%23c48200"/></linearGradient><linearGradient id="neonGlow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="%2300ff88"/><stop offset="100%" stop-color="%2300b3ff"/></linearGradient></defs><rect width="320" height="320" fill="url(%23bg)"/><circle cx="160" cy="160" r="130" fill="none" stroke="rgba(255,215,0,0.15)" stroke-width="4"/><text x="160" y="65" font-family="Outfit,sans-serif" font-weight="900" font-size="22" fill="%23ffd700" text-anchor="middle" letter-spacing="2">CARRO 0KM VIVA SORTE</text><g transform="translate(10, 40)"><path d="M40,160 L75,115 Q100,85 140,82 L205,82 Q240,85 265,115 L285,145 Q295,160 295,175 L295,190 Q295,198 285,198 L270,198 Q265,175 240,175 Q215,175 210,198 L110,198 Q105,175 80,175 Q55,175 50,198 L25,198 Q18,198 18,185 L18,175 Q18,160 40,160 Z" fill="url(%23carGold)" filter="drop-shadow(0 10px 15px rgba(0,0,0,0.6))"/><path d="M85,118 L140,92 L140,140 L55,140 Z" fill="%231a1030"/><path d="M152,92 L200,92 L248,118 L152,140 Z" fill="%231a1030"/><circle cx="80" cy="195" r="24" fill="%23111" stroke="%23ffd700" stroke-width="4"/><circle cx="80" cy="195" r="10" fill="%23fff"/><circle cx="240" cy="195" r="24" fill="%23111" stroke="%23ffd700" stroke-width="4"/><circle cx="240" cy="195" r="10" fill="%23fff"/><rect x="25" y="215" width="270" height="4" fill="url(%23neonGlow)"/></g><text x="160" y="295" font-family="Outfit,sans-serif" font-weight="800" font-size="14" fill="%2300ff88" text-anchor="middle">PREMIAÇÃO OFICIAL DE DOMINGO</text></svg>`,
+            diamond: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320"><defs><linearGradient id="bgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%231c0a38"/><stop offset="100%" stop-color="%230a0416"/></linearGradient><linearGradient id="diaGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%2380f3ff"/><stop offset="50%" stop-color="%2300b4d8"/><stop offset="100%" stop-color="%230077b6"/></linearGradient><linearGradient id="facetGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="%23ffffff"/><stop offset="100%" stop-color="%2390e0ef"/></linearGradient></defs><rect width="320" height="320" fill="url(%23bgD)"/><circle cx="160" cy="160" r="135" fill="none" stroke="rgba(0,180,216,0.2)" stroke-width="3"/><text x="160" y="55" font-family="Outfit,sans-serif" font-weight="900" font-size="22" fill="%2380f3ff" text-anchor="middle" letter-spacing="2">DIAMANTE IMPERIAL</text><g transform="translate(160, 165)"><polygon points="0,-75 65,-75 105,-25 0,85 -105,-25 -65,-75" fill="url(%23diaGrad)" stroke="%23ffffff" stroke-width="3"/><polygon points="0,-75 35,-75 55,-25 0,-25" fill="url(%23facetGrad)" opacity="0.8"/><polygon points="0,-75 -35,-75 -55,-25 0,-25" fill="%23ffffff" opacity="0.6"/><polygon points="0,-25 55,-25 0,85" fill="%230096c7"/><polygon points="0,-25 -55,-25 0,85" fill="%23023e8a"/><polygon points="55,-25 105,-25 0,85" fill="%2303045e"/><polygon points="-55,-25 -105,-25 0,85" fill="%230077b6"/><circle cx="0" cy="0" r="8" fill="%23ffffff" filter="drop-shadow(0 0 10px %23fff)"/></g><text x="160" y="295" font-family="Outfit,sans-serif" font-weight="800" font-size="14" fill="%23ffd700" text-anchor="middle">JACKPOT EXCLUSIVO REDE PREMIUM</text></svg>`,
+            clover: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320"><defs><linearGradient id="bgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23140728"/><stop offset="100%" stop-color="%2307020e"/></linearGradient><linearGradient id="cloverGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%2300ff88"/><stop offset="50%" stop-color="%2300a859"/><stop offset="100%" stop-color="%23005c31"/></linearGradient><linearGradient id="goldCoins" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23ffe680"/><stop offset="100%" stop-color="%23b8860b"/></linearGradient></defs><rect width="320" height="320" fill="url(%23bgC)"/><circle cx="160" cy="160" r="130" fill="none" stroke="rgba(0,255,136,0.15)" stroke-width="4"/><text x="160" y="55" font-family="Outfit,sans-serif" font-weight="900" font-size="22" fill="%2300ff88" text-anchor="middle" letter-spacing="2">TREVO DA FORTUNA</text><g transform="translate(160, 160)"><path d="M0,0 Q-45,-45 -45,-15 Q-45,15 0,0 Q-45,45 -15,45 Q15,45 0,0 Q45,45 45,15 Q45,-15 0,0 Q45,-45 15,-45 Q-15,-45 0,0" fill="url(%23cloverGrad)" stroke="%23ffd700" stroke-width="3" transform="scale(1.5)"/><path d="M0,0 Q15,70 25,95" fill="none" stroke="%2300a859" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="0" r="14" fill="url(%23goldCoins)" stroke="%23fff" stroke-width="2"/><text x="0" y="4" font-family="Outfit,sans-serif" font-weight="900" font-size="12" fill="%235a3d00" text-anchor="middle">$</text></g><text x="160" y="295" font-family="Outfit,sans-serif" font-weight="800" font-size="14" fill="%23ffd700" text-anchor="middle">SORTE PURA VALENDO PRÊMIOS</text></svg>`
+        };
+
+        let currentTheme = 'car';
+        let tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8]; // 8 representa a casa vazia
+        let moves = 0;
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let timerStarted = false;
+        let soundEnabled = true;
+
+        // WEB AUDIO API SYNTHESIZER
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                if (type === 'slide') {
+                    // Som de deslizamento suave da peça
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(560, now + 0.05);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.05);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                }
+                else if (type === 'shuffle') {
+                    // Som de embaralhamento rápido
+                    [0, 0.04, 0.08, 0.12].forEach((delay) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(300 + Math.random() * 300, now + delay);
+                        gain.gain.setValueAtTime(0.12, now + delay);
+                        gain.gain.linearRampToValueAtTime(0.01, now + delay + 0.04);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + delay);
+                        osc.stop(now + delay + 0.05);
+                    });
+                }
+                else if (type === 'win') {
+                    // Fanfarra triunfal
+                    [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + (idx * 0.09));
+                        gain.gain.setValueAtTime(0.3, now + (idx * 0.09));
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.09) + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + (idx * 0.09));
+                        osc.stop(now + (idx * 0.09) + 0.36);
+                    });
+                }
+            } catch(e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // CRONÔMETRO
+        function startTimer() {
+            if (timerStarted) return;
+            timerStarted = true;
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+                const secs = (timerSeconds % 60).toString().padStart(2, '0');
+                document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerStarted = false;
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timerSeconds = 0;
+            document.getElementById('timerDisplay').innerText = '00:00';
+        }
+
+        // SELEÇÃO DE TEMA
+        function selectTheme(themeKey) {
+            currentTheme = themeKey;
+            document.querySelectorAll('.btn-theme').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`themeBtn-${themeKey}`).classList.add('active');
+
+            // Atualiza miniatura preview
+            document.getElementById('previewThumb').style.backgroundImage = `url('${THEMES[themeKey]}')`;
+
+            playSound('shuffle');
+            shuffleTiles();
+        }
+
+        // RENDERIZAÇÃO DO TABULEIRO
+        function renderBoard() {
+            const board = document.getElementById('board');
+            board.innerHTML = '';
+
+            tiles.forEach((tileNum, index) => {
+                const tileEl = document.createElement('div');
+                tileEl.className = 'tile';
+
+                if (tileNum === 8) {
+                    tileEl.classList.add('empty');
+                } else {
+                    // Calcula coordenadas de fundo 3x3
+                    const row = Math.floor(tileNum / 3);
+                    const col = tileNum % 3;
+                    const posX = -(col * 102); // 308px / 3 aprox
+                    const posY = -(row * 102);
+
+                    tileEl.style.backgroundImage = `url('${THEMES[currentTheme]}')`;
+                    tileEl.style.backgroundPosition = `${posX}px ${posY}px`;
+
+                    tileEl.innerHTML = `<span class="tile-num">${tileNum + 1}</span>`;
+                }
+
+                tileEl.addEventListener('click', () => moveTile(index));
+                board.appendChild(tileEl);
+            });
+        }
+
+        // MOVIMENTO DA PEÇA
+        function moveTile(index) {
+            const emptyIndex = tiles.indexOf(8);
+            const validMoves = [
+                index - 1, index + 1, // Esquerda / Direita
+                index - 3, index + 3  // Cima / Baixo
+            ];
+
+            const isLeftEdge = index % 3 === 0;
+            const isRightEdge = index % 3 === 2;
+
+            if (validMoves.includes(emptyIndex)) {
+                if (isLeftEdge && emptyIndex === index - 1) return;
+                if (isRightEdge && emptyIndex === index + 1) return;
+
+                startTimer();
+                playSound('slide');
+
+                // Troca posição
+                [tiles[index], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[index]];
+                moves++;
+                document.getElementById('movesDisplay').innerText = moves;
+
+                renderBoard();
+                checkWin();
+            }
+        }
+
+        // EMBARALHAR (Garantindo que a solução seja matematicamente possível)
+        function shuffleTiles() {
+            playSound('shuffle');
+            resetTimer();
+            moves = 0;
+            document.getElementById('movesDisplay').innerText = '0';
+
+            for (let i = 0; i < 120; i++) {
+                const emptyIndex = tiles.indexOf(8);
+                const possibleMoves = [];
+
+                if (emptyIndex % 3 > 0) possibleMoves.push(emptyIndex - 1);
+                if (emptyIndex % 3 < 2) possibleMoves.push(emptyIndex + 1);
+                if (emptyIndex >= 3) possibleMoves.push(emptyIndex - 3);
+                if (emptyIndex < 6) possibleMoves.push(emptyIndex + 3);
+
+                const randomMove = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
+                [tiles[emptyIndex], tiles[randomMove]] = [tiles[randomMove], tiles[emptyIndex]];
+            }
+
+            renderBoard();
+        }
+
+        // VERIFICAÇÃO DE VITÓRIA
+        function checkWin() {
+            const win = tiles.every((tile, index) => tile === index);
+            if (win) {
+                stopTimer();
+                playSound('win');
+                triggerConfetti();
+
+                const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+                const secs = (timerSeconds % 60).toString().padStart(2, '0');
+
+                document.getElementById('victoryStats').innerHTML = `
+                    Você montou o quebra-cabeça em <strong>${moves} movimentos</strong> e tempo de <strong>${mins}:${secs}</strong>!
+                `;
+
+                setTimeout(() => {
+                    document.getElementById('leadModal').classList.add('active');
+                }, 600);
+            }
+        }
+
+        // FORMULÁRIO DE LEAD
+        function handleLeadSubmit(e) {
+            e.preventDefault();
+            const leadData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                moves: moves,
+                time: timerSeconds,
+                theme: currentTheme,
+                game: 'quebra_cabeca_premium',
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('lead_quebra_cabeca_vip', JSON.stringify(leadData));
+
+            document.getElementById('formStep').style.display = 'none';
+            document.getElementById('redirectStep').style.display = 'flex';
+
+            setTimeout(() => {
+                window.location.href = VIVASORTE_URL;
+            }, 2500);
+        }
+
+        // CONFETTI
+        function triggerConfetti() {
+            const c = document.getElementById('confettiCanvas');
+            const cctx = c.getContext('2d');
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ffd700', '#8a2be2', '#00ff88', '#ff3366', '#ffffff'];
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: c.width / 2,
+                    y: c.height / 2,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.7) * 18,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360
+                });
+            }
+
+            function renderConfetti() {
+                cctx.clearRect(0, 0, c.width, c.height);
+                let alive = false;
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35;
+                    p.alpha -= 0.008;
+
+                    if (p.alpha > 0) {
+                        alive = true;
+                        cctx.save();
+                        cctx.globalAlpha = p.alpha;
+                        cctx.fillStyle = p.color;
+                        cctx.translate(p.x, p.y);
+                        cctx.rotate((p.rotation * Math.PI) / 180);
+                        cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                        cctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(renderConfetti);
+                } else {
+                    cctx.clearRect(0, 0, c.width, c.height);
+                }
+            }
+            requestAnimationFrame(renderConfetti);
+        }
+
+        // INICIALIZAÇÃO
+        window.addEventListener('DOMContentLoaded', () => {
+            selectTheme('car');
+        });
+    </script>
+</body>
+</html>
