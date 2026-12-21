@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Paciência Spider VIP - Rede Premium TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-felt: #25521a;
+            --felt-gradient: radial-gradient(circle at 50% 30%, #306922 0%, #25521a 70%, #173811 100%);
+            --card-w: 32px;
+            --card-h: 46px;
+            --card-radius: 5px;
+            --card-font: 0.65rem;
+            --card-suit-font: 0.75rem;
+            --accent-gold: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.4);
+            --accent-green: #00ff88;
+            --red-suit: #e6223b;
+            --black-suit: #151821;
+            --text-main: #ffffff;
+            --text-muted: #c5d8cb;
+        }
+
+        @media (min-width: 480px) {
+            :root {
+                --card-w: 42px;
+                --card-h: 60px;
+                --card-radius: 6px;
+                --card-font: 0.78rem;
+                --card-suit-font: 0.95rem;
+            }
+        }
+
+        @media (min-width: 640px) {
+            :root {
+                --card-w: 54px;
+                --card-h: 78px;
+                --card-radius: 7px;
+                --card-font: 0.9rem;
+                --card-suit-font: 1.15rem;
+            }
+        }
+
+        @media (min-width: 800px) {
+            :root {
+                --card-w: 66px;
+                --card-h: 94px;
+                --card-radius: 8px;
+                --card-font: 1.05rem;
+                --card-suit-font: 1.35rem;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: #0f1c11;
+            background-image: radial-gradient(circle at 50% 10%, #1f4222 0%, #0d1a0e 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 6px 30px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Banner Viva Sorte Superior */
+        .top-banner {
+            width: 100%;
+            max-width: 780px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(37, 82, 26, 0.8));
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .btn-top-partner {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-top-partner:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        /* Mesa de Jogo Feltro Verde */
+        .game-table {
+            width: 100%;
+            max-width: 780px;
+            background: var(--bg-felt);
+            background-image: var(--felt-gradient);
+            border: 2.5px solid rgba(255, 215, 0, 0.55);
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(0,0,0,0.5);
+            padding: 10px 8px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        /* Barra de Navegação */
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            color: #fff;
+            border-color: var(--accent-gold);
+        }
+
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .top-stats {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stat-badge {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            padding: 3px 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Seletor de Dificuldade & Botão Como Jogar */
+        .mode-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 12px;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 4px;
+        }
+
+        .btn-mode {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-mode.active {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b8860b 100%);
+            color: #000;
+            border-color: #fff;
+            font-weight: 900;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-help {
+            background: rgba(0, 255, 136, 0.15);
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn-help:hover {
+            background: var(--accent-green);
+            color: #000;
+        }
+
+        /* Barra de Dicas / Ação Rápida */
+        .instruction-banner {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px dashed rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            padding: 5px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+        }
+
+        .instruction-banner strong {
+            color: var(--accent-gold);
+        }
+
+        /* Área Superior: Estoque & Fundações Concluídas */
+        .top-arena {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2px 4px;
+            margin-bottom: 2px;
+        }
+
+        .stock-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stock-pile {
+            width: var(--card-w);
+            height: var(--card-h);
+            border-radius: var(--card-radius);
+            background: linear-gradient(135deg, #183350 0%, #0d1e30 100%);
+            border: 2px solid var(--accent-gold);
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .stock-pile:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 12px var(--accent-gold);
+        }
+
+        .stock-pile::after {
+            content: '🂠';
+            font-size: calc(var(--card-h) * 0.55);
+            color: var(--accent-gold);
+        }
+
+        .stock-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stock-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .stock-counter {
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+
+        .foundations-area {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .foundation-slot {
+            width: var(--card-w);
+            height: var(--card-h);
+            border-radius: var(--card-radius);
+            border: 1.5px dashed rgba(255, 215, 0, 0.35);
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: calc(var(--card-h) * 0.45);
+            color: rgba(255, 215, 0, 0.4);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .foundation-slot.completed {
+            border-style: solid;
+            border-color: var(--accent-gold);
+            background: linear-gradient(135deg, #2b1845 0%, #150929 100%);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+            color: var(--accent-gold);
+            animation: bounceSlot 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes bounceSlot {
+            0% { transform: scale(0.5); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Tableau (10 Colunas) */
+        .tableau-container {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 3px;
+            width: 100%;
+            min-height: 420px;
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .tableau-column {
+            position: relative;
+            width: 100%;
+            min-height: calc(var(--card-h) + 30px);
+            border-radius: var(--card-radius);
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .tableau-column.highlight-target {
+            background: rgba(0, 255, 136, 0.25);
+            border: 2px solid var(--accent-green);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+            cursor: pointer;
+        }
+
+        .empty-col-slot {
+            width: 100%;
+            height: var(--card-h);
+            border-radius: var(--card-radius);
+            border: 1.5px dashed rgba(255, 215, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 215, 0, 0.6);
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-align: center;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .empty-col-slot:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* Cartas */
+        .card {
+            position: absolute;
+            width: var(--card-w);
+            height: var(--card-h);
+            border-radius: var(--card-radius);
+            background: #ffffff;
+            color: #111;
+            border: 1px solid #b3976c;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2px 3px;
+            font-weight: 800;
+            font-size: var(--card-font);
+            line-height: 1;
+            transition: top 0.15s ease-out, transform 0.12s ease;
+            touch-action: none;
+        }
+
+        .card.red {
+            color: var(--red-suit);
+        }
+
+        .card.black {
+            color: var(--black-suit);
+        }
+
+        .card-top {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: var(--card-font);
+            line-height: 0.9;
+        }
+
+        .card-center-suit {
+            font-size: var(--card-suit-font);
+            align-self: center;
+            line-height: 1;
+        }
+
+        .card-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            transform: rotate(180deg);
+            font-size: var(--card-font);
+            line-height: 0.9;
+        }
+
+        /* Carta Virada para Baixo */
+        .card.face-down {
+            background: linear-gradient(135deg, #1b3d5c 0%, #0d2134 100%);
+            border: 1px solid #d4af37;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            cursor: default;
+        }
+
+        .card.face-down::after {
+            content: '🕷️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: calc(var(--card-h) * 0.35);
+            opacity: 0.8;
+        }
+
+        .card.selected {
+            outline: 2.5px solid var(--accent-gold);
+            box-shadow: 0 0 15px var(--accent-gold), 0 5px 15px rgba(0,0,0,0.5);
+            transform: translateY(-4px);
+            z-index: 80 !important;
+        }
+
+        /* Fantasma de Drag & Drop */
+        .drag-ghost {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.92;
+            transform: translate(-50%, -20px) scale(1.05);
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.6));
+        }
+
+        /* Controles Inferiores */
+        .controls-strip {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            padding-top: 8px;
+        }
+
+        .btn-game {
+            flex: 1;
+            padding: 9px 6px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-game:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .btn-game.primary {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b8860b 100%);
+            color: #000;
+            border-color: #fff;
+        }
+
+        .btn-game.primary:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Banner Viva Sorte Integrado */
+        .vivasorte-card {
+            width: 100%;
+            max-width: 780px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, rgba(20, 10, 38, 0.95), rgba(35, 15, 55, 0.95));
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .vivasorte-icon {
+            font-size: 1.8rem;
+        }
+
+        .vivasorte-info {
+            flex: 1;
+        }
+
+        .vivasorte-title {
+            font-size: 0.82rem;
+            color: var(--accent-gold);
+            font-weight: 800;
+        }
+
+        .vivasorte-desc {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+
+        .btn-vivasorte {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #e6a800 100%);
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+            white-space: nowrap;
+            transition: transform 0.2s;
+        }
+
+        .btn-vivasorte:hover {
+            transform: scale(1.05);
+        }
+
+        /* Toast Flutuante de Feedback */
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(15, 28, 17, 0.95);
+            border: 1.5px solid var(--accent-gold);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            z-index: 500;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .toast-msg.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Modal: Como Jogar */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-card {
+            background: linear-gradient(155deg, #1b3d22 0%, #0d2112 100%);
+            border: 2px solid var(--accent-gold);
+            border-radius: 24px;
+            padding: 22px 20px;
+            max-width: 440px;
+            width: 100%;
+            text-align: left;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.4);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .rule-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .rule-icon {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .rule-text h4 {
+            font-size: 0.82rem;
+            color: var(--accent-gold);
+            margin-bottom: 3px;
+        }
+
+        .rule-text p {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .btn-modal-close {
+            width: 100%;
+            padding: 12px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #d49b00 100%);
+            color: #000;
+            font-size: 0.88rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.35);
+            transition: transform 0.2s;
+        }
+
+        .btn-modal-close:hover {
+            transform: scale(1.02);
+            background: #fff;
+        }
+
+        /* Canvas de Cascata de Vitória */
+        #victoryCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 150;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas de Cascata de Vitória Clássica -->
+    <canvas id="victoryCanvas"></canvas>
+
+    <!-- Banner Superior Viva Sorte -->
+    <div class="top-banner">
+        <span>🍀 Títulos Oficiais a partir de R$ 0,99</span>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-top-partner">Viva Sorte 👉</a>
+    </div>
+
+    <!-- Mesa de Jogo Feltro Verde -->
+    <div class="game-table">
+        
+        <!-- Cabeçalho -->
+        <div class="header-bar">
+            <div class="logo-box">
+                <a href="../index.html" class="btn-back">⬅ Voltar</a>
+                <div class="game-title">🕷️ PACIÊNCIA SPIDER</div>
+            </div>
+
+            <div class="top-stats">
+                <div class="stat-badge">
+                    <span>Pontos:</span>
+                    <strong id="scoreDisplay">500</strong>
+                </div>
+                <div class="stat-badge">
+                    <span>Jogadas:</span>
+                    <strong id="movesDisplay">0</strong>
+                </div>
+                <div class="stat-badge">
+                    <span>⏱️</span>
+                    <strong id="timerDisplay">00:00</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seletor de Dificuldade & Ajuda -->
+        <div class="mode-strip">
+            <div class="mode-buttons">
+                <button class="btn-mode active" data-suits="1">1 Naipe (Fácil)</button>
+                <button class="btn-mode" data-suits="2">2 Naipes (Médio)</button>
+                <button class="btn-mode" data-suits="4">4 Naipes (VIP)</button>
+            </div>
+            <div style="display: flex; gap: 4px;">
+                <button id="btnHowToPlay" class="btn-help">❓ Como Jogar</button>
+                <button id="soundToggle" class="btn-mode">🔊 Som</button>
+            </div>
+        </div>
+
+        <!-- Faixa de Instrução Rápida -->
+        <div class="instruction-banner">
+            <span>👆 <strong>Dica:</strong> Toque 1 vez em qualquer carta para mover automaticamente!</span>
+            <span style="color: var(--accent-gold);">Sequência: K ➔ A</span>
+        </div>
+
+        <!-- Área Superior: Estoque & Sequências Concluídas -->
+        <div class="top-arena">
+            <!-- Monte de Compra (50 cartas = 5 compras de 10) -->
+            <div class="stock-area">
+                <div class="stock-pile" id="stockPile" title="Comprar 10 cartas (1 para cada coluna)"></div>
+                <div class="stock-info">
+                    <span class="stock-label">Monte de Compra</span>
+                    <span class="stock-counter" id="stockCounter">5 Compras Restantes</span>
+                </div>
+            </div>
+
+            <!-- 8 Fundações de Sequências Concluídas (K até A) -->
+            <div class="foundations-wrapper" style="display: flex; flex-direction: column; align-items: flex-end;">
+                <span id="foundationsLabel" style="font-size: 0.65rem; color: var(--accent-gold); font-weight: 800; text-transform: uppercase; margin-bottom: 2px;">
+                    🏆 Sequências Concluídas: 0/8
+                </span>
+                <div class="foundations-area" id="foundationsArea" title="Espaço dos Troféus: preenchido automaticamente ao formar K até A">
+                    <div class="foundation-slot" id="found-0" onclick="showFoundationInfo()">🕷️</div>
+                    <div class="foundation-slot" id="found-1" onclick="showFoundationInfo()">🕷️</div>
+                    <div class="foundation-slot" id="found-2" onclick="showFoundationInfo()">🕷️</div>
+                    <div class="foundation-slot" id="found-3" onclick="showFoundationInfo()">🕷️</div>
+                    <div class="foundation-slot" id="found-4" onclick="showFoundationInfo()">🕷️</div>
+                    <div class="foundation-slot" id="found-5" onclick="showFoundationInfo()">🕷️</div>
+                    <div class="foundation-slot" id="found-6" onclick="showFoundationInfo()">🕷️</div>
+                    <div class="foundation-slot" id="found-7" onclick="showFoundationInfo()">🕷️</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau (10 Colunas) -->
+        <div class="tableau-container" id="tableauContainer">
+            <div class="tableau-column" data-col="0"></div>
+            <div class="tableau-column" data-col="1"></div>
+            <div class="tableau-column" data-col="2"></div>
+            <div class="tableau-column" data-col="3"></div>
+            <div class="tableau-column" data-col="4"></div>
+            <div class="tableau-column" data-col="5"></div>
+            <div class="tableau-column" data-col="6"></div>
+            <div class="tableau-column" data-col="7"></div>
+            <div class="tableau-column" data-col="8"></div>
+            <div class="tableau-column" data-col="9"></div>
+        </div>
+
+        <!-- Controles Inferiores -->
+        <div class="controls-strip">
+            <button id="btnHint" class="btn-game">💡 Sugerir Jogada</button>
+            <button id="btnUndo" class="btn-game">↩ Desfazer</button>
+            <button id="btnRestart" class="btn-game">🔄 Reiniciar</button>
+            <button id="btnNewGame" class="btn-game primary">✨ Novo Jogo</button>
+        </div>
+
+    </div>
+
+    <!-- Banner Viva Sorte Integrado -->
+    <div class="vivasorte-card">
+        <div class="vivasorte-icon">🍀</div>
+        <div class="vivasorte-info">
+            <div class="vivasorte-title">Prêmios de Verdade no Viva Sorte!</div>
+            <div class="vivasorte-desc">Concorra a Carro 0Km e PIX de R$ 10.000 todo domingo a partir de R$ 0,99.</div>
+        </div>
+        <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-vivasorte">Acessar Viva Sorte 👉</a>
+    </div>
+
+    <!-- Toast Flutuante de Feedback -->
+    <div class="toast-msg" id="toastMsg">Dica de jogada</div>
+
+    <!-- Modal Como Jogar -->
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal-card">
+            <h2>🕷️ Como Jogar Paciência Spider</h2>
+            
+            <div class="rules-list">
+                <div class="rule-item">
+                    <div class="rule-icon">🎯</div>
+                    <div class="rule-text">
+                        <h4>1. Objetivo Principal</h4>
+                        <p>Eliminar as 104 cartas da mesa montando <strong>8 sequências completas</strong> do <strong>Rei (K) ao Ás (A)</strong> no mesmo naipe: <code>K-Q-J-10-9-8-7-6-5-4-3-2-A</code>.</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-icon">🃏</div>
+                    <div class="rule-text">
+                        <h4>2. Como Mover as Cartas</h4>
+                        <p>Você pode colocar qualquer carta sobre outra que seja <strong>1 ponto maior</strong> (Ex: Colocar um <strong>7</strong> sobre um <strong>8</strong>, um <strong>Valete</strong> sobre uma <strong>Dama</strong>).</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-icon">🔗</div>
+                    <div class="rule-text">
+                        <h4>3. Movendo Grupos / Blocos de Cartas</h4>
+                        <p>Qualquer carta individual pode ir sobre qualquer outra de valor superior. Porém, para mover um <strong>bloco de cartas junto</strong>, elas precisam ser do <strong>mesmo naipe</strong> e estar em ordem decrescente (Ex: <code>8♠-7♠-6♠</code>).</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-icon">👆</div>
+                    <div class="rule-text">
+                        <h4>4. Toque Inteligente (1 Toque)</h4>
+                        <p>Basta <strong>dar 1 toque na carta</strong> que ela analisa a mesa e vai sozinha para a melhor coluna! Se preferir, você também pode arrastar com o dedo.</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-icon">🂠</div>
+                    <div class="rule-text">
+                        <h4>5. Monte de Compra</h4>
+                        <p>Quando não houver mais movimentos na mesa, clique no <strong>Monte de Compra</strong> no topo esquerdo para distribuir 10 cartas novas (1 em cada coluna).</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-icon">⭐</div>
+                    <div class="rule-text">
+                        <h4>6. Dica de Ouro</h4>
+                        <p>Inicie no modo <strong>1 Naipe (Espadas)</strong>! Como todas as cartas são pretas, todas as sequências combinam perfeitamente e é muito mais fácil e divertido de jogar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btnHelpClose" class="btn-modal-close">Entendi, Vamos Jogar! 🚀</button>
+        </div>
+    </div>
+
+    <!-- Modal de Vitória -->
+    <div class="modal-overlay" id="winModal">
+        <div class="modal-card" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 8px;">🏆</div>
+            <h2>VITÓRIA ÉPICA!</h2>
+            <p id="winStatsText" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.4;">Você completou todas as 8 sequências de Paciência Spider!</p>
+            
+            <a href="https://www.vivasorte.com.br/?ref=redepremiumtv" target="_blank" class="btn-modal-close" style="display: block; text-decoration: none; margin-bottom: 10px;">
+                🍀 Concorrer a Carro 0Km Real no Viva Sorte
+            </a>
+            <button id="btnModalPlayAgain" class="btn-game" style="width: 100%; padding: 12px;">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================
+           1. ÁUDIO PROCEDURAL NATIVO (Web Audio API)
+           ========================================================== */
+        class SolitaireAudio {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playCardDeal() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(450 + Math.random() * 80, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(120, this.ctx.currentTime + 0.05);
+                gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.05);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.05);
+            }
+
+            playCardSnap() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(320, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(80, this.ctx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.06);
+            }
+
+            playSequenceComplete() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const chord = [523.25, 659.25, 783.99, 1046.50];
+                chord.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(f, this.ctx.currentTime + i * 0.07);
+                    gain.gain.setValueAtTime(0.3, this.ctx.currentTime + i * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + i * 0.07 + 0.4);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + i * 0.07);
+                    osc.stop(this.ctx.currentTime + i * 0.07 + 0.4);
+                });
+            }
+
+            playVictoryFanfare() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const notes = [392, 523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+                notes.forEach((f, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, this.ctx.currentTime + i * 0.08);
+                    gain.gain.setValueAtTime(0.35, this.ctx.currentTime + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + i * 0.08 + 0.5);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + i * 0.08);
+                    osc.stop(this.ctx.currentTime + i * 0.08 + 0.5);
+                });
+            }
+        }
+
+        const audio = new SolitaireAudio();
+
+        /* ==========================================================
+           2. REGRAS E MODELO DO SPIDER SOLITAIRE
+           ========================================================== */
+        const SUIT_DATA = {
+            'spades':   { name: 'Espadas', symbol: '♠', color: 'black' },
+            'hearts':   { name: 'Copas',   symbol: '♥', color: 'red' },
+            'diamonds': { name: 'Ouros',   symbol: '♦', color: 'red' },
+            'clubs':    { name: 'Paus',    symbol: '♣', color: 'black' }
+        };
+
+        const RANKS = [
+            { val: 1, label: 'A' },
+            { val: 2, label: '2' },
+            { val: 3, label: '3' },
+            { val: 4, label: '4' },
+            { val: 5, label: '5' },
+            { val: 6, label: '6' },
+            { val: 7, label: '7' },
+            { val: 8, label: '8' },
+            { val: 9, label: '9' },
+            { val: 10, label: '10' },
+            { val: 11, label: 'J' },
+            { val: 12, label: 'Q' },
+            { val: 13, label: 'K' }
+        ];
+
+        let suitMode = 1; // 1, 2 ou 4
+        let tableau = [[], [], [], [], [], [], [], [], [], []];
+        let stock = []; // 50 cartas para 5 compras de 10
+        let completedSequences = 0; // 0 a 8
+        let score = 500;
+        let moves = 0;
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let history = []; // Pilha de Desfazer
+        let selectedStack = null; // { colIdx, cardIndex }
+
+        // Elementos DOM
+        const tableauContainer = document.getElementById('tableauContainer');
+        const stockPile = document.getElementById('stockPile');
+        const stockCounter = document.getElementById('stockCounter');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const movesDisplay = document.getElementById('movesDisplay');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const soundToggle = document.getElementById('soundToggle');
+        const modeButtons = document.querySelectorAll('.btn-mode[data-suits]');
+        const btnHint = document.getElementById('btnHint');
+        const btnUndo = document.getElementById('btnUndo');
+        const btnRestart = document.getElementById('btnRestart');
+        const btnNewGame = document.getElementById('btnNewGame');
+        const winModal = document.getElementById('winModal');
+        const btnModalPlayAgain = document.getElementById('btnModalPlayAgain');
+        const helpModal = document.getElementById('helpModal');
+        const btnHowToPlay = document.getElementById('btnHowToPlay');
+        const btnHelpClose = document.getElementById('btnHelpClose');
+        const toastEl = document.getElementById('toastMsg');
+
+        // Toast de feedback
+        let toastTimeout = null;
+        function showToast(msg) {
+            clearTimeout(toastTimeout);
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2500);
+        }
+
+        // Toggle de Som
+        soundToggle.addEventListener('click', () => {
+            audio.enabled = !audio.enabled;
+            soundToggle.textContent = audio.enabled ? '🔊 Som: ON' : '🔇 Som: OFF';
+            if (audio.enabled) audio.init();
+        });
+
+        // Modal Como Jogar
+        btnHowToPlay.addEventListener('click', () => {
+            helpModal.classList.add('active');
+        });
+
+        btnHelpClose.addEventListener('click', () => {
+            helpModal.classList.remove('active');
+        });
+
+        // Seleção de Dificuldade
+        modeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modeButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                suitMode = parseInt(btn.dataset.suits, 10);
+                startNewGame();
+            });
+        });
+
+        /* ==========================================================
+           3. INICIALIZAÇÃO E DISTRIBUIÇÃO
+           ========================================================== */
+        function createDeck() {
+            let suits = [];
+            if (suitMode === 1) {
+                suits = Array(8).fill('spades'); // 8 x 13 = 104 de Espadas
+            } else if (suitMode === 2) {
+                suits = [...Array(4).fill('spades'), ...Array(4).fill('hearts')]; // 4 Espadas + 4 Copas = 104
+            } else {
+                suits = [...Array(2).fill('spades'), ...Array(2).fill('hearts'), ...Array(2).fill('diamonds'), ...Array(2).fill('clubs')]; // 2 de cada = 104
+            }
+
+            let deck = [];
+            let cardId = 0;
+            suits.forEach(suit => {
+                RANKS.forEach(rank => {
+                    deck.push({
+                        id: ++cardId,
+                        rank: rank.val,
+                        label: rank.label,
+                        suit: suit,
+                        faceUp: false
+                    });
+                });
+            });
+
+            // Embaralhamento Fisher-Yates
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+
+            return deck;
+        }
+
+        function startNewGame() {
+            audio.init();
+            clearInterval(timerInterval);
+            timerSeconds = 0;
+            moves = 0;
+            score = 500;
+            completedSequences = 0;
+            history = [];
+            selectedStack = null;
+            updateStatsUI();
+            updateFoundationsUI();
+            stopVictoryCascade();
+
+            const deck = createDeck();
+            tableau = [[], [], [], [], [], [], [], [], [], []];
+
+            // 54 cartas iniciais:
+            // 4 colunas x 6 cartas (5 faceDown, 1 faceUp)
+            // 6 colunas x 5 cartas (4 faceDown, 1 faceUp)
+            let cardIdx = 0;
+            for (let c = 0; c < 10; c++) {
+                const count = (c < 4) ? 6 : 5;
+                for (let i = 0; i < count; i++) {
+                    const card = deck[cardIdx++];
+                    card.faceUp = (i === count - 1);
+                    tableau[c].push(card);
+                }
+            }
+
+            // 50 cartas restantes no estoque
+            stock = deck.slice(cardIdx);
+
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+                const s = String(timerSeconds % 60).padStart(2, '0');
+                timerDisplay.textContent = `${m}:${s}`;
+            }, 1000);
+
+            renderTableau();
+            updateStockUI();
+        }
+
+        /* ==========================================================
+           4. RENDERIZAÇÃO DO TABLEAU & CARDS
+           ========================================================== */
+        function renderTableau() {
+            const columns = document.querySelectorAll('.tableau-column');
+            columns.forEach((colEl, cIdx) => {
+                colEl.innerHTML = '';
+                const colCards = tableau[cIdx];
+                let currentTop = 0;
+
+                if (colCards.length === 0) {
+                    const emptySlot = document.createElement('div');
+                    emptySlot.className = 'empty-col-slot';
+                    emptySlot.innerHTML = '<span>✦</span><span>Vago</span>';
+                    emptySlot.addEventListener('click', () => {
+                        handleColumnClick(cIdx);
+                    });
+                    colEl.appendChild(emptySlot);
+                } else {
+                    colCards.forEach((card, cardIndex) => {
+                        const cardEl = document.createElement('div');
+                        cardEl.className = `card ${card.faceUp ? SUIT_DATA[card.suit].color : 'face-down'}`;
+                        cardEl.style.top = `${currentTop}px`;
+                        cardEl.style.zIndex = cardIndex + 1;
+                        cardEl.dataset.col = cIdx;
+                        cardEl.dataset.index = cardIndex;
+
+                        if (card.faceUp) {
+                            const suitInfo = SUIT_DATA[card.suit];
+                            cardEl.innerHTML = `
+                                <div class="card-top">
+                                    <span>${card.label}</span>
+                                    <span>${suitInfo.symbol}</span>
+                                </div>
+                                <div class="card-center-suit">${suitInfo.symbol}</div>
+                                <div class="card-bottom">
+                                    <span>${card.label}</span>
+                                    <span>${suitInfo.symbol}</span>
+                                </div>
+                            `;
+
+                            // Destaque visual se selecionada
+                            if (selectedStack && selectedStack.colIdx === cIdx && cardIndex >= selectedStack.cardIndex) {
+                                cardEl.classList.add('selected');
+                            }
+
+                            // 1-Clique inteligente ou seleção
+                            cardEl.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                handleCardClick(cIdx, cardIndex);
+                            });
+
+                            // Drag & Drop
+                            initCardDrag(cardEl, cIdx, cardIndex);
+
+                            currentTop += 24; // Espaço vertical face-up
+                        } else {
+                            currentTop += 12; // Espaço vertical face-down compacto
+                        }
+
+                        colEl.appendChild(cardEl);
+                    });
+                }
+
+                // Clique geral na coluna
+                colEl.addEventListener('click', () => {
+                    handleColumnClick(cIdx);
+                });
+            });
+        }
+
+        /* ==========================================================
+           5. INTELIGÊNCIA DE JOGADA: AUTO-MOVE EM 1 TOQUE
+           ========================================================== */
+        function isValidMovableSequence(colIdx, startIndex) {
+            const col = tableau[colIdx];
+            if (!col[startIndex] || !col[startIndex].faceUp) return false;
+
+            for (let i = startIndex; i < col.length - 1; i++) {
+                const cur = col[i];
+                const nxt = col[i + 1];
+                if (!cur.faceUp || !nxt.faceUp) return false;
+                if (cur.suit !== nxt.suit) return false;
+                if (cur.rank !== nxt.rank + 1) return false;
+            }
+            return true;
+        }
+
+        function findBestDestination(fromColIdx, fromCardIndex) {
+            const movingCard = tableau[fromColIdx][fromCardIndex];
+            const candidateCols = [];
+
+            for (let c = 0; c < 10; c++) {
+                if (c === fromColIdx) continue;
+                const col = tableau[c];
+
+                if (col.length > 0) {
+                    const topTarget = col[col.length - 1];
+                    if (topTarget.rank === movingCard.rank + 1) {
+                        // Prioridade 1: Mesmo naipe (preserva formação do mesmo naipe)
+                        const sameSuit = (topTarget.suit === movingCard.suit);
+                        candidateCols.push({
+                            colIdx: c,
+                            priority: sameSuit ? 1 : 2
+                        });
+                    }
+                } else {
+                    // Coluna vazia: útil se desvenda uma carta oculta ou quebra coluna mista
+                    const uncoversHidden = (fromCardIndex > 0 && !tableau[fromColIdx][fromCardIndex - 1].faceUp);
+                    if (uncoversHidden || fromCardIndex > 0) {
+                        candidateCols.push({
+                            colIdx: c,
+                            priority: 3
+                        });
+                    }
+                }
+            }
+
+            if (candidateCols.length === 0) return null;
+
+            // Ordena por prioridade (1 = melhor, 2 = médio, 3 = vazio)
+            candidateCols.sort((a, b) => a.priority - b.priority);
+            return candidateCols[0].colIdx;
+        }
+
+        function handleCardClick(colIdx, cardIndex) {
+            audio.init();
+            const col = tableau[colIdx];
+            const clickedCard = col[cardIndex];
+
+            if (!clickedCard.faceUp) return;
+
+            // Se já tínhamos uma seleção ativa:
+            if (selectedStack) {
+                // Clicou na mesma carta: desseleciona
+                if (selectedStack.colIdx === colIdx && selectedStack.cardIndex === cardIndex) {
+                    selectedStack = null;
+                    clearHighlights();
+                    renderTableau();
+                    return;
+                }
+
+                // Clicou em outra coluna: tenta mover a seleção anterior para ela
+                if (selectedStack.colIdx !== colIdx) {
+                    const movingCard = tableau[selectedStack.colIdx][selectedStack.cardIndex];
+                    const topTarget = col[col.length - 1];
+
+                    if (topTarget && topTarget.rank === movingCard.rank + 1) {
+                        executeMove(selectedStack.colIdx, selectedStack.cardIndex, colIdx);
+                        return;
+                    }
+                }
+            }
+
+            // Verifica se a carta ou bloco é válido para mover
+            if (!isValidMovableSequence(colIdx, cardIndex)) {
+                showToast('⚠️ Para mover em bloco, as cartas devem ser do mesmo naipe e ordem decrescente.');
+                return;
+            }
+
+            // TENTA AUTO-MOVE EM 1 TOQUE!
+            const bestTargetCol = findBestDestination(colIdx, cardIndex);
+            if (bestTargetCol !== null) {
+                // Move imediatamente!
+                executeMove(colIdx, cardIndex, bestTargetCol);
+                return;
+            }
+
+            // Se não encontrou auto-move imediato, ativa seleção manual e destaca colunas
+            selectedStack = { colIdx, cardIndex };
+            audio.playCardDeal();
+            highlightValidDestinations(colIdx, cardIndex);
+            renderTableau();
+            showToast('Toque na coluna verde para posicionar a carta.');
+        }
+
+        function handleColumnClick(targetColIdx) {
+            if (!selectedStack) return;
+            if (selectedStack.colIdx === targetColIdx) {
+                selectedStack = null;
+                clearHighlights();
+                renderTableau();
+                return;
+            }
+
+            const targetCol = tableau[targetColIdx];
+            const movingCard = tableau[selectedStack.colIdx][selectedStack.cardIndex];
+
+            if (targetCol.length === 0) {
+                executeMove(selectedStack.colIdx, selectedStack.cardIndex, targetColIdx);
+            } else {
+                const topTarget = targetCol[targetCol.length - 1];
+                if (topTarget.rank === movingCard.rank + 1) {
+                    executeMove(selectedStack.colIdx, selectedStack.cardIndex, targetColIdx);
+                } else {
+                    showToast(`⚠️ Carta inválida! Um ${movingCard.label} só pode ir sobre um ${RANKS[movingCard.rank].label || 'Rei'}.`);
+                }
+            }
+        }
+
+        function highlightValidDestinations(fromColIdx, fromCardIndex) {
+            clearHighlights();
+            const movingCard = tableau[fromColIdx][fromCardIndex];
+            const columns = document.querySelectorAll('.tableau-column');
+
+            columns.forEach((colEl, cIdx) => {
+                if (cIdx === fromColIdx) return;
+                const targetCol = tableau[cIdx];
+                if (targetCol.length === 0) {
+                    colEl.classList.add('highlight-target');
+                } else {
+                    const topTarget = targetCol[targetCol.length - 1];
+                    if (topTarget.rank === movingCard.rank + 1) {
+                        colEl.classList.add('highlight-target');
+                    }
+                }
+            });
+        }
+
+        function clearHighlights() {
+            document.querySelectorAll('.tableau-column').forEach(col => {
+                col.classList.remove('highlight-target');
+            });
+        }
+
+        function executeMove(fromColIdx, fromCardIndex, toColIdx) {
+            const fromCol = tableau[fromColIdx];
+            const toCol = tableau[toColIdx];
+            const movingCards = fromCol.splice(fromCardIndex);
+
+            // Salva histórico para Desfazer
+            history.push({
+                type: 'move',
+                fromCol: fromColIdx,
+                toCol: toColIdx,
+                cards: movingCards,
+                flippedPrev: (fromCol.length > 0 && !fromCol[fromCol.length - 1].faceUp)
+            });
+
+            toCol.push(...movingCards);
+
+            // Revela a carta anterior
+            if (fromCol.length > 0 && !fromCol[fromCol.length - 1].faceUp) {
+                fromCol[fromCol.length - 1].faceUp = true;
+                score += 10;
+            }
+
+            audio.playCardSnap();
+            moves++;
+            score = Math.max(0, score - 1);
+            selectedStack = null;
+            clearHighlights();
+
+            // Checa se completou sequência K a A
+            checkForCompletedSequences(toColIdx);
+
+            updateStatsUI();
+            renderTableau();
+        }
+
+        /* ==========================================================
+           6. ARRASTE E SOLTE (DRAG & DROP) FLUIDO
+           ========================================================== */
+        let draggedData = null;
+        let dragGhost = null;
+
+        function initCardDrag(cardEl, colIdx, cardIndex) {
+            cardEl.addEventListener('pointerdown', (e) => {
+                if (!isValidMovableSequence(colIdx, cardIndex)) return;
+                draggedData = {
+                    colIdx: colIdx,
+                    cardIndex: cardIndex,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    hasMoved: false
+                };
+
+                window.addEventListener('pointermove', onPointerMove);
+                window.addEventListener('pointerup', onPointerUp);
+            });
+        }
+
+        function onPointerMove(e) {
+            if (!draggedData) return;
+            const dist = Math.hypot(e.clientX - draggedData.startX, e.clientY - draggedData.startY);
+
+            if (dist > 8 && !draggedData.hasMoved) {
+                draggedData.hasMoved = true;
+                audio.init();
+
+                // Cria o elemento fantasma flutuante
+                dragGhost = document.createElement('div');
+                dragGhost.className = 'drag-ghost';
+                const col = tableau[draggedData.colIdx];
+                let offset = 0;
+
+                for (let i = draggedData.cardIndex; i < col.length; i++) {
+                    const c = col[i];
+                    const ghostCard = document.createElement('div');
+                    ghostCard.className = `card ${SUIT_DATA[c.suit].color}`;
+                    ghostCard.style.position = 'absolute';
+                    ghostCard.style.top = `${offset}px`;
+                    ghostCard.style.left = '0';
+                    ghostCard.innerHTML = `
+                        <div class="card-top"><span>${c.label}</span><span>${SUIT_DATA[c.suit].symbol}</span></div>
+                        <div class="card-center-suit">${SUIT_DATA[c.suit].symbol}</div>
+                        <div class="card-bottom"><span>${c.label}</span><span>${SUIT_DATA[c.suit].symbol}</span></div>
+                    `;
+                    dragGhost.appendChild(ghostCard);
+                    offset += 24;
+                }
+
+                document.body.appendChild(dragGhost);
+                highlightValidDestinations(draggedData.colIdx, draggedData.cardIndex);
+            }
+
+            if (dragGhost) {
+                dragGhost.style.left = `${e.clientX}px`;
+                dragGhost.style.top = `${e.clientY}px`;
+            }
+        }
+
+        function onPointerUp(e) {
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerup', onPointerUp);
+
+            if (dragGhost) {
+                dragGhost.remove();
+                dragGhost = null;
+            }
+
+            if (!draggedData) return;
+
+            if (draggedData.hasMoved) {
+                // Encontra onde o ponteiro foi solto
+                const dropTarget = document.elementFromPoint(e.clientX, e.clientY);
+                const colEl = dropTarget ? dropTarget.closest('.tableau-column') : null;
+
+                if (colEl) {
+                    const toColIdx = parseInt(colEl.dataset.col, 10);
+                    if (!isNaN(toColIdx) && toColIdx !== draggedData.colIdx) {
+                        const targetCol = tableau[toColIdx];
+                        const movingCard = tableau[draggedData.colIdx][draggedData.cardIndex];
+
+                        if (targetCol.length === 0 || targetCol[targetCol.length - 1].rank === movingCard.rank + 1) {
+                            executeMove(draggedData.colIdx, draggedData.cardIndex, toColIdx);
+                        } else {
+                            clearHighlights();
+                        }
+                    } else {
+                        clearHighlights();
+                    }
+                } else {
+                    clearHighlights();
+                }
+            }
+
+            draggedData = null;
+        }
+
+        /* ==========================================================
+           7. VERIFICAÇÃO DE SEQUÊNCIAS COMPLETAS (K até A)
+           ========================================================== */
+        function checkForCompletedSequences(colIdx) {
+            const col = tableau[colIdx];
+            if (col.length < 13) return;
+
+            let streak = 0;
+            let expectedRank = 1; // Começa pelo Ás
+            let matchedSuit = null;
+            let startIndex = -1;
+
+            for (let i = col.length - 1; i >= 0; i--) {
+                const c = col[i];
+                if (!c.faceUp) break;
+
+                if (streak === 0) {
+                    if (c.rank === 1) {
+                        streak = 1;
+                        expectedRank = 2;
+                        matchedSuit = c.suit;
+                    } else {
+                        break;
+                    }
+                } else {
+                    if (c.rank === expectedRank && c.suit === matchedSuit) {
+                        streak++;
+                        expectedRank++;
+                        if (streak === 13) {
+                            startIndex = i;
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            if (streak === 13 && startIndex !== -1) {
+                col.splice(startIndex, 13);
+                completedSequences++;
+                score += 100;
+                audio.playSequenceComplete();
+                showToast(`🎉 Sequência de ${SUIT_DATA[matchedSuit].name} Concluída! (+100 pts)`);
+
+                if (col.length > 0 && !col[col.length - 1].faceUp) {
+                    col[col.length - 1].faceUp = true;
+                    score += 10;
+                }
+
+                updateFoundationsUI();
+
+                if (completedSequences === 8) {
+                    triggerVictory();
+                }
+            }
+        }
+
+        function updateFoundationsUI() {
+            const label = document.getElementById('foundationsLabel');
+            if (label) {
+                label.textContent = `🏆 Sequências Concluídas: ${completedSequences}/8`;
+            }
+
+            for (let i = 0; i < 8; i++) {
+                const slot = document.getElementById(`found-${i}`);
+                if (slot) {
+                    if (i < completedSequences) {
+                        slot.classList.add('completed');
+                        slot.textContent = '👑';
+                    } else {
+                        slot.classList.remove('completed');
+                        slot.textContent = '🕷️';
+                    }
+                }
+            }
+        }
+
+        function showFoundationInfo() {
+            showToast('🏆 Estes 8 espaços recebem automaticamente as sequências de K a A quando você as completa na mesa!');
+        }
+
+        /* ==========================================================
+           8. MONTE DE COMPRA (STOCK DEAL)
+           ========================================================== */
+        stockPile.addEventListener('click', () => {
+            if (stock.length === 0) return;
+
+            const emptyCol = tableau.some(c => c.length === 0);
+            if (emptyCol) {
+                showToast('💡 Atenção: Você tem colunas vazias, mas distribuímos as cartas mesmo assim!');
+            }
+
+            audio.playCardDeal();
+
+            const dealtCards = [];
+            for (let c = 0; c < 10; c++) {
+                if (stock.length > 0) {
+                    const card = stock.pop();
+                    card.faceUp = true;
+                    tableau[c].push(card);
+                    dealtCards.push({ col: c, card: card });
+                }
+            }
+
+            history.push({
+                type: 'stock',
+                cards: dealtCards
+            });
+
+            for (let c = 0; c < 10; c++) {
+                checkForCompletedSequences(c);
+            }
+
+            updateStockUI();
+            renderTableau();
+        });
+
+        function updateStockUI() {
+            const dealsLeft = Math.ceil(stock.length / 10);
+            stockCounter.textContent = `${dealsLeft} Compra${dealsLeft === 1 ? '' : 's'} Restante${dealsLeft === 1 ? '' : 's'}`;
+            if (dealsLeft === 0) {
+                stockPile.style.opacity = '0.3';
+                stockPile.style.pointerEvents = 'none';
+            } else {
+                stockPile.style.opacity = '1';
+                stockPile.style.pointerEvents = 'auto';
+            }
+        }
+
+        /* ==========================================================
+           9. DICAS, DESFAZER, REINICIAR
+           ========================================================== */
+        btnUndo.addEventListener('click', () => {
+            if (history.length === 0) {
+                showToast('Nenhuma jogada para desfazer.');
+                return;
+            }
+            const last = history.pop();
+
+            if (last.type === 'move') {
+                const toCol = tableau[last.toCol];
+                const fromCol = tableau[last.fromCol];
+                const returned = toCol.splice(toCol.length - last.cards.length);
+                fromCol.push(...returned);
+
+                if (last.flippedPrev && fromCol.length > returned.length) {
+                    fromCol[fromCol.length - returned.length - 1].faceUp = false;
+                }
+
+                moves++;
+                audio.playCardSnap();
+            } else if (last.type === 'stock') {
+                last.cards.reverse().forEach(item => {
+                    const col = tableau[item.col];
+                    const c = col.pop();
+                    c.faceUp = false;
+                    stock.push(c);
+                });
+                updateStockUI();
+            }
+
+            selectedStack = null;
+            clearHighlights();
+            updateStatsUI();
+            renderTableau();
+        });
+
+        btnHint.addEventListener('click', () => {
+            audio.init();
+            clearHighlights();
+
+            // 1. Procura primeiro jogadas do mesmo naipe
+            for (let fromC = 0; fromC < 10; fromC++) {
+                const col = tableau[fromC];
+                for (let i = 0; i < col.length; i++) {
+                    if (isValidMovableSequence(fromC, i)) {
+                        const card = col[i];
+                        for (let toC = 0; toC < 10; toC++) {
+                            if (fromC === toC) continue;
+                            const target = tableau[toC];
+                            if (target.length > 0) {
+                                const topCard = target[target.length - 1];
+                                if (topCard.rank === card.rank + 1 && topCard.suit === card.suit) {
+                                    selectedStack = { colIdx: fromC, cardIndex: i };
+                                    highlightValidDestinations(fromC, i);
+                                    renderTableau();
+                                    audio.playCardDeal();
+                                    showToast(`💡 Dica: Mova ${card.label} de ${SUIT_DATA[card.suit].name} para a coluna ${toC + 1}!`);
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 2. Procura jogadas de outros naipes
+            for (let fromC = 0; fromC < 10; fromC++) {
+                const col = tableau[fromC];
+                for (let i = 0; i < col.length; i++) {
+                    if (isValidMovableSequence(fromC, i)) {
+                        const card = col[i];
+                        for (let toC = 0; toC < 10; toC++) {
+                            if (fromC === toC) continue;
+                            const target = tableau[toC];
+                            if (target.length > 0) {
+                                const topCard = target[target.length - 1];
+                                if (topCard.rank === card.rank + 1) {
+                                    selectedStack = { colIdx: fromC, cardIndex: i };
+                                    highlightValidDestinations(fromC, i);
+                                    renderTableau();
+                                    audio.playCardDeal();
+                                    showToast(`💡 Dica: Mova ${card.label} para a coluna ${toC + 1}!`);
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (stock.length > 0) {
+                showToast('💡 Nenhuma jogada na mesa. Toque no Monte de Compra!');
+            } else {
+                showToast('💡 Nenhuma jogada disponível.');
+            }
+        });
+
+        btnRestart.addEventListener('click', () => {
+            if (confirm('Deseja reiniciar a partida?')) {
+                startNewGame();
+            }
+        });
+
+        btnNewGame.addEventListener('click', () => {
+            startNewGame();
+        });
+
+        function updateStatsUI() {
+            scoreDisplay.textContent = score;
+            movesDisplay.textContent = moves;
+        }
+
+        /* ==========================================================
+           10. VITÓRIA CLÁSSICA E CASCATA
+           ========================================================== */
+        let cascadeAnimationId = null;
+        const victoryCanvas = document.getElementById('victoryCanvas');
+        const vCtx = victoryCanvas.getContext('2d');
+        let bouncingCards = [];
+
+        function triggerVictory() {
+            clearInterval(timerInterval);
+            audio.playVictoryFanfare();
+            startVictoryCascade();
+
+            document.getElementById('winStatsText').textContent = 
+                `Você venceu no modo ${suitMode} Naipe(s) em ${timerDisplay.textContent} com ${moves} jogadas e ${score} pontos!`;
+
+            setTimeout(() => {
+                winModal.classList.add('active');
+            }, 3000);
+        }
+
+        function startVictoryCascade() {
+            victoryCanvas.style.display = 'block';
+            victoryCanvas.width = window.innerWidth;
+            victoryCanvas.height = window.innerHeight;
+
+            bouncingCards = [];
+            const suitsSymbols = ['♠', '♥', '♦', '♣'];
+
+            for (let i = 0; i < 40; i++) {
+                bouncingCards.push({
+                    x: Math.random() * (victoryCanvas.width - 50),
+                    y: -50 - Math.random() * 300,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: Math.random() * 4 + 2,
+                    gravity: 0.35,
+                    bounce: -0.82,
+                    suit: suitsSymbols[Math.floor(Math.random() * 4)],
+                    color: Math.random() > 0.5 ? '#e6223b' : '#111',
+                    rank: RANKS[Math.floor(Math.random() * 13)].label,
+                    w: 50,
+                    h: 75
+                });
+            }
+
+            function animateCascade() {
+                vCtx.clearRect(0, 0, victoryCanvas.width, victoryCanvas.height);
+
+                bouncingCards.forEach(card => {
+                    card.vy += card.gravity;
+                    card.x += card.vx;
+                    card.y += card.vy;
+
+                    if (card.y + card.h > victoryCanvas.height) {
+                        card.y = victoryCanvas.height - card.h;
+                        card.vy *= card.bounce;
+                    }
+
+                    if (card.x < 0 || card.x + card.w > victoryCanvas.width) {
+                        card.vx *= -1;
+                    }
+
+                    vCtx.save();
+                    vCtx.fillStyle = '#ffffff';
+                    vCtx.strokeStyle = '#b3976c';
+                    vCtx.lineWidth = 2;
+                    vCtx.shadowColor = 'rgba(0,0,0,0.4)';
+                    vCtx.shadowBlur = 8;
+                    vCtx.beginPath();
+                    vCtx.roundRect(card.x, card.y, card.w, card.h, 6);
+                    vCtx.fill();
+                    vCtx.stroke();
+
+                    vCtx.fillStyle = card.color;
+                    vCtx.font = 'bold 16px Outfit, sans-serif';
+                    vCtx.fillText(card.rank, card.x + 6, card.y + 18);
+                    vCtx.font = '22px serif';
+                    vCtx.fillText(card.suit, card.x + card.w / 2 - 8, card.y + card.h / 2 + 8);
+                    vCtx.restore();
+                });
+
+                cascadeAnimationId = requestAnimationFrame(animateCascade);
+            }
+
+            animateCascade();
+        }
+
+        function stopVictoryCascade() {
+            if (cascadeAnimationId) {
+                cancelAnimationFrame(cascadeAnimationId);
+                cascadeAnimationId = null;
+            }
+            vCtx.clearRect(0, 0, victoryCanvas.width, victoryCanvas.height);
+            victoryCanvas.style.display = 'none';
+        }
+
+        btnModalPlayAgain.addEventListener('click', () => {
+            winModal.classList.remove('active');
+            startNewGame();
+        });
+
+        window.addEventListener('load', () => {
+            startNewGame();
+        });
+    </script>
+</body>
+</html>
