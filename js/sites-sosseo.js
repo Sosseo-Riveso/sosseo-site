@@ -87,7 +87,7 @@ window.SOSSEO_SITES = [
     segmento: 'Oficina mecânica',
     dominio: 'mecanicacampinas.com.br',
     siteUrl: 'https://mecanicacampinas.com.br/',
-    painelUrl: '',
+    painelUrl: 'https://mecanicacampinas.com.br/painel-leads.html',
     leadsApi: 'https://mecanicacampinas.com.br/api/triagem',
     auth: 'bearer',
     tokenEnv: 'PAINEL_TOKEN'
@@ -99,7 +99,7 @@ window.SOSSEO_SITES = [
     segmento: 'Oficina mecânica',
     dominio: 'mecanicaosasco.com.br',
     siteUrl: 'https://mecanicaosasco.com.br/',
-    painelUrl: '',
+    painelUrl: 'https://mecanicaosasco.com.br/painel-leads.html',
     leadsApi: 'https://mecanicaosasco.com.br/api/triagem',
     auth: 'bearer',
     tokenEnv: 'PAINEL_TOKEN'
@@ -111,7 +111,7 @@ window.SOSSEO_SITES = [
     segmento: 'Funilaria e pintura',
     dominio: 'funilariaosasco.com.br',
     siteUrl: 'https://funilariaosasco.com.br/',
-    painelUrl: '',
+    painelUrl: 'https://funilariaosasco.com.br/painel-leads.html',
     leadsApi: 'https://sosseo-crm.sosseosites.workers.dev/api/fgcar-leads',
     auth: 'bearer',
     tokenEnv: 'PAINEL_TOKEN'
@@ -123,7 +123,7 @@ window.SOSSEO_SITES = [
     segmento: 'Indústria B2B (moldes e injeção plástica)',
     dominio: 'portalmoldeinjecao.com.br',
     siteUrl: 'https://portalmoldeinjecao.com.br/',
-    painelUrl: '',
+    painelUrl: 'https://portalmoldeinjecao.com.br/painel-leads.html',
     leadsApi: 'https://portalmoldeinjecao.com.br/api/triagem',
     auth: 'bearer',
     tokenEnv: 'PAINEL_TOKEN'
@@ -135,7 +135,7 @@ window.SOSSEO_SITES = [
     segmento: 'Saúde e terapia online',
     dominio: 'psicanalisealmaeluz.com.br',
     siteUrl: 'https://psicanalisealmaeluz.com.br/',
-    painelUrl: '',
+    painelUrl: 'https://psicanalisealmaeluz.com.br/painel-leads.html',
     leadsApi: 'https://psicanalisealmaeluz.com.br/api/triagem',
     auth: 'bearer',
     tokenEnv: 'PAINEL_TOKEN'
