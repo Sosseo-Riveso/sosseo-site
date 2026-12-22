@@ -113,7 +113,8 @@ window.SOSSEO_SITES = [
     siteUrl: 'https://funilariaosasco.com.br/',
     painelUrl: '',
     leadsApi: 'https://sosseo-crm.sosseosites.workers.dev/api/fgcar-leads',
-    auth: 'public'
+    auth: 'bearer',
+    tokenEnv: 'PAINEL_TOKEN'
   },
   {
     key: 'portal-molde',
