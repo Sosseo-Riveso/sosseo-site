@@ -11,14 +11,14 @@
 
 <!-- Tela de Login (mesma senha do CRM SOSSEO) -->
 <div id="loginScreen" class="login-screen hidden">
-  <form id="loginForm" class="login-card" autocomplete="off">
+  <form id="loginForm" class="login-card" autocomplete="on">
     <div class="login-logo">🔐</div>
     <h1 class="login-title">Painel Geral SOSSEO</h1>
     <p class="login-sub">Use o mesmo usuário e senha do CRM SOSSEO.</p>
     <label class="login-label" for="loginUsername">Usuário</label>
-    <input id="loginUsername" class="login-input" placeholder="Usuário" required autocomplete="username">
+    <input id="loginUsername" name="username" type="text" class="login-input" placeholder="Usuário" required autocomplete="username" autocapitalize="none" spellcheck="false">
     <label class="login-label" for="loginPassword">Senha</label>
-    <input id="loginPassword" type="password" class="login-input" placeholder="Senha" required autocomplete="current-password">
+    <input id="loginPassword" name="password" type="password" class="login-input" placeholder="Senha" required autocomplete="current-password">
     <div id="loginError" class="login-error hidden"></div>
     <button type="submit" class="btn btn-primary login-btn">Entrar</button>
     <button type="button" id="btnLoginBack" class="login-back" title="Voltar para o site">← Voltar ao site</button>
