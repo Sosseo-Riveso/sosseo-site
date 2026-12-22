@@ -2813,6 +2813,11 @@ class="site-footer" id="colophon"   itemid="#colophon">
             <input type="text" id="sosseo-lead-msg" class="sosseo-input-control" placeholder="Dúvida ou necessidade da empresa (Opcional)">
           </div>
 
+          <div class="lead-form-hp" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+            <label for="sosseo-lead-website">Não preencha este campo</label>
+            <input type="text" id="sosseo-lead-website" name="website" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+          </div>
+
           <button type="button" class="sosseo-wa-submit" onclick="sosseoEnviarParaWhatsApp()">
             Continuar para o WhatsApp 🟢
           </button>
@@ -2877,10 +2882,13 @@ class="site-footer" id="colophon"   itemid="#colophon">
     var inputNome = document.getElementById('sosseo-lead-nome');
     var inputWhats = document.getElementById('sosseo-lead-whats');
     var inputMsg = document.getElementById('sosseo-lead-msg');
+    var inputWebsite = document.getElementById('sosseo-lead-website');
 
     var nome = (inputNome ? inputNome.value : '').trim();
     var whats = (inputWhats ? inputWhats.value : '').trim();
     var msg = (inputMsg ? inputMsg.value : '').trim();
+    var website = (inputWebsite ? inputWebsite.value : '').trim();
+    if (website) return;
 
     var hasError = false;
     if (!nome) {
@@ -2916,6 +2924,7 @@ class="site-footer" id="colophon"   itemid="#colophon">
         service: servico,
         source: 'WhatsApp',
         status: 'novo',
+        website: website,
         notes: 'Perfil: ' + perfil + ' | Interesse: ' + servico +
                (msg ? ' | Dúvida: ' + msg : '') +
                ' | Página: ' + titulo + ' (' + pagina + ')'
@@ -2946,12 +2955,13 @@ class="site-footer" id="colophon"   itemid="#colophon">
     e.stopImmediatePropagation();
 
     var formData = new FormData(form);
-    var nome = '', email = '', telefone = '', empresa = '', mensagem = '', assunto = '', servico = 'Criação de Site / SEO', perfil = '', porte = '';
+    var nome = '', email = '', telefone = '', empresa = '', mensagem = '', assunto = '', servico = 'Criação de Site / SEO', perfil = '', porte = '', website = '';
 
     formData.forEach(function(val, key) {
       var k = key.toLowerCase();
       var v = String(val || '').trim();
       if (!v) return;
+      if (k === 'website') { website = v; return; }
       if (k.includes('ak_') || k.includes('fluent') || k.includes('referer') || k.includes('nonce')) return;
       if (k.includes('nome') || k.includes('name')) nome = v;
       else if (k.includes('mail')) email = v;
@@ -2963,6 +2973,8 @@ class="site-footer" id="colophon"   itemid="#colophon">
       else if (k.includes('perfil')) perfil = v;
       else if (k.includes('multi_select')) porte = v;
     });
+
+    if (website) { return; }
 
     if (!nome || (!telefone && !email)) {
       alert('Por favor, preencha seu Nome, E-mail e Telefone/WhatsApp para enviarmos o retorno.');
@@ -2994,6 +3006,7 @@ class="site-footer" id="colophon"   itemid="#colophon">
         service: servico,
         status: 'novo',
         source: 'Formulário do Site',
+        website: website,
         notes: notesParts.join(' | ')
       })
     })
