@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090414">
+  <title>Afinador de Violão e Guitarra · Demo privado SOSSEO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <span class="badge">SOSSEO · demo privado</span>
+      <h1>Afinador de Violão e Guitarra</h1>
+      <p class="lead">Capta o som pelo microfone do aparelho e mostra em tempo real se a nota está grave, afinada ou aguda. O áudio não é gravado nem enviado para lugar nenhum.</p>
+    </header>
+
+    <section class="panel" aria-label="Controles do afinador">
+      <button id="toggleBtn" class="btn btn-primary" type="button" aria-pressed="false">
+        <span class="btn-dot" aria-hidden="true"></span>
+        <span id="toggleLabel">Iniciar Afinador</span>
+      </button>
+
+      <div class="mode-row">
+        <div class="segmented" role="radiogroup" aria-label="Modo de afinação">
+          <button class="seg-btn is-selected" id="modeStandard" type="button" role="radio" aria-checked="true">Violão / Guitarra</button>
+          <button class="seg-btn" id="modeChromatic" type="button" role="radio" aria-checked="false">Cromático</button>
+        </div>
+      </div>
+
+      <div class="toggles-row">
+        <button class="chip is-on" id="soundToggle" type="button" aria-pressed="true">Som de confirmação</button>
+        <button class="chip is-on" id="vibrateToggle" type="button" aria-pressed="true">Vibração</button>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite">Toque em “Iniciar Afinador” para liberar o microfone.</p>
+    </section>
+
+    <section class="panel meter-panel" aria-label="Medidor de afinação">
+      <div class="note-line">
+        <div class="note-name" id="noteName">--</div>
+        <div class="tune-badge" id="inTuneBadge" aria-hidden="true">Afinada!</div>
+      </div>
+
+      <div class="vu" id="vu" role="meter" aria-label="Desvio de afinação em cents (negativo é grave, positivo é agudo)" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="0">
+        <svg class="vu-svg" id="vuSvg" viewBox="0 0 320 190" aria-hidden="true" focusable="false"></svg>
+        <div class="vu-needle" id="vuNeedle" aria-hidden="true"></div>
+        <div class="vu-pivot" aria-hidden="true"></div>
+      </div>
+
+      <div class="readouts">
+        <div class="readout">
+          <span class="readout-label">Frequência</span>
+          <span class="readout-value" id="hzValue">— Hz</span>
+        </div>
+        <div class="readout">
+          <span class="readout-label">Desvio</span>
+          <span class="readout-value" id="centsValue">— cents</span>
+        </div>
+      </div>
+
+      <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="stringsPanel" aria-label="Cordas do violão ou guitarra">
+      <div class="panel-head">
+        <h2>Cordas · padrão E-A-D-G-B-E</h2>
+        <p class="hint">Toque em uma corda para ouvir o tom de referência.</p>
+      </div>
+      <div class="strings" role="group" aria-label="Cordas">
+        <button class="string-btn" type="button" data-note="E2" data-freq="82.41" aria-pressed="false">
+          <span class="string-note">E2</span>
+          <span class="string-hz">82.4 Hz</span>
+        </button>
+        <button class="string-btn" type="button" data-note="A2" data-freq="110.00" aria-pressed="false">
+          <span class="string-note">A2</span>
+          <span class="string-hz">110.0 Hz</span>
+        </button>
+        <button class="string-btn" type="button" data-note="D3" data-freq="146.83" aria-pressed="false">
+          <span class="string-note">D3</span>
+          <span class="string-hz">146.8 Hz</span>
+        </button>
+        <button class="string-btn" type="button" data-note="G3" data-freq="196.00" aria-pressed="false">
+          <span class="string-note">G3</span>
+          <span class="string-hz">196.0 Hz</span>
+        </button>
+        <button class="string-btn" type="button" data-note="B3" data-freq="246.94" aria-pressed="false">
+          <span class="string-note">B3</span>
+          <span class="string-hz">246.9 Hz</span>
+        </button>
+        <button class="string-btn" type="button" data-note="E4" data-freq="329.63" aria-pressed="false">
+          <span class="string-note">E4</span>
+          <span class="string-hz">329.6 Hz</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Página privada de teste · fora dos buscadores · o som do microfone é processado apenas no seu navegador.</p>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

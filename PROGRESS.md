@@ -12,6 +12,32 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-12-26 — Demo privado `/demo/afinador/` (afinador de violão e guitarra)
+- **Novos arquivos (únicos tocados):** `demo/afinador/index.html`, `demo/afinador/style.css`,
+  `demo/afinador/script.js`. HTML/CSS/JS puro, zero dependências externas (fonte do
+  sistema, sem Google Fonts, sem GA4/Pixel). Tema escuro no padrão dos demos de `/demo/`.
+- **Privacidade / indexação:** `<meta name="robots" content="noindex, nofollow, noarchive">`;
+  a rota já é coberta pelo `_headers` (`/demo/*` → `X-Robots-Tag: noindex, nofollow,
+  noarchive, nosnippet`, linha 39 — não alterado). `robots.txt` **não** bloqueia `/demo`
+  (crawler lê o noindex). Fora de `sitemap.xml`/`sitemap_index.xml`; nenhum link em
+  página pública e nenhuma edição em `demo/index.html`.
+- **Funcionalidade:** `getUserMedia` (echoCancellation/noiseSuppression/autoGainControl
+  desligados) → `AnalyserNode` (fftSize 2048) → detector NSDF/autocorrelação normalizada
+  com pico de McLeod (anti-oitava), interpolação parabólica, noise gate por RMS (0,01),
+  clareza mínima 0,72, faixa 65–1100 Hz, mediana de 5 leituras + EMA nos cents.
+  Modos padrão E-A-D-G-B-E (6 cordas com histerese + tom de referência por
+  `OscillatorNode`) e cromático (A4 = 440 Hz). VU em SVG (arco ±50 cents, zona verde
+  ±3 cents, ponteiro com transição 120 ms), leitura em Hz e cents, trava "Afinada!" após
+  0,4 s dentro de ±3 cents (classe `.in-tune`, bipe 1320 Hz/70 ms, `navigator.vibrate(60)`),
+  toggles de som e vibração. Microfone liberado em "Parar", `visibilitychange` e `pagehide`.
+  Erros amigáveis para permissão negada, sem microfone, microfone ocupado e contexto não HTTPS.
+- **Validação:** revisão estática integral dos 3 arquivos (sintaxe, hierarquia de H1/H2,
+  ids/classes conferidos entre HTML/CSS/JS, `noindex` no HTML e no `_headers`). O terminal
+  do ambiente não executou comandos (`node --check` e servidor local não rodaram) —
+  **pendente**: rodar `node --check demo/afinador/script.js`, testar em
+  `http://localhost:8000/demo/afinador/` (microfone só em HTTPS/localhost) e publicar com
+  `npx wrangler deploy` → `https://sosseo.com.br/demo/afinador/`.
+
 ### 2026-12-04 — WhatsApp do lead no `painel-leads` + extensão privada do Chrome (MV3)
 - **Extensão (fora do deploy):** `c:\Users\Reinaldo\Desktop\A Sites\extensao-whatsapp-leads`.
   `manifest.json` MV3 com permissões `tabs` + `scripting` e hosts
