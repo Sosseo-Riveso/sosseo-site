@@ -7,10 +7,20 @@
   'use strict';
 
   // ---------- Configuração ----------
-  var MIN_FREQ = 65;              // Hz — limite inferior analisado (abaixo de C2)
+  var FFT_SIZE = 4096;            // janela de análise (~85 ms a 48 kHz) — garante vários
+                                  // ciclos completos das cordas graves (E2 = 82,41 Hz)
+  var DECIMATION = 4;             // decima o sinal antes da autocorrelação (custo ~4x menor)
+  var MIN_FREQ = 55;              // Hz — cobre E2 com folga (corda frouxa, drop D, 7 cordas)
   var MAX_FREQ = 1100;            // Hz — limite superior analisado (acima de C#6)
-  var NOISE_GATE_RMS = 0.01;      // noise gate: ignora sinal mais fraco que isso
-  var CLARITY_MIN = 0.72;         // correlação mínima (NSDF) para aceitar um pitch
+  var NOISE_GATE_RMS = 0.006;     // noise gate mais baixo: não corta a cauda das graves
+  var CLARITY_MIN = 0.72;         // correlação mínima (NSDF) para notas médias/agudas
+  var CLARITY_MIN_LOW = 0.60;     // limiar mais tolerante abaixo de LOW_FREQ_CUTOFF
+  var LOW_FREQ_CUTOFF = 150;      // Hz — faixa da 5ª (A2 = 110) e da 6ª (E2 = 82,41)
+  var HYSTERESIS_CENTS = 30;      // margem para não trocar de corda vizinha por ruído
+  var MEDIAN_WINDOW = 7;          // leituras na mediana (anti-pico)
+  var EMA_ALPHA = 0.18;           // suavização EMA dos cents (menor = mais estável)
+  var MAX_STEP_CENTS = 8;         // slew rate: variação máxima do ponteiro por análise
+  var TARGET_STABLE_FRAMES = 2;   // leituras seguidas p/ confirmar troca de corda/nota
   var TOLERANCE_CENTS = 3;        // tolerância para considerar "afinada"
   var LOCK_MS = 400;              // tempo contínuo dentro da tolerância para travar
   var UNLOCK_MS = 150;            // tempo fora da tolerância para destravar
@@ -78,12 +88,15 @@
     activeString: -1,
     locked: false,
     inTuneSince: null,
-    outSince: null
+    outSince: null,
+    pendingKey: '',
+    pendingCount: 0
   };
 
   // Buffers reutilizados pelo detector (evita lixo de GC a cada frame)
   var prefixBuf = null;
   var nsdfBuf = null;
+  var decimBuf = null;
 
   // ---------- Utilitários ----------
   function centsBetween(freq, refFreq) {
@@ -298,6 +311,9 @@
   }
 
   // ---------- Detecção de pitch (autocorrelação normalizada / NSDF) ----------
+  // A janela chega em buf (FFT_SIZE amostras). O sinal é decimado por média de
+  // blocos (passa-baixa simples) antes da autocorrelação: mantém a precisão e
+  // reduz ~4x o custo, viabilizando 4096 amostras a ~28 análises/s.
   // Retorna { freq, clarity }. freq = 0 quando não há pitch confiável
   // (silêncio abaixo do noise gate, ruído sem periodicidade ou fora da faixa).
   function detectPitch(buf, sampleRate) {
@@ -312,18 +328,41 @@
       return { freq: 0, clarity: 0 };
     }
 
-    var maxLag = Math.floor(sampleRate / MIN_FREQ);
-    if (maxLag > (size >> 1) - 1) {
-      maxLag = (size >> 1) - 1;
+    // Decimação: média de DECIMATION amostras consecutivas
+    var factor = DECIMATION;
+    if (size % factor !== 0) {
+      factor = 1;
     }
-    var minLag = Math.max(2, Math.floor(sampleRate / MAX_FREQ));
-    var windowSize = size - maxLag;
+    var decSize = size / factor;
+    var decRate = sampleRate / factor;
+    if (!decimBuf || decimBuf.length < decSize) {
+      decimBuf = new Float32Array(decSize);
+    }
+    var d = decimBuf;
+    var base;
+    var sum;
+    var j;
+    for (i = 0; i < decSize; i++) {
+      base = i * factor;
+      sum = 0;
+      for (j = 0; j < factor; j++) {
+        sum += buf[base + j];
+      }
+      d[i] = sum / factor;
+    }
+
+    var maxLag = Math.floor(decRate / MIN_FREQ);
+    if (maxLag > (decSize >> 1) - 1) {
+      maxLag = (decSize >> 1) - 1;
+    }
+    var minLag = Math.max(2, Math.floor(decRate / MAX_FREQ));
+    var windowSize = decSize - maxLag;
     if (maxLag <= minLag + 2 || windowSize <= minLag) {
       return { freq: 0, clarity: 0 };
     }
 
-    if (!prefixBuf || prefixBuf.length < size + 1) {
-      prefixBuf = new Float64Array(size + 1);
+    if (!prefixBuf || prefixBuf.length < decSize + 1) {
+      prefixBuf = new Float64Array(decSize + 1);
     }
     if (!nsdfBuf || nsdfBuf.length < maxLag + 2) {
       nsdfBuf = new Float32Array(maxLag + 2);
@@ -331,8 +370,8 @@
 
     // Energia acumulada (prefixo) para normalizar a autocorrelação em O(1)
     prefixBuf[0] = 0;
-    for (i = 0; i < size; i++) {
-      prefixBuf[i + 1] = prefixBuf[i] + buf[i] * buf[i];
+    for (i = 0; i < decSize; i++) {
+      prefixBuf[i + 1] = prefixBuf[i] + d[i] * d[i];
     }
     var e0 = prefixBuf[windowSize];
 
@@ -347,7 +386,7 @@
     for (lag = minLag; lag <= maxLag; lag++) {
       r = 0;
       for (k = 0; k < windowSize; k++) {
-        r += buf[k] * buf[k + lag];
+        r += d[k] * d[k + lag];
       }
       el = prefixBuf[lag + windowSize] - prefixBuf[lag];
       denom = e0 + el;
@@ -359,7 +398,16 @@
       }
     }
 
-    if (bestLag < 0 || bestVal < CLARITY_MIN) {
+    if (bestLag < 0) {
+      return { freq: 0, clarity: 0 };
+    }
+
+    // Limiar de clareza por faixa: a 5ª (A2 = 110 Hz) e a 6ª (E2 = 82,41 Hz)
+    // perdem correlação mais rápido quando o som decai, então abaixo de
+    // LOW_FREQ_CUTOFF o limiar cai para CLARITY_MIN_LOW (0,60).
+    var bestFreq = decRate / bestLag;
+    var clarityMin = bestFreq < LOW_FREQ_CUTOFF ? CLARITY_MIN_LOW : CLARITY_MIN;
+    if (bestVal < clarityMin) {
       return { freq: 0, clarity: bestVal < 0 ? 0 : bestVal };
     }
 
@@ -392,7 +440,7 @@
     if (period <= 0) {
       return { freq: 0, clarity: bestVal };
     }
-    var freq = sampleRate / period;
+    var freq = decRate / period;
     if (freq < MIN_FREQ || freq > MAX_FREQ) {
       return { freq: 0, clarity: bestVal };
     }
@@ -417,7 +465,7 @@
       var current = state.activeString;
       if (current >= 0 && current !== best && strings[current]) {
         var curAbs = Math.abs(centsBetween(freq, strings[current].freq));
-        if (curAbs <= bestAbs + 25) {
+        if (curAbs <= bestAbs + HYSTERESIS_CENTS) {
           best = current;
         }
       }
@@ -514,6 +562,8 @@
     state.freqHistory = [];
     state.smoothCents = null;
     state.targetKey = '';
+    state.pendingKey = '';
+    state.pendingCount = 0;
     clearLock();
     setActiveString(-1);
     if (noteNameEl) noteNameEl.textContent = '--';
@@ -529,6 +579,8 @@
     state.freqHistory = [];
     state.smoothCents = null;
     state.targetKey = '';
+    state.pendingKey = '';
+    state.pendingCount = 0;
     clearLock();
   }
 
@@ -550,15 +602,32 @@
 
     var target = resolveTarget(result.freq);
     if (target.key !== state.targetKey) {
+      // Um pico transitório (ataque da palhetada, harmônico) não pode trocar o
+      // alvo e jogar o ponteiro: exige TARGET_STABLE_FRAMES leituras seguidas.
+      if (target.key === state.pendingKey) {
+        state.pendingCount += 1;
+      } else {
+        state.pendingKey = target.key;
+        state.pendingCount = 1;
+      }
+      if (state.pendingCount < TARGET_STABLE_FRAMES) {
+        return;
+      }
       state.targetKey = target.key;
+      state.pendingKey = '';
+      state.pendingCount = 0;
       state.freqHistory = [];
       state.smoothCents = null;
       clearLock();
+    } else if (state.pendingKey !== '') {
+      state.pendingKey = '';
+      state.pendingCount = 0;
     }
 
-    // Mediana de 5 leituras + EMA nos cents: mata outliers e a tremedeira
+    // Mediana de MEDIAN_WINDOW leituras + EMA (alpha EMA_ALPHA) + slew rate:
+    // mata outliers, suaviza a leitura e impede salto brusco do ponteiro.
     state.freqHistory.push(result.freq);
-    if (state.freqHistory.length > 5) {
+    if (state.freqHistory.length > MEDIAN_WINDOW) {
       state.freqHistory.shift();
     }
     var stableFreq = median(state.freqHistory);
@@ -566,7 +635,14 @@
     if (state.smoothCents === null) {
       state.smoothCents = rawCents;
     } else {
-      state.smoothCents += (rawCents - state.smoothCents) * 0.32;
+      var nextCents = state.smoothCents + (rawCents - state.smoothCents) * EMA_ALPHA;
+      var step = nextCents - state.smoothCents;
+      if (step > MAX_STEP_CENTS) {
+        step = MAX_STEP_CENTS;
+      } else if (step < -MAX_STEP_CENTS) {
+        step = -MAX_STEP_CENTS;
+      }
+      state.smoothCents += step;
     }
 
     var cents = state.smoothCents;
@@ -683,7 +759,7 @@
 
       state.source = ctx.createMediaStreamSource(stream);
       state.analyser = ctx.createAnalyser();
-      state.analyser.fftSize = 2048;
+      state.analyser.fftSize = FFT_SIZE;
       state.analyser.smoothingTimeConstant = 0;
       state.source.connect(state.analyser);
       state.buffer = new Float32Array(state.analyser.fftSize);

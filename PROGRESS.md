@@ -31,6 +31,20 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
   0,4 s dentro de ±3 cents (classe `.in-tune`, bipe 1320 Hz/70 ms, `navigator.vibrate(60)`),
   toggles de som e vibração. Microfone liberado em "Parar", `visibilitychange` e `pagehide`.
   Erros amigáveis para permissão negada, sem microfone, microfone ocupado e contexto não HTTPS.
+- **Ajuste pós-teste (26/12/2026) — cordas graves (5ª A2 e 6ª E2) e ponteiro do VU:**
+  causa raiz das graves: com `fftSize = 2048` e `MIN_FREQ = 65` a janela útil do NSDF era
+  só ~27 ms (~2,2 ciclos de E2). Mudanças: `FFT_SIZE = 4096` (~85 ms, ~5,5 ciclos de E2),
+  `MIN_FREQ = 55`, decimação por média de 4 amostras antes da autocorrelação
+  (`DECIMATION = 4`, custo ~4× menor — 824×190 ≈ 157 mil mults por análise), noise gate
+  `0.006`, clareza adaptativa por faixa (`CLARITY_MIN = 0.72`; `CLARITY_MIN_LOW = 0.60`
+  abaixo de `LOW_FREQ_CUTOFF = 150 Hz`) e histerese `HYSTERESIS_CENTS = 30`.
+  Ponteiro: `MEDIAN_WINDOW = 7`, `EMA_ALPHA = 0.18` (era 0,32), slew rate
+  `MAX_STEP_CENTS = 8` por análise (~224 cents/s) e *debounce* de troca de alvo
+  (`TARGET_STABLE_FRAMES = 2`) para pico transitório não trocar de corda nem resetar o
+  filtro; transição CSS do ponteiro `120ms → 200ms ease-out`. Teste numérico do
+  `detectPitch` (script fora do repo): 28/28 PASS em 44,1 kHz e 48 kHz — E2/A2/D3/E4/
+  A4/C#5/A5 com erro ≤ 0,5 cent, E2 decaindo 0,25→0,04 e E2 fraco com ruído ≤ 2,5 cents,
+  harmônicos 2..6 fortes sem erro de oitava, ruído branco e silêncio rejeitados.
 - **Validação:** revisão estática integral dos 3 arquivos (sintaxe, hierarquia de H1/H2,
   ids/classes conferidos entre HTML/CSS/JS, `noindex` no HTML e no `_headers`). O terminal
   do ambiente não executou comandos (`node --check` e servidor local não rodaram) —
