@@ -12,6 +12,30 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-12-26 — `/demo/afinador/` V.3: ponteiro mais calmo + badge de versão
+- **Badge de versão:** `<p class="versao-badge">V.3</p>` logo abaixo do `<h1>` no
+  `demo/afinador/index.html` (com comentário HTML lembrando de subir a cada versão:
+  V.3 → V.4 → …) e estilo discreto `.versao-badge` no `style.css`.
+- **Movimento do ponteiro (`script.js`, bloco "V.3" no topo das constantes):**
+  `MEDIAN_WINDOW = 9`, `EMA_ALPHA_TRACK = 0.24` (fora da zona estável) /
+  `EMA_ALPHA_STABLE = 0.12` (com `|cents| <= STABLE_ZONE_CENTS = 4`), slew rate
+  `MAX_STEP_CENTS = 4` (~112 cents/s), acomodação de ataque `ATTACK_HOLD_MS = 220`
+  (ponteiro fica parado durante o ataque/troca de alvo e só depois desliza a partir
+  da posição atual — nunca salta para a leitura bruta) e detector de salto
+  `ATTACK_JUMP_CENTS = 70` comparando **leituras consecutivas** (`state.lastRawCents`),
+  não o ponteiro — corda legitimamente muito desafinada segue até o fim de curso sem
+  re-disparar o hold. Leitura exibida em cents/Hz e ângulo passam por `clampCents()`
+  (±`VU_LIMIT_CENTS` = ±50 cents → ±60°), nada passa dos extremos da escala.
+  Transição CSS do `.vu-needle`: `240ms cubic-bezier(0.22, 0.61, 0.36, 1)`.
+- **Validação:** `node --check` OK; detector de pitch 28/28 PASS (mesmo teste da V.2);
+  teste de integração V.3 (script real em sandbox `vm` com DOM/WebAudio simulados e
+  frames de rAF, arquivo fora do repo) 14/14 PASS — ataque segurado ~220 ms (1º
+  movimento em +320 ms), passo máximo do ponteiro 4,8°/quadro, ponteiro nunca além de
+  ±60°, cents exibido limitado a ±50, tarraxa -40→0 cents acompanhada com 29 posições
+  intermediárias e trava "Afinada!" ~880 ms após chegar em 0, salto de +85 cents por
+  6 quadros sem mover o ponteiro, 1 quadro de alvo errado ignorado, leitura +260 cents
+  exibida como +50 cents / +60°.
+
 ### 2026-12-26 — Demo privado `/demo/afinador/` (afinador de violão e guitarra)
 - **Novos arquivos (únicos tocados):** `demo/afinador/index.html`, `demo/afinador/style.css`,
   `demo/afinador/script.js`. HTML/CSS/JS puro, zero dependências externas (fonte do

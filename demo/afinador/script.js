@@ -17,10 +17,16 @@
   var CLARITY_MIN_LOW = 0.60;     // limiar mais tolerante abaixo de LOW_FREQ_CUTOFF
   var LOW_FREQ_CUTOFF = 150;      // Hz — faixa da 5ª (A2 = 110) e da 6ª (E2 = 82,41)
   var HYSTERESIS_CENTS = 30;      // margem para não trocar de corda vizinha por ruído
-  var MEDIAN_WINDOW = 7;          // leituras na mediana (anti-pico)
-  var EMA_ALPHA = 0.18;           // suavização EMA dos cents (menor = mais estável)
-  var MAX_STEP_CENTS = 8;         // slew rate: variação máxima do ponteiro por análise
   var TARGET_STABLE_FRAMES = 2;   // leituras seguidas p/ confirmar troca de corda/nota
+
+  // ---- V.3: movimento do ponteiro do VU (calibre por aqui) ----
+  var MEDIAN_WINDOW = 9;          // leituras na mediana (maior = mais imune a picos)
+  var EMA_ALPHA_TRACK = 0.24;     // EMA fora da zona estável: acompanha a tarraxa
+  var EMA_ALPHA_STABLE = 0.12;    // EMA perto do zero: ponteiro mais firme
+  var STABLE_ZONE_CENTS = 4;      // faixa em torno do zero com resposta mais lenta
+  var MAX_STEP_CENTS = 4;         // slew rate: máx. de cents por análise (~112 cents/s)
+  var ATTACK_HOLD_MS = 220;       // segura o ponteiro no ataque/transição brusca
+  var ATTACK_JUMP_CENTS = 70;     // salto entre leituras que indica ataque/harmônico
   var TOLERANCE_CENTS = 3;        // tolerância para considerar "afinada"
   var LOCK_MS = 400;              // tempo contínuo dentro da tolerância para travar
   var UNLOCK_MS = 150;            // tempo fora da tolerância para destravar
@@ -90,7 +96,10 @@
     inTuneSince: null,
     outSince: null,
     pendingKey: '',
-    pendingCount: 0
+    pendingCount: 0,
+    displayCents: 0,
+    holdUntil: 0,
+    lastRawCents: null
   };
 
   // Buffers reutilizados pelo detector (evita lixo de GC a cada frame)
@@ -103,9 +112,15 @@
     return 1200 * Math.log2(freq / refFreq);
   }
 
+  // Limita um valor de cents à escala do VU (fim de curso em ±VU_LIMIT_CENTS).
+  function clampCents(cents) {
+    if (cents > VU_LIMIT_CENTS) return VU_LIMIT_CENTS;
+    if (cents < -VU_LIMIT_CENTS) return -VU_LIMIT_CENTS;
+    return cents;
+  }
+
   function centsToAngle(cents) {
-    var clamped = Math.max(-VU_LIMIT_CENTS, Math.min(VU_LIMIT_CENTS, cents));
-    return (clamped / VU_LIMIT_CENTS) * VU_MAX_ANGLE;
+    return (clampCents(cents) / VU_LIMIT_CENTS) * VU_MAX_ANGLE;
   }
 
   function median(values) {
@@ -564,6 +579,9 @@
     state.targetKey = '';
     state.pendingKey = '';
     state.pendingCount = 0;
+    state.displayCents = 0;
+    state.holdUntil = 0;
+    state.lastRawCents = null;
     clearLock();
     setActiveString(-1);
     if (noteNameEl) noteNameEl.textContent = '--';
@@ -581,6 +599,9 @@
     state.targetKey = '';
     state.pendingKey = '';
     state.pendingCount = 0;
+    state.displayCents = 0;
+    state.holdUntil = 0;
+    state.lastRawCents = null;
     clearLock();
   }
 
@@ -618,45 +639,69 @@
       state.pendingCount = 0;
       state.freqHistory = [];
       state.smoothCents = null;
+      state.lastRawCents = null;
+      state.holdUntil = now + ATTACK_HOLD_MS; // V.3: acomoda o ataque antes de mover
       clearLock();
     } else if (state.pendingKey !== '') {
       state.pendingKey = '';
       state.pendingCount = 0;
     }
 
-    // Mediana de MEDIAN_WINDOW leituras + EMA (alpha EMA_ALPHA) + slew rate:
-    // mata outliers, suaviza a leitura e impede salto brusco do ponteiro.
+    // Mediana de MEDIAN_WINDOW leituras (anti-pico).
     state.freqHistory.push(result.freq);
     if (state.freqHistory.length > MEDIAN_WINDOW) {
       state.freqHistory.shift();
     }
     var stableFreq = median(state.freqHistory);
     var rawCents = centsBetween(stableFreq, target.refFreq);
+
+    // V.3: salto brusco entre leituras CONSECUTIVAS (o sinal mudou de repente:
+    // ataque forte, harmônico, troca abrupta) — não move o ponteiro; reinicia a
+    // janela de acomodação. Uma corda apenas muito desafinada (leitura alta,
+    // porém estável) NÃO dispara este caminho.
+    if (state.lastRawCents !== null &&
+        Math.abs(rawCents - state.lastRawCents) > ATTACK_JUMP_CENTS) {
+      state.freqHistory = [result.freq];
+      state.smoothCents = null;
+      state.holdUntil = now + ATTACK_HOLD_MS;
+      clearLock();
+    }
+    state.lastRawCents = rawCents;
+
+    // V.3: durante a acomodação continua coletando leituras, mas o ponteiro
+    // fica parado; ele só volta a se mover depois que o ataque assenta.
+    if (now < state.holdUntil) {
+      return;
+    }
+    state.holdUntil = 0;
+
+    // Ponteiro sempre parte de onde está (nunca salta para a leitura bruta).
     if (state.smoothCents === null) {
-      state.smoothCents = rawCents;
-    } else {
-      var nextCents = state.smoothCents + (rawCents - state.smoothCents) * EMA_ALPHA;
-      var step = nextCents - state.smoothCents;
-      if (step > MAX_STEP_CENTS) {
-        step = MAX_STEP_CENTS;
-      } else if (step < -MAX_STEP_CENTS) {
-        step = -MAX_STEP_CENTS;
-      }
-      state.smoothCents += step;
+      state.smoothCents = state.displayCents;
     }
 
-    var cents = state.smoothCents;
-    var shownFreq = target.refFreq * Math.pow(2, cents / 1200);
+    // EMA adaptativo (mais firme perto do zero, mais ágil longe) + slew rate.
+    var alpha = Math.abs(rawCents) <= STABLE_ZONE_CENTS ? EMA_ALPHA_STABLE : EMA_ALPHA_TRACK;
+    var nextCents = state.smoothCents + (rawCents - state.smoothCents) * alpha;
+    var step = nextCents - state.smoothCents;
+    if (step > MAX_STEP_CENTS) {
+      step = MAX_STEP_CENTS;
+    } else if (step < -MAX_STEP_CENTS) {
+      step = -MAX_STEP_CENTS;
+    }
+    state.smoothCents += step;
+
+    // V.3: leitura exibida e ponteiro rigorosamente dentro da escala do VU.
+    var shownCents = clampCents(state.smoothCents);
+    state.displayCents = shownCents;
+    var shownFreq = target.refFreq * Math.pow(2, shownCents / 1200);
 
     setActiveString(target.stringIndex);
     if (noteNameEl) noteNameEl.textContent = target.label;
     if (hzEl) hzEl.textContent = shownFreq.toFixed(1) + ' Hz';
-    if (centsEl) centsEl.textContent = formatCents(cents);
-    needleEl.style.setProperty('--angle', centsToAngle(cents).toFixed(1) + 'deg');
-    vuEl.setAttribute(
-      'aria-valuenow',
-      String(Math.max(-VU_LIMIT_CENTS, Math.min(VU_LIMIT_CENTS, Math.round(cents))))
-    );
+    if (centsEl) centsEl.textContent = formatCents(shownCents);
+    needleEl.style.setProperty('--angle', centsToAngle(shownCents).toFixed(1) + 'deg');
+    vuEl.setAttribute('aria-valuenow', String(Math.round(shownCents)));
 
     updateLock(now, target);
   }
