@@ -19,19 +19,22 @@
   var HYSTERESIS_CENTS = 30;      // margem para não trocar de corda vizinha por ruído
   var TARGET_STABLE_FRAMES = 2;   // leituras seguidas p/ confirmar troca de corda/nota
 
-  // ---- V.3: movimento do ponteiro do VU (calibre por aqui) ----
-  var MEDIAN_WINDOW = 9;          // leituras na mediana (maior = mais imune a picos)
-  var EMA_ALPHA_TRACK = 0.24;     // EMA fora da zona estável: acompanha a tarraxa
-  var EMA_ALPHA_STABLE = 0.12;    // EMA perto do zero: ponteiro mais firme
-  var STABLE_ZONE_CENTS = 4;      // faixa em torno do zero com resposta mais lenta
-  var MAX_STEP_CENTS = 4;         // slew rate: máx. de cents por análise (~112 cents/s)
-  var ATTACK_HOLD_MS = 220;       // segura o ponteiro no ataque/transição brusca
-  var ATTACK_JUMP_CENTS = 70;     // salto entre leituras que indica ataque/harmônico
+  // ---- V.4: rastreio e movimento do ponteiro do VU (calibre por aqui) ----
+  // Meta: ponteiro parado em cima da leitura real, acompanhando a tarraxa de
+  // forma contínua (sem "congelar"), e sem estourar nos extremos da escala
+  // quando vem um pico de palhetada.
+  var MEDIAN_WINDOW = 7;          // janela da mediana: rejeita até 3 picos isolados
+  var ACQUIRE_FRAMES = 3;         // leituras mínimas após pegar a nota (assenta o ataque)
+  var EMA_ALPHA = 0.30;           // suavização EMA dos cents (maior = mais sensível)
+  var MAX_STEP_CENTS = 6;         // slew rate: máx. de cents por análise (~170 cents/s)
+  var SPIKE_CENTS = 45;           // salto por leitura que exige confirmação (tarraxa real
+                                  // gira < ~30 cents/quadro; artefato de oitava salta 80+)
+  var SPIKE_CONFIRM_FRAMES = 7;   // leituras seguidas p/ aceitar um salto > SPIKE_CENTS
   var TOLERANCE_CENTS = 3;        // tolerância para considerar "afinada"
   var LOCK_MS = 400;              // tempo contínuo dentro da tolerância para travar
   var UNLOCK_MS = 150;            // tempo fora da tolerância para destravar
   var ANALYSIS_INTERVAL_MS = 35;  // intervalo entre análises de pitch (~28 Hz)
-  var SILENCE_RESET_MS = 280;     // silêncio que limpa a tela
+  var SILENCE_KEEP_MS = 1500;     // silêncio (ms) que mantém a última leitura na tela
   var VU_LIMIT_CENTS = 50;        // fundo de escala do VU
   var VU_MAX_ANGLE = 60;          // graus para cada lado do VU
   var BEEP_FREQ = 1320;           // Hz do bipe de confirmação
@@ -98,8 +101,9 @@
     pendingKey: '',
     pendingCount: 0,
     displayCents: 0,
-    holdUntil: 0,
-    lastRawCents: null
+    lastAcceptedCents: null,
+    pendingRaw: null,
+    pendingRawCount: 0
   };
 
   // Buffers reutilizados pelo detector (evita lixo de GC a cada frame)
@@ -572,37 +576,37 @@
     }
   }
 
-  function resetDisplay() {
+  // Limpa a leitura da tela mantendo o ponteiro onde está (pausa/decay do som):
+  // o próximo toque desliza a partir desta posição em vez de voltar ao centro.
+  function clearReading() {
     state.hasSignal = false;
     state.freqHistory = [];
     state.smoothCents = null;
     state.targetKey = '';
     state.pendingKey = '';
     state.pendingCount = 0;
-    state.displayCents = 0;
-    state.holdUntil = 0;
-    state.lastRawCents = null;
+    state.lastAcceptedCents = null;
+    state.pendingRaw = null;
+    state.pendingRawCount = 0;
     clearLock();
     setActiveString(-1);
     if (noteNameEl) noteNameEl.textContent = '--';
     if (hzEl) hzEl.textContent = '— Hz';
     if (centsEl) centsEl.textContent = '— cents';
+    vuEl.setAttribute('aria-valuenow', String(Math.round(state.displayCents)));
+  }
+
+  // Reset completo (iniciar/parar/trocar modo): limpa leitura e volta o ponteiro ao centro.
+  function resetDisplay() {
+    clearReading();
+    state.displayCents = 0;
     needleEl.style.setProperty('--angle', '0deg');
     vuEl.setAttribute('aria-valuenow', '0');
   }
 
   function resetPitchState() {
     state.lastValid = 0;
-    state.hasSignal = false;
-    state.freqHistory = [];
-    state.smoothCents = null;
-    state.targetKey = '';
-    state.pendingKey = '';
-    state.pendingCount = 0;
-    state.displayCents = 0;
-    state.holdUntil = 0;
-    state.lastRawCents = null;
-    clearLock();
+    resetDisplay();
   }
 
   // ---------- Laço de análise em tempo real ----------
@@ -612,8 +616,10 @@
     var result = detectPitch(state.buffer, state.audioCtx.sampleRate);
 
     if (!result.freq) {
-      if (state.hasSignal && now - state.lastValid >= SILENCE_RESET_MS) {
-        resetDisplay();
+      // Sem pitch: mantém a última leitura por SILENCE_KEEP_MS; depois limpa os
+      // textos mas preserva a posição do ponteiro (não volta ao centro).
+      if (state.hasSignal && now - state.lastValid >= SILENCE_KEEP_MS) {
+        clearReading();
       }
       return;
     }
@@ -639,60 +645,82 @@
       state.pendingCount = 0;
       state.freqHistory = [];
       state.smoothCents = null;
-      state.lastRawCents = null;
-      state.holdUntil = now + ATTACK_HOLD_MS; // V.3: acomoda o ataque antes de mover
+      state.lastAcceptedCents = null;
+      state.pendingRaw = null;
+      state.pendingRawCount = 0;
       clearLock();
+      setActiveString(target.stringIndex);
+      if (noteNameEl) noteNameEl.textContent = target.label;
     } else if (state.pendingKey !== '') {
       state.pendingKey = '';
       state.pendingCount = 0;
     }
 
-    // Mediana de MEDIAN_WINDOW leituras (anti-pico).
+    // Mediana de MEDIAN_WINDOW leituras: um pico isolado/harmônico no ataque
+    // some por completo (a mediana só muda quando a maioria das leituras muda).
     state.freqHistory.push(result.freq);
     if (state.freqHistory.length > MEDIAN_WINDOW) {
       state.freqHistory.shift();
     }
+
+    // V.4: só começa a mover o ponteiro depois de ACQUIRE_FRAMES leituras
+    // (dá ~100 ms para o ataque da palhetada assentar — sem congelar o ponteiro).
+    if (state.lastAcceptedCents === null && state.freqHistory.length < ACQUIRE_FRAMES) {
+      return;
+    }
+
     var stableFreq = median(state.freqHistory);
     var rawCents = centsBetween(stableFreq, target.refFreq);
 
-    // V.3: salto brusco entre leituras CONSECUTIVAS (o sinal mudou de repente:
-    // ataque forte, harmônico, troca abrupta) — não move o ponteiro; reinicia a
-    // janela de acomodação. Uma corda apenas muito desafinada (leitura alta,
-    // porém estável) NÃO dispara este caminho.
-    if (state.lastRawCents !== null &&
-        Math.abs(rawCents - state.lastRawCents) > ATTACK_JUMP_CENTS) {
-      state.freqHistory = [result.freq];
-      state.smoothCents = null;
-      state.holdUntil = now + ATTACK_HOLD_MS;
-      clearLock();
+    // V.4: separa "pico/ruído" de "variação real":
+    //  - variação contínua (<= SPIKE_CENTS por leitura) é aceita na hora — o
+    //    ponteiro acompanha a tarraxa sem esperar o som "parar";
+    //  - salto grande (> SPIKE_CENTS) só vale se persistir por
+    //    SPIKE_CONFIRM_FRAMES leituras seguidas; enquanto isso o ponteiro
+    //    continua seguindo o último valor aceito (não congela: apenas ignora
+    //    o pico isolado).
+    var targetCents;
+    if (state.lastAcceptedCents === null) {
+      state.lastAcceptedCents = rawCents;
+      targetCents = rawCents;
+    } else if (Math.abs(rawCents - state.lastAcceptedCents) <= SPIKE_CENTS) {
+      state.lastAcceptedCents = rawCents;
+      state.pendingRaw = null;
+      state.pendingRawCount = 0;
+      targetCents = rawCents;
+    } else {
+      if (state.pendingRaw !== null &&
+          Math.abs(rawCents - state.pendingRaw) <= SPIKE_CENTS) {
+        state.pendingRawCount += 1;
+      } else {
+        state.pendingRaw = rawCents;
+        state.pendingRawCount = 1;
+      }
+      if (state.pendingRawCount >= SPIKE_CONFIRM_FRAMES) {
+        state.lastAcceptedCents = rawCents;
+        state.pendingRaw = null;
+        state.pendingRawCount = 0;
+        targetCents = rawCents;
+      } else {
+        targetCents = state.lastAcceptedCents;
+      }
     }
-    state.lastRawCents = rawCents;
 
-    // V.3: durante a acomodação continua coletando leituras, mas o ponteiro
-    // fica parado; ele só volta a se mover depois que o ataque assenta.
-    if (now < state.holdUntil) {
-      return;
-    }
-    state.holdUntil = 0;
-
-    // Ponteiro sempre parte de onde está (nunca salta para a leitura bruta).
+    // Ponteiro parte de onde está (nunca salta para a leitura bruta) e segue o
+    // alvo com EMA + slew rate, sempre dentro da escala do VU.
     if (state.smoothCents === null) {
       state.smoothCents = state.displayCents;
     }
-
-    // EMA adaptativo (mais firme perto do zero, mais ágil longe) + slew rate.
-    var alpha = Math.abs(rawCents) <= STABLE_ZONE_CENTS ? EMA_ALPHA_STABLE : EMA_ALPHA_TRACK;
-    var nextCents = state.smoothCents + (rawCents - state.smoothCents) * alpha;
+    var nextCents = state.smoothCents + (targetCents - state.smoothCents) * EMA_ALPHA;
     var step = nextCents - state.smoothCents;
     if (step > MAX_STEP_CENTS) {
       step = MAX_STEP_CENTS;
     } else if (step < -MAX_STEP_CENTS) {
       step = -MAX_STEP_CENTS;
     }
-    state.smoothCents += step;
+    state.smoothCents = clampCents(state.smoothCents + step);
 
-    // V.3: leitura exibida e ponteiro rigorosamente dentro da escala do VU.
-    var shownCents = clampCents(state.smoothCents);
+    var shownCents = state.smoothCents;
     state.displayCents = shownCents;
     var shownFreq = target.refFreq * Math.pow(2, shownCents / 1200);
 

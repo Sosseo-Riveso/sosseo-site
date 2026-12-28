@@ -12,6 +12,30 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-12-26 — `/demo/afinador/` V.4: rastreio contínuo da tarraxa + rejeição de picos separada
+- **Problema da V.3:** o hold de 220 ms + `ATTACK_JUMP` congelavam o ponteiro e, a cada
+  pausa/decay do som (reset em 280 ms), o ponteiro voltava ao centro e recomeçava a subida
+  — sensação de "travado" ao girar a tarraxa devagar e re-palhetar.
+- **V.4 (`script.js`, bloco "V.4" no topo):** `MEDIAN_WINDOW = 7`; `ACQUIRE_FRAMES = 3`
+  (só começa a mover após 3 leituras — ~100 ms de acomodação do ataque, sem congelar);
+  pico e variação real separados por **confirmação**: variação ≤ `SPIKE_CENTS = 45` por
+  leitura é aceita na hora (tarraxa real gira < ~30 cents/quadro), salto > 45 só vale se
+  persistir por `SPIKE_CONFIRM_FRAMES = 7` leituras (até ~9 quadros/315 ms de artefato de
+  ataque são ignorados, e o ponteiro segue o último valor aceito — não congela);
+  `EMA_ALPHA = 0.30` e `MAX_STEP_CENTS = 6` (~170 cents/s, 7,2°/quadro); ponteiro sempre
+  limitado por `clampCents` a ±50 cents / ±60°. **Pausa do som:** `SILENCE_KEEP_MS = 1500`
+  mantém a leitura; ao limpar (`clearReading`) os textos vão para "--" mas o ponteiro
+  **fica na última posição** — o próximo toque desliza a partir dali (não volta ao centro;
+  reset ao centro só em Iniciar/Parar/trocar modo). Transição CSS do ponteiro: `150ms ease-out`.
+- **Badge:** `V.4` no `index.html` (comentário de subir versão atualizado).
+- **Validação:** `node --check` OK; detector 28/28 PASS; teste de integração V.4 (script
+  real em sandbox `vm`, fora do repo) 19/19 PASS — 1º movimento em +160 ms, passo máx.
+  7,2°/quadro, fim de curso exato em |50 cents|/|60°|, tarraxa −40→0 cents com 32 posições
+  intermediárias e "Afinada!" +600 ms após chegar em 0, pico de +85 cents por 6 quadros sem
+  mover o ponteiro (0,0°), 1 quadro de alvo errado ignorado, +260 cents exibido como
+  −50 cents/−60° (alvo D3), pausa de 1,8 s mantém o ponteiro em −24° e o toque seguinte
+  desliza de −20→−8 cents (passo máx. 4,4°).
+
 ### 2026-12-26 — `/demo/afinador/` V.3: ponteiro mais calmo + badge de versão
 - **Badge de versão:** `<p class="versao-badge">V.3</p>` logo abaixo do `<h1>` no
   `demo/afinador/index.html` (com comentário HTML lembrando de subir a cada versão:
