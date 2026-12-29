@@ -12,6 +12,47 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-12-29 — `/demo/afinador/` V.7.1: corrige o travamento do ponteiro (nota fantasma + áudio suspenso)
+- **Sintoma:** ao afinar uma corda o ponteiro parava, o afinador "exigia começar de novo" e
+  não acompanhava a tarraxa. **Não foi o visual da V.7** (SVG/CSS sem efeito na lógica):
+  reproduzido no sandbox — depois de uma leitura aguda (ex.: F6 = 1396,9 Hz, harmônico ou
+  pinçada), ao tocar a corda grave E2 o afinador ficava preso em **"G6 +7 cents"
+  (1574,2 Hz)**, com `lastFreq`/`lastAcceptedFreq` congelados em 1574,2 e o ponteiro parado
+  em 8,2° — só destravava com "Parar/Iniciar".
+- **Causa raiz:** a camada de lags curtos da V.6 (fator 1, busca 700–1600 Hz) olha só essa
+  faixa; numa corda grave o NSDF é alto (~0,9) em **todos** os lags da janela e decresce
+  monotonicamente, então o máximo caía na **borda esquerda** (lag 30 ≈ 1,57 kHz) e, como
+  `detectPitch` caía no máximo global quando não havia máximo local, isso era aceito como
+  nota (a clareza passava). A conferência na camada completa só rodava com diferença
+  > 300 cents da última aceita — de 1397 para 1574 são 285 cents, então nunca disparava e a
+  leitura fantasma se tornava a nova "última aceita", travando o ciclo. Sintoma extra: se o
+  sistema suspendia o `AudioContext`, o laço nunca chamava `resume()` e ficava em hold.
+- **Correções (visual da V.7 preservado):**
+  1. `detectPitch`: janela de lags começa 2 lags antes do piso (`MAX_FREQ`) e **máximo na
+     borda esquerda é rejeitado** (`bestLag <= minLag` → freq 0) — a nota fantasma não
+     existe mais;
+  2. `handleAnalysis`: a camada de decimação vem da última frequência **aceita**
+     (`lastAcceptedFreq || lastFreq`); camada reduzida sem leitura refaz na completa; a
+     conferência na camada completa roda também quando ainda não há leitura aceita;
+  3. `clearReading()` zera `lastFreq`/`lastAcceptedFreq`/`lastClarity` — depois de
+     `SILENCE_KEEP_MS` volta para a camada completa;
+  4. **áudio suspenso religa sozinho:** o laço chama `resume()` a cada `RESUME_RETRY_MS = 700`
+     e avisa no status ("O áudio do aparelho foi interrompido — religando…"), voltando ao
+     texto normal quando o áudio retorna;
+  5. selo "Afinada!" não prende com leitura fraca: `WEAK_LOCK_MS = 300` de clareza abaixo do
+     limiar destrava o selo (a tela segue no hold normal).
+- **Badge:** `V.7.1`.
+- **Validação:** `node --check` OK; sandbox **66/66 PASS** (os 59 casos da V.6/V.7 + **T16**
+  F6 → E2 volta para E2 em 900 ms em vez de travar em G6 + **T17** `resume()` chamado 3× em
+  1,5 s, status "religando" e volta ao normal); diagnóstico S1/S1b/S2/S4 repetido depois da
+  correção. `seo_checker.py` / `geo_checker.py` / `validar_ontologia.py` idênticos ao
+  baseline (ontologia 100/100).
+- **Deploy (29/12/2026):** `npx wrangler deploy` → worker `sosseo-site`, 2 assets alterados
+  (`/demo/afinador/index.html` e `script.js`; `style.css` não mudou), Version ID
+  `faf49c41-2b89-40ad-9b97-0bd93f65ef75`.
+- **Pendente:** conferir no celular real (trocar de nota aguda para grave, apertar a tarraxa
+  e a retomada depois de uma interrupção de áudio).
+
 ### 2026-12-29 — `/demo/afinador/` V.7: VU maior no celular e escala só com ticks dourados
 - **Escala/arco:** `VU_RADIUS = 164` (era 132) no mesmo viewBox 320×190 e com o pivô
   **fixo** em (160,172) → o topo do arco sobe de y=40 para y=8 e o ponteiro cresce junto:

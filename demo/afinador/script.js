@@ -78,6 +78,8 @@
                                         // (200/150 nunca disparava: no vão de 500 cents
                                         // entre duas cordas o máximo é 200 cents)
   var LOCK_CLARITY_MARGIN = 0.05; // com lock ativo, quadro mais fraco que isto não move o ponteiro
+  var WEAK_LOCK_MS = 300;         // V.7.1: clareza fraca por este tempo destrava o selo "Afinada!"
+  var RESUME_RETRY_MS = 700;      // V.7.1: intervalo para tentar religar o AudioContext suspenso
   var ARIA_THROTTLE_MS = 500;     // aria-valuenow no máximo 2x/s (era ~25x/s)
 
   var VU_LIMIT_CENTS = 50;        // fundo de escala do VU
@@ -179,7 +181,11 @@
     lastAngleText: '',
     chipText: '',
     ariaAt: 0,
-    cadenceMs: ANALYSIS_INTERVAL_MS
+    cadenceMs: ANALYSIS_INTERVAL_MS,
+    // ---- V.7.1 (anti-travamento) ----
+    weakSince: 0,
+    resumeAt: 0,
+    resumeNotice: false
   };
 
   // Buffers reutilizados pelo detector (evita lixo de GC a cada frame)
@@ -474,7 +480,10 @@
     if (maxLag > (decSize >> 1) - 1) {
       maxLag = (decSize >> 1) - 1;
     }
-    var minLag = Math.max(2, Math.floor(decRate / MAX_FREQ));
+    // V.7.1 — começa 2 lags antes do piso nominal (MAX_FREQ) para um pico legítimo
+    // no topo da faixa ficar no MIOLO da janela; em troca, um máximo encostado
+    // nessa borda não é período (ver rejeição depois do laço).
+    var minLag = Math.max(2, Math.floor(decRate / MAX_FREQ) - 2);
     var windowSize = decSize - maxLag;
     if (maxLag <= minLag + 2 || windowSize <= minLag) {
       return { freq: 0, clarity: 0 };
@@ -517,7 +526,11 @@
       }
     }
 
-    if (bestLag < 0) {
+    if (bestLag <= minLag) {
+      // Máximo na borda esquerda da janela = NSDF descendo monotonicamente: não
+      // há período dentro da faixa analisada. Era assim que uma corda grave lida
+      // pela camada de lags curtos virava "nota fantasma" (~1,57 kHz) e prendia o
+      // afinador até reiniciar (corrigido na V.7.1).
       return { freq: 0, clarity: 0 };
     }
 
@@ -665,6 +678,7 @@
     state.locked = false;
     state.inTuneSince = null;
     state.outSince = null;
+    state.weakSince = 0;
     appEl.classList.remove('in-tune');
     if (inTuneBadge) {
       inTuneBadge.setAttribute('aria-hidden', 'true');
@@ -750,6 +764,12 @@
     state.octaveGuardSince = 0;
     state.octaveGuardFreq = 0;
     state.snapped = false;
+    // V.7.1 — depois de SILENCE_KEEP_MS o afinador volta para a camada completa
+    // (não herda uma leitura aguda antiga que o prendia em lags curtos)
+    state.lastFreq = 0;
+    state.lastAcceptedFreq = 0;
+    state.lastClarity = 0;
+    state.weakSince = 0;
     clearLock();
     if (noteNameEl) noteNameEl.textContent = '--';
     if (hzEl) hzEl.textContent = '— Hz';
@@ -776,6 +796,9 @@
     state.lastAngleText = '0.0';
     state.ariaAt = 0;
     state.cadenceMs = ANALYSIS_INTERVAL_MS;
+    state.weakSince = 0;
+    state.resumeAt = 0;
+    state.resumeNotice = false;
     setActiveString(-1);
     setNearString(-1);
     setHolding(false);
@@ -841,6 +864,26 @@
   function handleAnalysis(now) {
     if (!state.analyser || !state.buffer || !state.audioCtx) return;
 
+    // V.7.1 — se o sistema suspender o AudioContext (interrupção de ligação, tela
+    // bloqueada, outro app usando o microfone), tenta religar em vez de ficar em
+    // hold para sempre exigindo "Iniciar Afinador" de novo.
+    if (state.audioCtx.state !== 'running' && typeof state.audioCtx.resume === 'function') {
+      if (!state.resumeAt || now - state.resumeAt >= RESUME_RETRY_MS) {
+        state.resumeAt = now;
+        try {
+          var resuming = state.audioCtx.resume();
+          if (resuming && typeof resuming.catch === 'function') resuming.catch(function () {});
+        } catch (err) { /* tenta de novo no próximo ciclo */ }
+        if (!state.resumeNotice) {
+          state.resumeNotice = true;
+          setStatus('O áudio do aparelho foi interrompido — religando…');
+        }
+      }
+    } else if (state.resumeNotice && state.audioCtx.state === 'running') {
+      state.resumeNotice = false;
+      setStatus('Ouvindo o microfone… toque uma corda perto do aparelho.');
+    }
+
     // Enquanto o próprio aparelho toca um tom (bipe de confirmação ou tom de
     // referência da corda) o alto-falante está na frente do microfone: ignora a
     // janela sem envelhecer o hold.
@@ -873,24 +916,28 @@
       resetSpike();
     }
 
-    // V.5/V.6 — decimação adaptativa em três camadas (4 / 2 / 1)
-    var tier = decimationTier(state.lastFreq);
+    // V.5/V.6/V.7.1 — decimação adaptativa em três camadas (4 / 2 / 1). A camada
+    // vem da última frequência ACEITA (o lastFreq guardava também leitura
+    // transitória/ruidosa e podia prender o afinador na camada de lags curtos).
+    var tier = decimationTier(state.lastAcceptedFreq || state.lastFreq);
     var result = detectPitch(state.buffer, state.audioCtx.sampleRate, gate, tier.factor, tier.minFreq);
-    if (result.freq && tier.retryBelow && result.freq < tier.retryBelow) {
+    if (tier.retryBelow && (!result.freq || result.freq < tier.retryBelow)) {
       if (tier.factor === DECIMATION_ULTRA) {
         result = detectPitch(state.buffer, state.audioCtx.sampleRate, gate, DECIMATION_HIGH, HIGH_SEARCH_MIN_FREQ);
       }
-      if (result.freq && result.freq < DECIMATION_CUTOFF_FREQ) {
+      if (!result.freq || result.freq < DECIMATION_CUTOFF_FREQ) {
         result = detectPitch(state.buffer, state.audioCtx.sampleRate, gate, DECIMATION, MIN_FREQ);
       }
     }
 
-    // V.6 — as camadas 2 e 1 buscam lags curtos, onde o NSDF de uma corda grave
-    // ainda é alto (~0,9) e pode devolver uma nota aguda fantasma (o "G6" que
-    // apareceu no teste de integração). Se a leitura foge da última aceita,
-    // confere na camada completa (fator 4, 55–1600 Hz) e, divergindo, fica com ela.
-    if (result.freq && tier.factor !== DECIMATION && state.lastAcceptedFreq > 0 &&
-        Math.abs(centsBetween(state.lastAcceptedFreq, result.freq)) > 300) {
+    // V.6/V.7.1 — as camadas 2 e 1 buscam lags curtos, onde o NSDF de uma corda
+    // grave ainda é alto (~0,9) e podia devolver uma nota aguda fantasma (o "G6"
+    // que apareceu no teste). Se a leitura foge da última aceita — ou se ainda
+    // não há leitura aceita — confere na camada completa (fator 4, 55–1600 Hz) e,
+    // divergindo, fica com ela.
+    if (result.freq && tier.factor !== DECIMATION &&
+        (!state.lastAcceptedFreq ||
+         Math.abs(centsBetween(state.lastAcceptedFreq, result.freq)) > 300)) {
       var crossCheck = detectPitch(state.buffer, state.audioCtx.sampleRate, gate, DECIMATION, MIN_FREQ);
       if (crossCheck.freq && Math.abs(centsBetween(crossCheck.freq, result.freq)) > 50) {
         result = crossCheck;
@@ -951,8 +998,18 @@
     // V.6 — com a leitura travada, quadro de clareza fraca só segura a tela
     var resultClarityMin = result.freq < LOW_FREQ_CUTOFF ? CLARITY_MIN_LOW : CLARITY_MIN;
     if (state.locked && result.clarity < resultClarityMin + LOCK_CLARITY_MARGIN) {
+      // V.7.1 — não deixa o selo "Afinada!" preso com leitura fraca: se a clareza
+      // não voltar em WEAK_LOCK_MS, destrava (a tela segue no hold normal).
+      if (!state.weakSince) {
+        state.weakSince = now;
+      }
+      if (now - state.weakSince >= WEAK_LOCK_MS) {
+        clearLock();
+        state.weakSince = 0;
+      }
       return;
     }
+    state.weakSince = 0;
 
     var target = resolveTarget(result.freq);
     if (target.key !== state.targetKey) {
