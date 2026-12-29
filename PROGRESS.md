@@ -12,6 +12,39 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-12-29 — `/demo/afinador/` V.7: VU maior no celular e escala só com ticks dourados
+- **Escala/arco:** `VU_RADIUS = 164` (era 132) no mesmo viewBox 320×190 e com o pivô
+  **fixo** em (160,172) → o topo do arco sobe de y=40 para y=8 e o ponteiro cresce junto:
+  `.vu-needle` 69,47% → **86,32%** da altura do VU e 4 → 5 px de largura; `.vu-pivot`
+  22 → 24 px mantendo o centro (`bottom: calc(9.47% - 12px)`).
+- **Sem faixa laranja:** `buildVu()` deixou de desenhar o trilho branco contínuo
+  (`rgba(255,255,255,.10)`) e as duas faixas laranja (`rgba(255,138,91,.9)`) de grave/agudo.
+  A escala agora tem só as **21 marcações** (de 5 em 5 cents) no tom do ponteiro
+  (`rgba(255,215,0,.95)` nos maiores de 25 e `.55` nos menores), com o **tick central
+  verde** e o marcador central verde da zona afinada (`#00ff88`, ±3 cents) preservados;
+  rótulos ±25/±50/0 no raio 118 e legendas `♭ GRAVE` / `AGUDO ♯` em (40,170)/(280,170).
+- **Largura no celular:** `@media (max-width: 479px)` — `.app` com 8 px de padding lateral
+  e `.meter-panel` com 6 px (14 px de cada lado ≈ **92% da tela** em 360 px) e
+  `.vu { max-width: 100% }`; no desktop `.vu { max-width: 420px }` e `margin-top: 0`
+  (o arco maior já encosta na parte superior). `padding-top` do medidor 18 → 12 px no
+  celular.
+- **Preservado:** nota principal + selo "Afinada!", os blocos FREQUÊNCIA/DESVIO, a seção
+  de cordas e o pivô continuam nas mesmas posições e ordem; toda a lógica da V.6 intacta
+  (timer de 40 ms, portas em ms, hold, gate por envelope, decimação em 3 camadas, leitura
+  livre, `.is-holding`, `#stateChip`, `#micNotice`, `.is-near`, deadband, guarda de oitava,
+  onset, throttle do `aria-valuenow`).
+- **Badge:** `V.7` no `demo/afinador/index.html`.
+- **Validação:** `node --check` OK; teste de integração **59/59 PASS** com o `script.js`
+  real em sandbox `vm` (fora do repo): os 51 casos da V.6 + 8 novos de geometria (sem
+  laranja, sem trilho branco contínuo, 1 path verde em raio 164, 21 ticks sendo 20 dourados
+  + 1 verde no topo em y=16,00, rótulos e legendas). `seo_checker.py` / `geo_checker.py` /
+  `validar_ontologia.py`: **idênticos ao baseline** (ontologia 100/100).
+- **Deploy (29/12/2026):** `npx wrangler deploy` → worker `sosseo-site`, 3 assets novos
+  (`/demo/afinador/index.html`, `style.css`, `script.js`), Version ID
+  `8175858b-033f-48e5-aed3-bf43577ae44b`; os três arquivos conferidos com SHA-256 igual ao
+  local em `https://sosseo.com.br/demo/afinador/`.
+- **Pendente:** conferir o visual no celular real (arco/ponteiro e margens laterais).
+
 ### 2026-12-29 — `/demo/afinador/` V.6: acabamento (centro firme, ataque, oitava, leitura livre)
 - **Blindagem:** nada da V.5 foi desfeito — timer fixo de 40 ms (agora com 80 ms apenas no
   hold profundo), portas em ms, hold de 5 s + esmaecer em 400 ms, gate por envelope

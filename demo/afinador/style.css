@@ -340,12 +340,15 @@ h1 {
   transform: scale(1);
 }
 
+/* V.7 — o viewBox continua 320x190 e o pivô em (160,172); o raio subiu de 132
+   para 164 no script.js, então o arco sobe até y=8 e o VU pode ser mais largo
+   (no celular vai a ~92% da tela, ver @media no fim do arquivo). */
 .vu {
   position: relative;
   width: 100%;
-  max-width: 380px;
+  max-width: 420px;
   aspect-ratio: 320 / 190;
-  margin: 2px auto 0;
+  margin: 0 auto;
 }
 
 .vu-svg {
@@ -360,14 +363,15 @@ h1 {
   font-family: inherit;
 }
 
-/* Ponteiro: pivô em (160, 172) do viewBox 320x190 → 9.47% do rodapé; comprimento 132 → 69.47% */
+/* Ponteiro: pivô em (160, 172) do viewBox 320x190 → 9.47% do rodapé (fixo);
+   comprimento = VU_RADIUS 164 → 86.32% da altura do VU (era 69.47% com raio 132) */
 .vu-needle {
   position: absolute;
   left: 50%;
   bottom: 9.47%;
-  width: 4px;
-  height: 69.47%;
-  margin-left: -2px;
+  width: 5px;
+  height: 86.32%;
+  margin-left: -2.5px;
   border-radius: 4px;
   transform-origin: 50% 100%;
   transform: rotate(var(--angle, 0deg));
@@ -390,10 +394,10 @@ h1 {
 .vu-pivot {
   position: absolute;
   left: 50%;
-  bottom: calc(9.47% - 11px);
-  width: 22px;
-  height: 22px;
-  margin-left: -11px;
+  bottom: calc(9.47% - 12px);
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ffe57a, #b98a00 70%);
   border: 2px solid rgba(255, 215, 0, 0.45);
@@ -600,8 +604,22 @@ h1 {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  /* V.7 — VU quase em largura total no celular: 8 px (.app) + 6 px (.meter-panel)
+     = 14 px de cada lado (~92% da tela em 360 px), margens equilibradas. Os
+     demais painéis mantêm o padding próprio. */
+  .app {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .meter-panel {
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 12px;
+  }
+
   .vu {
-    max-width: 320px;
+    max-width: 100%;
   }
 }
 

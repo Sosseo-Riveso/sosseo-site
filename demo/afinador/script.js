@@ -82,6 +82,9 @@
 
   var VU_LIMIT_CENTS = 50;        // fundo de escala do VU
   var VU_MAX_ANGLE = 60;          // graus para cada lado do VU
+  var VU_RADIUS = 164;            // V.7: raio do arco no viewBox 320x190 (era 132). O pivô
+                                  // continua em (160,172), então o arco sobe de y=40 para
+                                  // y=8 e o ponteiro cresce junto (86,32% da altura do VU)
   var BEEP_FREQ = 1760;           // V.6: era 1320 — agora acima de MAX_FREQ (fora da faixa
                                   // analisada), então o bipe não pode virar leitura
   var BEEP_SECONDS = 0.07;
@@ -318,44 +321,22 @@
       vuSvg.removeChild(vuSvg.firstChild);
     }
 
-    var radius = 132;
+    var radius = VU_RADIUS;
     var tolAngle = centsToAngle(TOLERANCE_CENTS);
 
-    // Trilho de fundo
-    vuSvg.appendChild(svgEl('path', {
-      d: arcPath(-VU_MAX_ANGLE, VU_MAX_ANGLE, radius),
-      fill: 'none',
-      stroke: 'rgba(255,255,255,0.10)',
-      'stroke-width': 12,
-      'stroke-linecap': 'round'
-    }));
-
-    // Zonas grave (esquerda) e aguda (direita)
-    vuSvg.appendChild(svgEl('path', {
-      d: arcPath(-VU_MAX_ANGLE, -tolAngle, radius),
-      fill: 'none',
-      stroke: 'rgba(255,138,91,0.9)',
-      'stroke-width': 8,
-      'stroke-linecap': 'butt'
-    }));
-    vuSvg.appendChild(svgEl('path', {
-      d: arcPath(tolAngle, VU_MAX_ANGLE, radius),
-      fill: 'none',
-      stroke: 'rgba(255,138,91,0.9)',
-      'stroke-width': 8,
-      'stroke-linecap': 'butt'
-    }));
-
-    // Zona afinada (centro, ±3 cents)
+    // V.7 — escala sem faixa/barra contínua: o trilho branco e as duas faixas
+    // laranja de grave/agudo saíram. Ficam só as marcações (ticks) ao longo do
+    // arco, no tom do ponteiro (dourado #ffd700 = --gold), e o marcador central
+    // verde da zona afinada (±TOLERANCE_CENTS).
     vuSvg.appendChild(svgEl('path', {
       d: arcPath(-tolAngle, tolAngle, radius),
       fill: 'none',
       stroke: '#00ff88',
-      'stroke-width': 8,
-      'stroke-linecap': 'butt'
+      'stroke-width': 7,
+      'stroke-linecap': 'round'
     }));
 
-    // Ticks a cada 5 cents e rótulos a cada 25
+    // Ticks a cada 5 cents (maiores a cada 25) e rótulos a cada 25
     var c;
     var angle;
     var major;
@@ -364,19 +345,19 @@
     for (c = -VU_LIMIT_CENTS; c <= VU_LIMIT_CENTS; c += 5) {
       angle = centsToAngle(c);
       major = (c % 25) === 0;
-      p1 = polar(angle, major ? 110 : 118);
-      p2 = polar(angle, 124);
+      p1 = polar(angle, major ? radius - 28 : radius - 18);
+      p2 = polar(angle, radius - 8);
       vuSvg.appendChild(svgEl('line', {
         x1: p1.x.toFixed(2),
         y1: p1.y.toFixed(2),
         x2: p2.x.toFixed(2),
         y2: p2.y.toFixed(2),
-        stroke: c === 0 ? '#00ff88' : 'rgba(255,255,255,0.45)',
-        'stroke-width': major ? 2.5 : 1.5,
+        stroke: c === 0 ? '#00ff88' : (major ? 'rgba(255,215,0,0.95)' : 'rgba(255,215,0,0.55)'),
+        'stroke-width': major ? 3 : 1.8,
         'stroke-linecap': 'round'
       }));
       if (major) {
-        var labelPos = polar(angle, 96);
+        var labelPos = polar(angle, radius - 46);
         vuSvg.appendChild(svgText(
           labelPos.x.toFixed(2),
           labelPos.y.toFixed(2),
@@ -391,8 +372,8 @@
       'font-size': '10',
       'letter-spacing': '0.5'
     };
-    vuSvg.appendChild(svgText(44, 166, '♭ GRAVE', sideStyle));
-    vuSvg.appendChild(svgText(276, 166, 'AGUDO ♯', sideStyle));
+    vuSvg.appendChild(svgText(40, 170, '♭ GRAVE', sideStyle));
+    vuSvg.appendChild(svgText(280, 170, 'AGUDO ♯', sideStyle));
   }
 
   // ---------- Áudio (Web Audio API) ----------
