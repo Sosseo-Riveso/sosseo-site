@@ -8,6 +8,14 @@
 `index.html`, 760 imagens no deploy, sitemaps + `llms.txt` ativos, CRMs em produção.
 Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monitoramento.
 
+**Afinador `/demo/afinador/` — ciclo encerrado (29/12/2026):** V.7.1 aprovada e validada no
+celular em uso real, em produção (Version ID `faf49c41-2b89-40ad-9b97-0bd93f65ef75`, commit
+`3125035`). Continua como ferramenta privada do SOSSEO: `noindex, nofollow, noarchive` no
+`<meta robots>` do HTML e `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` em
+`/demo/*` (`_headers`), fora de `sitemap.xml`, `llms.txt` e de qualquer link de página
+pública. Sem pendências abertas e sem novas versões previstas — retomar somente com pedido
+explícito.
+
 ---
 
 ## 📅 Histórico
@@ -50,8 +58,9 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 - **Deploy (29/12/2026):** `npx wrangler deploy` → worker `sosseo-site`, 2 assets alterados
   (`/demo/afinador/index.html` e `script.js`; `style.css` não mudou), Version ID
   `faf49c41-2b89-40ad-9b97-0bd93f65ef75`.
-- **Pendente:** conferir no celular real (trocar de nota aguda para grave, apertar a tarraxa
-  e a retomada depois de uma interrupção de áudio).
+- **Concluído (29/12/2026):** aprovado e validado no celular em uso real (nota aguda → corda
+  grave, tarraxa subindo e retomada após interrupção de áudio). **Ciclo do afinador encerrado
+  nesta versão** — sem pendências abertas e sem novas versões previstas.
 
 ### 2026-12-29 — `/demo/afinador/` V.7: VU maior no celular e escala só com ticks dourados
 - **Escala/arco:** `VU_RADIUS = 164` (era 132) no mesmo viewBox 320×190 e com o pivô
