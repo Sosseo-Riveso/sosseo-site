@@ -14,8 +14,8 @@
     <header class="hero">
       <span class="badge">SOSSEO · demo privado</span>
       <h1>Afinador de Violão e Guitarra</h1>
-      <!-- Versão do afinador: SUBIR a cada nova versão salva (V.4 → V.5 → V.6 ...) -->
-      <p class="versao-badge" title="Versão atual do afinador">V.4</p>
+      <!-- Versão do afinador: SUBIR a cada nova versão salva (V.6 → V.7 → V.8 ...) -->
+      <p class="versao-badge" title="Versão atual do afinador">V.6</p>
       <p class="lead">Capta o som pelo microfone do aparelho e mostra em tempo real se a nota está grave, afinada ou aguda. O áudio não é gravado nem enviado para lugar nenhum.</p>
     </header>
 
@@ -38,6 +38,10 @@
       </div>
 
       <p class="status" id="status" role="status" aria-live="polite">Toque em “Iniciar Afinador” para liberar o microfone.</p>
+
+      <!-- V.6: aviso fixo (não é sobrescrito pelo status) quando o aparelho mantém
+           processamento de voz no microfone (Safari/iOS e vários Androids). -->
+      <p class="mic-notice" id="micNotice" hidden></p>
     </section>
 
     <section class="panel meter-panel" aria-label="Medidor de afinação">
@@ -64,6 +68,9 @@
       </div>
 
       <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+
+      <!-- V.6: chip de estado do medidor (hold / leitura livre fora das cordas soltas) -->
+      <p class="state-chip" id="stateChip" hidden></p>
     </section>
 
     <section class="panel" id="stringsPanel" aria-label="Cordas do violão ou guitarra">

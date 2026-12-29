@@ -373,8 +373,18 @@ h1 {
   transform: rotate(var(--angle, 0deg));
   background: linear-gradient(to top, rgba(255, 215, 0, 0.25), var(--gold) 60%);
   box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-  transition: transform 150ms ease-out, background 0.2s ease, box-shadow 0.2s ease;
+  /* V.5: 35 ms (menor que a cadência de 40 ms do JS) — antes eram 150 ms, então
+     cada atualização reiniciava a transição em voo e o ponteiro nunca alcançava
+     a leitura (dupla suavização + atraso). A suavização agora é toda no JS. */
+  transition: transform 35ms linear, background 0.2s ease, box-shadow 0.2s ease,
+    opacity 0.25s ease;
   will-change: transform;
+}
+
+/* Hold: sem som novo há mais de HOLD_DIM_MS — a leitura continua válida na tela,
+   só o ponteiro esmaece para não parecer que está lendo o ambiente. */
+.app.is-holding .vu-needle {
+  opacity: 0.45;
 }
 
 .vu-pivot {
@@ -516,6 +526,45 @@ h1 {
 
 .string-btn.is-in-tune .string-note {
   color: var(--green);
+}
+
+/* V.6: corda mais próxima em leitura livre (is-near) — destaque discreto */
+.string-btn.is-near {
+  border-color: rgba(171, 160, 191, 0.55);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- V.6: chip de estado + aviso de microfone ---------- */
+
+.state-chip {
+  margin: 10px auto 0;
+  padding: 4px 12px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gold-soft);
+  background: rgba(255, 215, 0, 0.10);
+  border: 1px solid rgba(255, 215, 0, 0.28);
+}
+
+.state-chip[hidden] {
+  display: none;
+}
+
+.mic-notice {
+  margin: 10px auto 0;
+  max-width: 520px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--amber);
+  text-align: left;
+}
+
+.mic-notice[hidden] {
+  display: none;
 }
 
 /* ---------- Rodapé e utilitários ---------- */

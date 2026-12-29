@@ -12,6 +12,124 @@ Migration WordPress (Turbocloud) → GitHub + Cloudflare em fase de teste/monito
 
 ## 📅 Histórico
 
+### 2026-12-29 — `/demo/afinador/` V.6: acabamento (centro firme, ataque, oitava, leitura livre)
+- **Blindagem:** nada da V.5 foi desfeito — timer fixo de 40 ms (agora com 80 ms apenas no
+  hold profundo), portas em ms, hold de 5 s + esmaecer em 400 ms, gate por envelope
+  (meia-vida 700 ms, −24 dB, piso 0,003), decimação adaptativa, highpass 70 Hz e
+  `ignoreUntil` do tom de referência continuam iguais.
+- **1. Zona morta no centro (micro-tremor):** `EMA_ALPHA_STABLE 0.12 → 0.08`; deadband com
+  histerese — `DEADBAND_ENTER_CENTS = 1,2` (trava em 0) e `DEADBAND_EXIT_CENTS = 2,0` (só
+  sai acima disso), com o valor filtrado correndo por baixo para não atrasar a saída;
+  `--angle` arredondado em 0,1° e só reescrito quando muda; Hz/cents só escritos quando o
+  texto muda.
+- **2. Detector de ataque (ler a sustentação):** salto de RMS ≥ `ONSET_JUMP_RATIO = 2,5`
+  (≈ +8 dB) marca `onsetAt`, descarta `pitchSamples`/`lastAcceptedCents` e só volta a
+  alimentar a mediana após `SUSTAIN_SETTLE_MS = 180 ms`. `prevRms` é zerado durante o
+  `ignoreUntil` para o fim do tom não virar "ataque".
+- **3. Guarda de oitava + alvo pegajoso + tarraxa contínua:** rejeita leitura a ±60 cents de
+  `f/2` ou `2f` da última frequência aceita quando a clareza não é ≥ +0,06 melhor, com
+  escape por tempo (`OCTAVE_GUARD_MS = 450`); histerese de corda adaptativa
+  (`LOCK_HYSTERESIS_CENTS = 60` com lock ativo); `TARGET_STABLE_MS 250 → 300` (corda) e
+  `TARGET_STABLE_FREE_MS = 250` (nota livre/cromática); **confirmação de salto por
+  direção** — até `SPIKE_CENTS = 45` segue na hora, até `SPIKE_MAX_CENTS = 250` é aceito se
+  ficar do mesmo lado de `lastAccepted` por `SPIKE_DIRECTION_MS = 220` (não exige ficar
+  parada: apertar tarraxa de forma contínua não trava mais o ponteiro), acima de 250 é
+  artefato (350 ms estável ou 700 ms monotônico); na troca de alvo com continuidade de
+  altura (< 100 cents) as amostras são **mantidas** e `smoothCents` é semeado nos cents
+  reais do novo alvo (antes o ponteiro zerava e abria ~400 ms de buraco a cada corda
+  cruzada).
+- **4. Acabamento:** chip visível `#stateChip` ("sem som · segurando leitura" /
+  "fora das cordas soltas · nota real") + `liveStatus` do hold; aviso de processamento do SO
+  movido para a linha fixa `#micNotice` (não é mais sobrescrito pelo status); peso da
+  mediana = clareza normalizada pelo limiar **ao quadrado**; com lock ativo, quadro com
+  clareza < `clarityMin + 0,05` não move o ponteiro; `aria-valuenow` limitado a 2×/s
+  (`ARIA_THROTTLE_MS = 500`); em hold > `HOLD_SLOW_MS = 1500` a cadência cai para
+  `IDLE_INTERVAL_MS = 80` e volta a 40 ms no primeiro quadro com som.
+- **5. Leitura livre no modo padrão + 3ª camada de decimação:** `resolveTarget` devolve alvo
+  cromático (`nota real`, `stringIndex: -1`, corda mais próxima em `.is-near`) quando a nota
+  fica a mais de `STANDARD_FREE_ENTER_CENTS = 150` da corda solta mais próxima, voltando
+  abaixo de `STANDARD_FREE_EXIT_CENTS = 100` (o plano previa 200/150 — **não disparava**:
+  no vão de 500 cents entre cordas, o máximo de uma nota temperada é 200 cents);
+  `MAX_FREQ 1100 → 1600` Hz (cobre E6 = 1318 Hz) e **`BEEP_FREQ 1320 → 1760` Hz** para o
+  bipe ficar fora da faixa analisada; decimação em três camadas — 4 (< 250 Hz), 2
+  (250–800 Hz) e 1 (≥ 800 Hz, busca a partir de 700 Hz, ~157 mil mult/quadro) — com
+  alocação única dos buffers no tamanho máximo. **Bug pego pelo teste:** as camadas 2 e 1
+  buscam lags curtos, onde o NSDF de corda grave ainda é alto (~0,9) e devolvia uma nota
+  aguda fantasma ("G6"); leitura de camada alta que foge > 300 cents da última aceita é
+  conferida na camada completa (fator 4) e, divergindo > 50 cents, vale a completa.
+- **Badge:** `V.6` no `demo/afinador/index.html`.
+- **Validação:** `node --check` OK; teste de integração **51/51 PASS** com o `script.js` real
+  em sandbox `vm` (DOM/WebAudio/timer simulados, fora do repo): cadeia `source → highpass →
+  analyser`, `#micNotice` fixo com supressão de ruído, E2 em 0 cent + deadband com +1 cent
+  travado em 0 e +3 cents saindo, hold com chip e cadência 40 → 80 ms (e volta a 40 ms com
+  som), textos limpos só em 5 s preservando a corda, salto de +85 cents rejeitado em 160 ms
+  e aceito em ~220 ms, tom de referência ignorado ~1,55 s, E5/E6 em leitura livre (ponteiro
+  no centro, sem travar em +50), subida F2 → G2 (livre) → A2 (corda) com desvio ~0, ataque
+  de +8 dB não trocando o alvo, guarda de oitava bloqueando `2f` em 200 ms e aceitando após
+  450 ms, `aria-valuenow` a 1,9/s, A4 cromático em 0 cent, "Parar" cancelando o timer e
+  desconectando o filtro. `seo_checker.py` / `geo_checker.py` / `validar_ontologia.py`:
+  resultado **idêntico ao baseline** (demo privado `noindex`, ontologia 100/100).
+- **Pendente:** testar no celular real (Chrome Android e Safari iOS) — corda nova sendo
+  apertada, harmônico de 12ª casa e o chip de hold.
+
+### 2026-12-29 — `/demo/afinador/` V.5: afinador firme no celular (tempo em ms, hold, mic cru, EMA dupla)
+- **Diagnóstico (somente leitura) das causas da oscilação no celular:** portas contadas em
+  "quadros" (o rAF entregava 41–50 ms reais em vez dos 35 ms previstos, então cada aparelho
+  tinha um afinador diferente); hold de 1,5 s que **apagava** alvo/corda/histórico entre duas
+  palhetadas; gate absoluto 0,006 inalcançável em microfone de celular com ganho baixo;
+  `getUserMedia` sem escolher microfone e sem checar o processamento que o SO mantém ligado;
+  o próprio tom de referência entrando pelo alto-falante; dupla suavização (EMA 0,30 + slew
+  6 cents + `transition` CSS de 150 ms); e, nas cordas agudas, 1 lag = 47–63 cents contra
+  tolerância de 3 cents, com viés de +1,1 cent em A4.
+- **A. Tempo em ms e cadência fixa:** `ANALYSIS_INTERVAL_MS = 40` agora em `setTimeout`
+  (fora do rAF, `stopLoop()` no lugar de `cancelAnimationFrame`); `TARGET_STABLE_MS = 250`,
+  `SPIKE_CONFIRM_MS = 350`, `MEDIAN_WINDOW_MS = 250` (mín. 3 leituras), `ACQUIRE_MS = 150`.
+- **B. Hold não destrutivo + gate adaptativo:** `SILENCE_KEEP_MS = 1500 → 5000`;
+  `clearReading()` preserva `targetKey`, corda ativa e histerese (só os textos vão para "--")
+  e o selo "Afinada!" cai junto com o esmaecer; `HOLD_DIM_MS = 400` liga `.is-holding`
+  (ponteiro em `opacity: .45`). Gate deixa de ser fixo: piso `NOISE_GATE_RMS = 0.003` +
+  referência de envelope com meia-vida de 700 ms (`NOISE_GATE_REL = 0.06`, −24 dB).
+  **Bug pego pelo teste de integração:** a primeira versão do gate (mínimo móvel de RMS em
+  2 s) bloqueava a si mesma (gate = 3× o próprio quadro) e deixava o afinador surdo no
+  primeiro som; foi trocada pelo envelope.
+- **C. Microfone cru:** `pickMicrophone()` via `enumerateDevices()` prefere microfone sem
+  rótulo de processamento de voz; `audioConstraints()` com `advanced[]` + `sampleRate: 48000`
+  e fallback para `{audio:true}` em `OverconstrainedError/NotSupportedError/TypeError`;
+  `processingNotice()` lê `track.getSettings()` e avisa no status quando o SO mantém
+  eco/supressão/AGC; `BiquadFilterNode` highpass em 70 Hz (`HPF_FREQ`) entre `source` e
+  `analyser`; `AudioContext({latencyHint:'interactive'})`; `playTone()` marca `ignoreUntil`
+  (duração do tom + 150 ms) e a análise ignora a janela — o celular não ouve o próprio
+  alto-falante.
+- **D. Uma suavização só + precisão nas agudas:** `EMA_ALPHA 0.30 → 0.20` com
+  `EMA_ALPHA_STABLE = 0.12` dentro de `STABLE_ZONE_CENTS = 6`, os dois normalizados por `dt`
+  (`emaFactor`); slew por tempo (`MAX_SLEW_CENTS_PER_SEC = 120`); `smoothCents = 0` na troca
+  de alvo (não herda os cents da corda anterior); transição CSS do ponteiro
+  `150 ms ease-out → 35 ms linear`; decimação adaptativa — fator 4 abaixo de
+  `DECIMATION_CUTOFF_FREQ = 250 Hz` e fator 2 acima (busca a partir de
+  `HIGH_SEARCH_MIN_FREQ = 180 Hz`, custo ~216 mil mult/quadro contra ~168 mil), eliminando a
+  quantização de 47–63 cents/lag e o viés de +1,1 cent em A4; a mediana passa a ser ponderada
+  pela clareza (`weightedMedian`).
+- **Badge:** `V.5` no `demo/afinador/index.html` (comentário de subir versão atualizado).
+- **Validação:** `node --check` OK; teste de integração **25/25 PASS** com o `script.js` real
+  em sandbox `vm` (DOM/WebAudio/timer simulados, fora do repo): cadeia
+  `source → highpass → analyser`, E2 em 0 cent com selo "Afinada!", hold + esmaecer em
+  400 ms e textos limpos só em 5 s preservando a corda ativa, retomada em E2 sem trocar de
+  corda, pico de +85 cents por 200 ms sem mover o ponteiro (aceito após 350 ms), tom de
+  referência ignorado por ~1,55 s, A4 cromático com 0 cent (viés da V.4 era +1,1), "Parar"
+  cancelando o timer e desconectando o filtro. `scripts/seo_checker.py`,
+  `scripts/geo_checker.py` e `scripts/validar_ontologia.py`: resultado **idêntico ao de antes
+  da mudança** — o `/demo/afinador/` é demo privado `noindex` e, por decisão do projeto, não
+  tem meta description/OG/canonical/JSON-LD (ontologia 100/100; as falhas dos outros dois
+  checkers são pré-existentes em todo o repositório e não foram tocadas).
+- **Deploy (29/12/2026):** `npx wrangler deploy` → worker `sosseo-site`, 3 assets novos
+  (`/demo/afinador/index.html`, `style.css`, `script.js`) em 8233 arquivos lidos;
+  Version ID `aec3bc3d-d2b6-4f18-9bf1-0fe80082db24`. Conferido em produção:
+  `https://sosseo.com.br/demo/afinador/` com badge `V.5` e os três arquivos com SHA-256
+  idêntico ao local (`Cache-Control: public, max-age=0, must-revalidate`, então o visitante
+  revalida o CSS/JS antigo na primeira visita).
+- **Pendente:** testar no celular real (Chrome Android e Safari iOS). Se o Safari mantiver o
+  Processamento de Voz, o próprio status do afinador avisa.
+
 ### 2026-12-26 — `/demo/afinador/` V.4: rastreio contínuo da tarraxa + rejeição de picos separada
 - **Problema da V.3:** o hold de 220 ms + `ATTACK_JUMP` congelavam o ponteiro e, a cada
   pausa/decay do som (reset em 280 ms), o ponteiro voltava ao centro e recomeçava a subida
