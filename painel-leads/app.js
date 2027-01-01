@@ -56,6 +56,7 @@ let auditLogsCache = [];
 let isDraggingCard = false;
 let pendingLossDropLeadId = null;
 let tempLeadHistory = [];
+let periodoFiltro = 'total';   // total | anterior | atual (pílulas Total / Mês Anterior / Mês Atual)
 
 // ==========================================
 // 1. AUTENTICAÇÃO E SESSÃO
@@ -511,6 +512,61 @@ function saveToStorage() {
   }).catch(() => {});
 }
 
+// ==========================================
+// Filtro por período (pílulas Total / Mês Anterior / Mês Atual)
+// ==========================================
+function mesAnteriorRef(base) {
+  let mes = base.getMonth() - 1;
+  let ano = base.getFullYear();
+  if (mes < 0) { mes = 11; ano -= 1; }
+  return { mes: mes, ano: ano };
+}
+
+function refsDoPeriodo() {
+  const agora = new Date();
+  return {
+    atual: { mes: agora.getMonth(), ano: agora.getFullYear() },
+    anterior: mesAnteriorRef(agora)
+  };
+}
+
+function dataDoLead(lead) {
+  if (!lead) return null;
+  const raw = lead.createdAt || lead.timestamp || lead.criadoEm;
+  if (!raw) return null;
+  const d = new Date(raw);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function leadNoMes(lead, ref) {
+  const d = dataDoLead(lead);
+  if (!d || !ref) return false;
+  return d.getMonth() === ref.mes && d.getFullYear() === ref.ano;
+}
+
+function passaPeriodo(lead) {
+  if (periodoFiltro === 'total') return true;
+  const refs = refsDoPeriodo();
+  return leadNoMes(lead, periodoFiltro === 'anterior' ? refs.anterior : refs.atual);
+}
+
+function rotuloMesCurto(ref) {
+  const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  return meses[ref.mes] + '/' + ref.ano;
+}
+
+function aplicarPeriodoBtns() {
+  document.querySelectorAll('.metric-pill-btn').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-periodo') === periodoFiltro));
+  });
+}
+
+function setPeriodoFiltro(periodo) {
+  periodoFiltro = (periodo === 'anterior' || periodo === 'atual') ? periodo : 'total';
+  aplicarPeriodoBtns();
+  renderBoard();
+}
+
 // Renderização do Kanban e Métricas
 function renderBoard() {
   COLUMNS.forEach(col => {
@@ -528,9 +584,15 @@ function renderBoard() {
   let countReuniaoEProposta = 0;
   let countFechados = 0;
   let countRejeitados = 0;
+  let countMesAnterior = 0;
+  let countMesAtual = 0;
+  const periodoRefs = refsDoPeriodo();
 
   leads.forEach(lead => {
     normalizeLead(lead);
+
+    if (leadNoMes(lead, periodoRefs.anterior)) countMesAnterior++;
+    if (leadNoMes(lead, periodoRefs.atual)) countMesAtual++;
 
     const val = Number(lead.value) || 0;
     if (lead.status === 'proposta') {
@@ -553,7 +615,7 @@ function renderBoard() {
                           (lead.lossReason && lead.lossReason.toLowerCase().includes(searchTerm));
     const matchesService = (serviceFilter === 'all') || (lead.service === serviceFilter);
 
-    if (!matchesSearch || !matchesService) return;
+    if (!matchesSearch || !matchesService || !passaPeriodo(lead)) return;
 
     const container = document.getElementById(`cards-${lead.status}`);
     if (container) {
@@ -570,9 +632,21 @@ function renderBoard() {
     }
   });
 
-  // Atualizar as 5 Métricas
+  // Atualizar as Métricas (inclui as pílulas de período Total / Mês Anterior / Mês Atual)
   const elTotal = document.getElementById('metric-total');
   if (elTotal) elTotal.textContent = leads.length;
+
+  const elMesAnterior = document.getElementById('metric-mes-anterior');
+  if (elMesAnterior) elMesAnterior.textContent = countMesAnterior;
+  const elMesAnteriorNome = document.getElementById('metric-mes-anterior-nome');
+  if (elMesAnteriorNome) elMesAnteriorNome.textContent = rotuloMesCurto(periodoRefs.anterior);
+
+  const elMesAtual = document.getElementById('metric-mes-atual');
+  if (elMesAtual) elMesAtual.textContent = countMesAtual;
+  const elMesAtualNome = document.getElementById('metric-mes-atual-nome');
+  if (elMesAtualNome) elMesAtualNome.textContent = rotuloMesCurto(periodoRefs.atual);
+
+  aplicarPeriodoBtns();
 
   const elPropostas = document.getElementById('metric-propostas');
   if (elPropostas) {

@@ -160,6 +160,35 @@ body {
   border-color: var(--border-subtle);
 }
 
+/* Pílulas de contador clicáveis (Total / Mês Anterior / Mês Atual = filtros do Kanban) */
+.metric-pill.metric-pill-btn {
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+
+.metric-pill.metric-pill-btn:hover {
+  border-color: var(--accent-blue);
+  background-color: var(--accent-blue-light);
+}
+
+.metric-pill.metric-pill-btn:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.metric-pill.metric-pill-btn[aria-pressed="true"] {
+  border-color: var(--accent-blue);
+  background-color: var(--accent-blue-light);
+  box-shadow: 0 0 0 1px var(--accent-blue), var(--shadow-sm);
+}
+
+.metric-pill .metric-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 .metric-icon {
   font-size: 13px;
   line-height: 1;
